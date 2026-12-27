@@ -1,0 +1,6486 @@
+{
+ "format": "scenario-evolution-skills",
+ "version": 1,
+ "createdAt": "2026-12-22",
+ "description": "シナリオ進化スキル。シミュレーターではシナリオ選択時に候補として表示し、最大2つ選択できる想定。一般スキルDB（general-skills.json）にもkind=scenarioEvolutionとして残し、こちらはシナリオ別管理用の切り出し。",
+ "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills （レアリティUR絞り込み56件から継承進化3件を除いた53件）",
+ "scenarios": {
+  "UAF": [
+   "407011",
+   "407021",
+   "407031",
+   "407041",
+   "407051",
+   "407061",
+   "407071"
+  ],
+  "豊食祭": [
+   "408011",
+   "408021",
+   "408031",
+   "408041",
+   "408051",
+   "408061"
+  ],
+  "メカ": [
+   "409011",
+   "409021",
+   "409031",
+   "409041",
+   "409051",
+   "409061"
+  ],
+  "レジェンズ": [
+   "410011",
+   "410021",
+   "410031",
+   "410041",
+   "410051",
+   "410061"
+  ],
+  "無人島": [
+   "411011",
+   "411021",
+   "411031",
+   "411041",
+   "411051",
+   "411061"
+  ],
+  "温泉": [
+   "412011",
+   "412021",
+   "412031",
+   "412041",
+   "412051"
+  ],
+  "Dreams": [
+   "413011",
+   "413021",
+   "413031",
+   "413041",
+   "413051"
+  ],
+  "ラーメン": [
+   "414011",
+   "414021",
+   "414031",
+   "414041",
+   "414051",
+   "414061"
+  ],
+  "駿大祭": [
+   "415011",
+   "415021",
+   "415031",
+   "415041",
+   "415051",
+   "415061"
+  ]
+ },
+ "records": [
+  {
+   "utoolsId": "407011",
+   "name": "キラメキの勝負",
+   "category": "序盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "UAF",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "マイル"
+      },
+      {
+       "label": "対象フェーズ後半のどこか",
+       "value": "序盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 1.8,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "マイル"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "マイル"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "early",
+       "fraction": [
+        0.5,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ後半のどこか",
+        "value": "序盤"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "対象フェーズ後半のどこか",
+       "value": "序盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 1.8,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "early",
+       "fraction": [
+        0.5,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ後半のどこか",
+        "value": "序盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/407011",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み（2026-12-22ダブルチェックで訂正）",
+   "kind": "scenarioEvolution",
+   "scenario": "UAF"
+  },
+  {
+   "utoolsId": "407021",
+   "name": "燃えてきたッ！！",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "UAF",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "マイル"
+      },
+      {
+       "label": "フェーズ",
+       "value": "中盤"
+      },
+      {
+       "label": "順位を上げたとき",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 1.8,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "マイル"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "マイル"
+       }
+      },
+      {
+       "type": "phase",
+       "role": "check",
+       "phase": "mid",
+       "status": "normalized",
+       "raw": {
+        "label": "フェーズ",
+        "value": "中盤"
+       }
+      },
+      {
+       "type": "rankUp",
+       "role": "event",
+       "status": "normalized",
+       "raw": {
+        "label": "順位を上げたとき",
+        "value": null
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "フェーズ",
+       "value": "中盤"
+      },
+      {
+       "label": "順位を上げたとき",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 1.8,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      },
+      {
+       "type": "phase",
+       "role": "check",
+       "phase": "mid",
+       "status": "normalized",
+       "raw": {
+        "label": "フェーズ",
+        "value": "中盤"
+       }
+      },
+      {
+       "type": "rankUp",
+       "role": "event",
+       "status": "normalized",
+       "raw": {
+        "label": "順位を上げたとき",
+        "value": null
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 30,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/407021",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み（2026-12-22ダブルチェックで訂正）",
+   "kind": "scenarioEvolution",
+   "scenario": "UAF"
+  },
+  {
+   "utoolsId": "407031",
+   "name": "ベストを尽くして！",
+   "category": "終盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "UAF",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "マイル"
+      },
+      {
+       "label": "ラストスパート",
+       "value": null
+      },
+      {
+       "label": "対象フェーズ前半のどこか",
+       "value": "ラストスパート"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "マイル"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "マイル"
+       }
+      },
+      {
+       "type": "lastSpurt",
+       "role": "check",
+       "fastest": false,
+       "status": "normalized",
+       "raw": {
+        "label": "ラストスパート",
+        "value": null
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "lastSpurt",
+       "fraction": [
+        0,
+        0.5
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ前半のどこか",
+        "value": "ラストスパート"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "ラストスパート",
+       "value": null
+      },
+      {
+       "label": "対象フェーズ前半のどこか",
+       "value": "ラストスパート"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      },
+      {
+       "type": "lastSpurt",
+       "role": "check",
+       "fastest": false,
+       "status": "normalized",
+       "raw": {
+        "label": "ラストスパート",
+        "value": null
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "lastSpurt",
+       "fraction": [
+        0,
+        0.5
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ前半のどこか",
+        "value": "ラストスパート"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/407031",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み（2026-12-22ダブルチェックで訂正）",
+   "kind": "scenarioEvolution",
+   "scenario": "UAF"
+  },
+  {
+   "utoolsId": "407041",
+   "name": "無二の情熱",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "UAF",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "チャンミ条件",
+       "value": "1位~6位"
+      },
+      {
+       "label": "レースの距離",
+       "value": "マイル"
+      },
+      {
+       "label": "対象フェーズ後半のどこか",
+       "value": "中盤"
+      },
+      {
+       "label": "順位割合",
+       "value": "70%以上"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "rank",
+       "role": "check",
+       "ranges": {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 1,
+         "max": 6
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 1,
+         "max": 8
+        }
+       },
+       "status": "normalized",
+       "raw": [
+        {
+         "label": "チャンミ条件",
+         "value": "1位~6位"
+        },
+        {
+         "label": "順位割合",
+         "value": "70%以上"
+        }
+       ]
+      },
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "マイル"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "マイル"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0.5,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ後半のどこか",
+        "value": "中盤"
+       }
+      }
+     ],
+     "rankRanges": [
+      {
+       "championsMeeting": {
+        "runners": 9,
+        "min": 1,
+        "max": 6
+       },
+       "leagueOfHeroes": {
+        "runners": 12,
+        "min": 1,
+        "max": 8
+       },
+       "sources": [
+        "チャンミ条件=1位~6位",
+        "順位割合=70%以上"
+       ],
+       "status": "verified"
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/407041",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み（2026-12-22ダブルチェックで訂正）",
+   "kind": "scenarioEvolution",
+   "scenario": "UAF"
+  },
+  {
+   "utoolsId": "407051",
+   "name": "破竹の筋肉",
+   "category": "終盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "UAF",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "チャンミ条件",
+       "value": "2位~9位"
+      },
+      {
+       "label": "レースの距離",
+       "value": "マイル"
+      },
+      {
+       "label": "最終コーナーのどこか",
+       "value": null
+      },
+      {
+       "label": "順位割合",
+       "value": "25%以下"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 1.8,
+     "normalizedConditions": [
+      {
+       "type": "rank",
+       "role": "check",
+       "ranges": {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 2,
+         "max": 9
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 3,
+         "max": 12
+        }
+       },
+       "status": "normalized",
+       "raw": [
+        {
+         "label": "チャンミ条件",
+         "value": "2位~9位"
+        },
+        {
+         "label": "順位割合",
+         "value": "25%以下"
+        }
+       ]
+      },
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "マイル"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "マイル"
+       }
+      },
+      {
+       "type": "segmentWindow",
+       "role": "window",
+       "segment": "finalCorner",
+       "status": "normalized",
+       "raw": {
+        "label": "最終コーナーのどこか",
+        "value": null
+       }
+      }
+     ],
+     "rankRanges": [
+      {
+       "championsMeeting": {
+        "runners": 9,
+        "min": 2,
+        "max": 9
+       },
+       "leagueOfHeroes": {
+        "runners": 12,
+        "min": 3,
+        "max": 12
+       },
+       "sources": [
+        "チャンミ条件=2位~9位",
+        "順位割合=25%以下"
+       ],
+       "status": "verified"
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/407051",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み（2026-12-22ダブルチェックで訂正）",
+   "kind": "scenarioEvolution",
+   "scenario": "UAF"
+  },
+  {
+   "utoolsId": "407061",
+   "name": "ステイチューン！",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・UAF",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "チャンミ条件",
+       "value": "1位~6位"
+      },
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      },
+      {
+       "label": "順位割合",
+       "value": "70%以上"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "rankRanges": [
+      {
+       "championsMeeting": {
+        "runners": 9,
+        "min": 1,
+        "max": 6
+       },
+       "leagueOfHeroes": {
+        "runners": 12,
+        "min": 1,
+        "max": 8
+       },
+       "sources": [
+        "順位割合=70%以上"
+       ],
+       "status": "verified"
+      }
+     ],
+     "normalizedConditions": [
+      {
+       "type": "rank",
+       "role": "check",
+       "ranges": {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 1,
+         "max": 6
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 1,
+         "max": 8
+        }
+       },
+       "status": "normalized",
+       "raw": [
+        {
+         "label": "チャンミ条件",
+         "value": "1位~6位"
+        },
+        {
+         "label": "順位割合",
+         "value": "70%以上"
+        }
+       ]
+      },
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/407061",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "UAF"
+  },
+  {
+   "utoolsId": "407071",
+   "name": "繋がる高揚感",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・UAF",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "チャンミ条件",
+       "value": "2位~9位"
+      },
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      },
+      {
+       "label": "順位割合",
+       "value": "25%以下"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "rankRanges": [
+      {
+       "championsMeeting": {
+        "runners": 9,
+        "min": 2,
+        "max": 9
+       },
+       "leagueOfHeroes": {
+        "runners": 12,
+        "min": 3,
+        "max": 12
+       },
+       "sources": [
+        "順位割合=25%以下"
+       ],
+       "status": "verified"
+      }
+     ],
+     "normalizedConditions": [
+      {
+       "type": "rank",
+       "role": "check",
+       "ranges": {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 2,
+         "max": 9
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 3,
+         "max": 12
+        }
+       },
+       "status": "normalized",
+       "raw": [
+        {
+         "label": "チャンミ条件",
+         "value": "2位~9位"
+        },
+        {
+         "label": "順位割合",
+         "value": "25%以下"
+        }
+       ]
+      },
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/407071",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "UAF"
+  },
+  {
+   "utoolsId": "408011",
+   "name": "敬愛ッ！ウママニア",
+   "category": "特定条件",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・豊食祭",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "短距離"
+      },
+      {
+       "label": "近くのウマ娘",
+       "value": "3人以上"
+      },
+      {
+       "label": "発動可能タイミング",
+       "value": "5秒以降"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "短距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "短距離"
+       }
+      },
+      {
+       "type": "nearbyCount",
+       "role": "check",
+       "min": 3,
+       "status": "normalized",
+       "raw": {
+        "label": "近くのウマ娘",
+        "value": "3人以上"
+       }
+      },
+      {
+       "type": "earliestTime",
+       "role": "window",
+       "secondsMin": 5,
+       "status": "normalized",
+       "raw": {
+        "label": "発動可能タイミング",
+        "value": "5秒以降"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "マイル"
+      },
+      {
+       "label": "近くのウマ娘",
+       "value": "3人以上"
+      },
+      {
+       "label": "発動可能タイミング",
+       "value": "5秒以降"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "マイル"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "マイル"
+       }
+      },
+      {
+       "type": "nearbyCount",
+       "role": "check",
+       "min": 3,
+       "status": "normalized",
+       "raw": {
+        "label": "近くのウマ娘",
+        "value": "3人以上"
+       }
+      },
+      {
+       "type": "earliestTime",
+       "role": "window",
+       "secondsMin": 5,
+       "status": "normalized",
+       "raw": {
+        "label": "発動可能タイミング",
+        "value": "5秒以降"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/408011",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "豊食祭"
+  },
+  {
+   "utoolsId": "408021",
+   "name": "お待ちどおさま！",
+   "category": "終盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・豊食祭",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "チャンミ条件",
+       "value": "4位~9位"
+      },
+      {
+       "label": "レースの距離",
+       "value": "短距離"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "終盤以降"
+      },
+      {
+       "label": "順位割合",
+       "value": "40%以下"
+      },
+      {
+       "label": "追い越し状態",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "acceleration",
+       "value": 0.4,
+       "unit": "m/s²"
+      }
+     ],
+     "durationSec": 2,
+     "rankRanges": [
+      {
+       "championsMeeting": {
+        "runners": 9,
+        "min": 4,
+        "max": 9
+       },
+       "leagueOfHeroes": {
+        "runners": 12,
+        "min": 5,
+        "max": 12
+       },
+       "sources": [
+        "順位割合=40%以下"
+       ],
+       "status": "verified"
+      }
+     ],
+     "normalizedConditions": [
+      {
+       "type": "rank",
+       "role": "check",
+       "ranges": {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 4,
+         "max": 9
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 5,
+         "max": 12
+        }
+       },
+       "status": "normalized",
+       "raw": [
+        {
+         "label": "チャンミ条件",
+         "value": "4位~9位"
+        },
+        {
+         "label": "順位割合",
+         "value": "40%以下"
+        }
+       ]
+      },
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "短距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "短距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "late",
+       "fraction": [
+        0,
+        1
+       ],
+       "modifier": "onward",
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "終盤以降"
+       }
+      },
+      {
+       "type": "overtaking",
+       "role": "event",
+       "status": "normalized",
+       "raw": {
+        "label": "追い越し状態",
+        "value": null
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "チャンミ条件",
+       "value": "4位~9位"
+      },
+      {
+       "label": "レースの距離",
+       "value": "マイル"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "終盤以降"
+      },
+      {
+       "label": "順位割合",
+       "value": "40%以下"
+      },
+      {
+       "label": "追い越し状態",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "acceleration",
+       "value": 0.4,
+       "unit": "m/s²"
+      }
+     ],
+     "durationSec": 2,
+     "rankRanges": [
+      {
+       "championsMeeting": {
+        "runners": 9,
+        "min": 4,
+        "max": 9
+       },
+       "leagueOfHeroes": {
+        "runners": 12,
+        "min": 5,
+        "max": 12
+       },
+       "sources": [
+        "順位割合=40%以下"
+       ],
+       "status": "verified"
+      }
+     ],
+     "normalizedConditions": [
+      {
+       "type": "rank",
+       "role": "check",
+       "ranges": {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 4,
+         "max": 9
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 5,
+         "max": 12
+        }
+       },
+       "status": "normalized",
+       "raw": [
+        {
+         "label": "チャンミ条件",
+         "value": "4位~9位"
+        },
+        {
+         "label": "順位割合",
+         "value": "40%以下"
+        }
+       ]
+      },
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "マイル"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "マイル"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "late",
+       "fraction": [
+        0,
+        1
+       ],
+       "modifier": "onward",
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "終盤以降"
+       }
+      },
+      {
+       "type": "overtaking",
+       "role": "event",
+       "status": "normalized",
+       "raw": {
+        "label": "追い越し状態",
+        "value": null
+       }
+      }
+     ]
+    },
+    {
+     "relation": "after",
+     "conditions": [
+      {
+       "label": "他効果を発動済",
+       "value": null
+      },
+      {
+       "label": "残り距離",
+       "value": "200m以下"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.15,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "otherSkillActivated",
+       "role": "accumulated",
+       "status": "normalized",
+       "raw": {
+        "label": "他効果を発動済",
+        "value": null
+       }
+      },
+      {
+       "type": "remainingDistance",
+       "role": "check",
+       "metersMax": 200,
+       "status": "approx",
+       "note": "他にwindowがなければ発動位置の境界として扱う",
+       "raw": {
+        "label": "残り距離",
+        "value": "200m以下"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/408021",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "豊食祭"
+  },
+  {
+   "utoolsId": "408031",
+   "name": "ここらで味変！",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・豊食祭",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "短距離"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 1.8,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "短距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "短距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "マイル"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 1.8,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "マイル"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "マイル"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/408031",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "豊食祭"
+  },
+  {
+   "utoolsId": "408041",
+   "name": "即席三ツ星コーナリング",
+   "category": "特定条件",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・豊食祭",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "短距離"
+      },
+      {
+       "label": "全てのコーナーのどこか",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "短距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "短距離"
+       }
+      },
+      {
+       "type": "segmentWindow",
+       "role": "window",
+       "segment": "anyCorner",
+       "status": "normalized",
+       "raw": {
+        "label": "全てのコーナーのどこか",
+        "value": null
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/408041",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "豊食祭"
+  },
+  {
+   "utoolsId": "408051",
+   "name": "耕せ！開墾スプリント",
+   "category": "終盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・豊食祭",
+   "blocks": [
+    {
+     "relation": "after",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "短距離"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "終盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "acceleration",
+       "value": 0.4,
+       "unit": "m/s²"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "短距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "短距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "late",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "終盤"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "after",
+     "conditions": [
+      {
+       "label": "他効果を発動済",
+       "value": null
+      },
+      {
+       "label": "残り距離",
+       "value": "200m以下"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.15,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "otherSkillActivated",
+       "role": "accumulated",
+       "status": "normalized",
+       "raw": {
+        "label": "他効果を発動済",
+        "value": null
+       }
+      },
+      {
+       "type": "remainingDistance",
+       "role": "check",
+       "metersMax": 200,
+       "status": "approx",
+       "note": "他にwindowがなければ発動位置の境界として扱う",
+       "raw": {
+        "label": "残り距離",
+        "value": "200m以下"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/408051",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "豊食祭"
+  },
+  {
+   "utoolsId": "408061",
+   "name": "曲線のグランシェフ",
+   "category": "特定条件",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・豊食祭",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "短距離"
+      },
+      {
+       "label": "全てのコーナーのどこか",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "acceleration",
+       "value": 0.4,
+       "unit": "m/s²"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "短距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "短距離"
+       }
+      },
+      {
+       "type": "segmentWindow",
+       "role": "window",
+       "segment": "anyCorner",
+       "status": "normalized",
+       "raw": {
+        "label": "全てのコーナーのどこか",
+        "value": null
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "マイル"
+      },
+      {
+       "label": "全てのコーナーのどこか",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "acceleration",
+       "value": 0.4,
+       "unit": "m/s²"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "マイル"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "マイル"
+       }
+      },
+      {
+       "type": "segmentWindow",
+       "role": "window",
+       "segment": "anyCorner",
+       "status": "normalized",
+       "raw": {
+        "label": "全てのコーナーのどこか",
+        "value": null
+       }
+      }
+     ]
+    },
+    {
+     "relation": "after",
+     "conditions": [
+      {
+       "label": "他効果を発動済",
+       "value": null
+      },
+      {
+       "label": "残り距離",
+       "value": "200m以下"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.15,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "otherSkillActivated",
+       "role": "accumulated",
+       "status": "normalized",
+       "raw": {
+        "label": "他効果を発動済",
+        "value": null
+       }
+      },
+      {
+       "type": "remainingDistance",
+       "role": "check",
+       "metersMax": 200,
+       "status": "approx",
+       "note": "他にwindowがなければ発動位置の境界として扱う",
+       "raw": {
+        "label": "残り距離",
+        "value": "200m以下"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 30,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/408061",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "豊食祭"
+  },
+  {
+   "utoolsId": "409011",
+   "name": "モンスターマシン",
+   "category": "終盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・メカ",
+   "blocks": [
+    {
+     "relation": "after",
+     "conditions": [
+      {
+       "label": "トップとの差",
+       "value": "10m以下"
+      },
+      {
+       "label": "走行割合",
+       "value": "60%以上"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      },
+      {
+       "label": "",
+       "value": "＋"
+      },
+      {
+       "label": "レースの距離",
+       "value": "長距離"
+      },
+      {
+       "label": "作戦",
+       "value": "先行"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "終盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "acceleration",
+       "value": 0.4,
+       "unit": "m/s²"
+      }
+     ],
+     "durationSec": 1.2,
+     "normalizedConditions": [
+      {
+       "type": "gapToLeader",
+       "role": "check",
+       "max": 10,
+       "status": "normalized",
+       "raw": {
+        "label": "トップとの差",
+        "value": "10m以下"
+       }
+      },
+      {
+       "type": "progress",
+       "role": "check",
+       "fractionMin": 0.6,
+       "status": "approx",
+       "note": "他にwindowがなければ発動位置の境界として扱う",
+       "raw": {
+        "label": "走行割合",
+        "value": "60%以上"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      },
+      {
+       "type": "stageSeparator",
+       "role": "modifier",
+       "status": "normalized",
+       "note": "条件ではなく前段/後段の区切り記号。ブロック構造は個別ページと照合済み（2026-12-24）",
+       "raw": {
+        "label": "",
+        "value": "＋"
+       }
+      },
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "長距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "長距離"
+       }
+      },
+      {
+       "type": "runningStyle",
+       "role": "static",
+       "styles": [
+        "先行"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "作戦",
+        "value": "先行"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "late",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "終盤"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "after",
+     "conditions": [
+      {
+       "label": "他効果を発動済",
+       "value": null
+      },
+      {
+       "label": "最終直線",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.15,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "otherSkillActivated",
+       "role": "accumulated",
+       "status": "normalized",
+       "raw": {
+        "label": "他効果を発動済",
+        "value": null
+       }
+      },
+      {
+       "type": "trackSegment",
+       "role": "window",
+       "segment": "finalStraight",
+       "trigger": "segmentEntry",
+       "sampling": "earliest",
+       "status": "normalized",
+       "raw": {
+        "label": "最終直線",
+        "value": null
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/409011",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み（2026-12-22ダブルチェックで訂正）",
+   "kind": "scenarioEvolution",
+   "scenario": "メカ"
+  },
+  {
+   "utoolsId": "409021",
+   "name": "リカバリーシーケンス",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・メカ",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      },
+      {
+       "label": "コーナーではない",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "recovery",
+       "value": 5.5,
+       "unit": "%"
+      },
+      {
+       "type": "currentSpeed",
+       "value": 0.25,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      },
+      {
+       "type": "trackSegment",
+       "role": "check",
+       "segment": "notCorner",
+       "status": "normalized",
+       "raw": {
+        "label": "コーナーではない",
+        "value": null
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "長距離"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      },
+      {
+       "label": "コーナーではない",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "recovery",
+       "value": 5.5,
+       "unit": "%"
+      },
+      {
+       "type": "currentSpeed",
+       "value": 0.25,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "長距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "長距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      },
+      {
+       "type": "trackSegment",
+       "role": "check",
+       "segment": "notCorner",
+       "status": "normalized",
+       "raw": {
+        "label": "コーナーではない",
+        "value": null
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/409021",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "メカ"
+  },
+  {
+   "utoolsId": "409031",
+   "name": "システムオールグリーン",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・メカ",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.35,
+       "unit": "m/s"
+      },
+      {
+       "type": "recovery",
+       "value": 3.5,
+       "unit": "%"
+      }
+     ],
+     "durationSec": 4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/409031",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "メカ"
+  },
+  {
+   "utoolsId": "409041",
+   "name": "リミッター解除",
+   "category": "終盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・メカ",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "ラストスパート",
+       "value": null
+      },
+      {
+       "label": "対象フェーズ前半のどこか",
+       "value": "ラストスパート"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      },
+      {
+       "type": "lastSpurt",
+       "role": "check",
+       "fastest": false,
+       "status": "normalized",
+       "raw": {
+        "label": "ラストスパート",
+        "value": null
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "lastSpurt",
+       "fraction": [
+        0,
+        0.5
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ前半のどこか",
+        "value": "ラストスパート"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "長距離"
+      },
+      {
+       "label": "ラストスパート",
+       "value": null
+      },
+      {
+       "label": "対象フェーズ前半のどこか",
+       "value": "ラストスパート"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "長距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "長距離"
+       }
+      },
+      {
+       "type": "lastSpurt",
+       "role": "check",
+       "fastest": false,
+       "status": "normalized",
+       "raw": {
+        "label": "ラストスパート",
+        "value": null
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "lastSpurt",
+       "fraction": [
+        0,
+        0.5
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ前半のどこか",
+        "value": "ラストスパート"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/409041",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "メカ"
+  },
+  {
+   "utoolsId": "409051",
+   "name": "先頭維持アルゴリズム",
+   "category": "特定条件",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・メカ",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "2000m以上"
+      },
+      {
+       "label": "作戦",
+       "value": "逃げ"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤以前"
+      },
+      {
+       "label": "発動可能タイミング",
+       "value": "5秒以降"
+      },
+      {
+       "label": "順位を下げたとき",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "meters": {
+        "min": 2000
+       },
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "2000m以上"
+       }
+      },
+      {
+       "type": "runningStyle",
+       "role": "static",
+       "styles": [
+        "逃げ"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "作戦",
+        "value": "逃げ"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "modifier": "before",
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤以前"
+       }
+      },
+      {
+       "type": "earliestTime",
+       "role": "window",
+       "secondsMin": 5,
+       "status": "normalized",
+       "raw": {
+        "label": "発動可能タイミング",
+        "value": "5秒以降"
+       }
+      },
+      {
+       "type": "rankDown",
+       "role": "event",
+       "status": "normalized",
+       "raw": {
+        "label": "順位を下げたとき",
+        "value": null
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "2000m以上"
+      },
+      {
+       "label": "作戦",
+       "value": "逃げ"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤以前"
+      },
+      {
+       "label": "競り合い",
+       "value": "2秒以上"
+      },
+      {
+       "label": "発動可能タイミング",
+       "value": "5秒以降"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "meters": {
+        "min": 2000
+       },
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "2000m以上"
+       }
+      },
+      {
+       "type": "runningStyle",
+       "role": "static",
+       "styles": [
+        "逃げ"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "作戦",
+        "value": "逃げ"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "modifier": "before",
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤以前"
+       }
+      },
+      {
+       "type": "duelDuration",
+       "role": "accumulated",
+       "secondsMin": 2,
+       "status": "normalized",
+       "raw": {
+        "label": "競り合い",
+        "value": "2秒以上"
+       }
+      },
+      {
+       "type": "earliestTime",
+       "role": "window",
+       "secondsMin": 5,
+       "status": "normalized",
+       "raw": {
+        "label": "発動可能タイミング",
+        "value": "5秒以降"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/409051",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "メカ"
+  },
+  {
+   "utoolsId": "409061",
+   "name": "弧線のトップスカラー",
+   "category": "特定条件",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・メカ",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "全てのコーナーのどこか",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      },
+      {
+       "type": "segmentWindow",
+       "role": "window",
+       "segment": "anyCorner",
+       "status": "normalized",
+       "raw": {
+        "label": "全てのコーナーのどこか",
+        "value": null
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "長距離"
+      },
+      {
+       "label": "全てのコーナーのどこか",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "長距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "長距離"
+       }
+      },
+      {
+       "type": "segmentWindow",
+       "role": "window",
+       "segment": "anyCorner",
+       "status": "normalized",
+       "raw": {
+        "label": "全てのコーナーのどこか",
+        "value": null
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 30,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/409061",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "メカ"
+  },
+  {
+   "utoolsId": "410011",
+   "name": "伝説降臨",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・レジェンズ",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "currentSpeed",
+       "value": 0.35,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 4,
+     "normalizedConditions": [
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/410011",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "レジェンズ"
+  },
+  {
+   "utoolsId": "410021",
+   "name": "疾風より先へ",
+   "category": "特定条件",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・レジェンズ",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "直線のどこか",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "segmentWindow",
+       "role": "window",
+       "segment": "straight",
+       "status": "normalized",
+       "raw": {
+        "label": "直線のどこか",
+        "value": null
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 30,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/410021",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "レジェンズ"
+  },
+  {
+   "utoolsId": "410031",
+   "name": "革命の岐路",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・レジェンズ",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 1.8,
+     "normalizedConditions": [
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/410031",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "レジェンズ"
+  },
+  {
+   "utoolsId": "410041",
+   "name": "夢の先駆者",
+   "category": "序盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・レジェンズ",
+   "blocks": [
+    {
+     "relation": "after",
+     "conditions": [
+      {
+       "label": "作戦",
+       "value": "逃げ"
+      },
+      {
+       "label": "条件なし",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "acceleration",
+       "value": 0.4,
+       "unit": "m/s²"
+      }
+     ],
+     "durationSec": 1.2,
+     "normalizedConditions": [
+      {
+       "type": "runningStyle",
+       "role": "static",
+       "styles": [
+        "逃げ"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "作戦",
+        "value": "逃げ"
+       }
+      },
+      {
+       "type": "always",
+       "role": "check",
+       "status": "normalized",
+       "raw": {
+        "label": "条件なし",
+        "value": null
+       }
+      }
+     ]
+    },
+    {
+     "relation": "after",
+     "conditions": [
+      {
+       "label": "他効果を発動済",
+       "value": null
+      },
+      {
+       "label": "ラストスパート",
+       "value": null
+      },
+      {
+       "label": "対象フェーズ前半のどこか",
+       "value": "ラストスパート"
+      }
+     ],
+     "effects": [
+      {
+       "type": "currentSpeed",
+       "value": 0.15,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "otherSkillActivated",
+       "role": "accumulated",
+       "status": "normalized",
+       "raw": {
+        "label": "他効果を発動済",
+        "value": null
+       }
+      },
+      {
+       "type": "lastSpurt",
+       "role": "check",
+       "fastest": false,
+       "status": "normalized",
+       "raw": {
+        "label": "ラストスパート",
+        "value": null
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "lastSpurt",
+       "fraction": [
+        0,
+        0.5
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ前半のどこか",
+        "value": "ラストスパート"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/410041",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "レジェンズ"
+  },
+  {
+   "utoolsId": "410051",
+   "name": "幾星霜が導く一手",
+   "category": "終盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・レジェンズ",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "チャンミ条件",
+       "value": "1位~6位"
+      },
+      {
+       "label": "作戦",
+       "value": "先行"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "終盤以降"
+      },
+      {
+       "label": "残り距離",
+       "value": "600m以上"
+      },
+      {
+       "label": "順位割合",
+       "value": "70%以上"
+      },
+      {
+       "label": "最終コーナー",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "acceleration",
+       "value": 0.4,
+       "unit": "m/s²"
+      }
+     ],
+     "durationSec": 0.9,
+     "rankRanges": [
+      {
+       "championsMeeting": {
+        "runners": 9,
+        "min": 1,
+        "max": 6
+       },
+       "leagueOfHeroes": {
+        "runners": 12,
+        "min": 1,
+        "max": 8
+       },
+       "sources": [
+        "順位割合=70%以上"
+       ],
+       "status": "verified"
+      }
+     ],
+     "normalizedConditions": [
+      {
+       "type": "rank",
+       "role": "check",
+       "ranges": {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 1,
+         "max": 6
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 1,
+         "max": 8
+        }
+       },
+       "status": "normalized",
+       "raw": [
+        {
+         "label": "チャンミ条件",
+         "value": "1位~6位"
+        },
+        {
+         "label": "順位割合",
+         "value": "70%以上"
+        }
+       ]
+      },
+      {
+       "type": "runningStyle",
+       "role": "static",
+       "styles": [
+        "先行"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "作戦",
+        "value": "先行"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "late",
+       "fraction": [
+        0,
+        1
+       ],
+       "modifier": "onward",
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "終盤以降"
+       }
+      },
+      {
+       "type": "remainingDistance",
+       "role": "check",
+       "metersMin": 600,
+       "status": "approx",
+       "note": "他にwindowがなければ発動位置の境界として扱う",
+       "raw": {
+        "label": "残り距離",
+        "value": "600m以上"
+       }
+      },
+      {
+       "type": "trackSegment",
+       "role": "check",
+       "segment": "finalCorner",
+       "status": "normalized",
+       "raw": {
+        "label": "最終コーナー",
+        "value": null
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "チャンミ条件",
+       "value": "1位~6位"
+      },
+      {
+       "label": "作戦",
+       "value": "差し"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "終盤以降"
+      },
+      {
+       "label": "残り距離",
+       "value": "600m以上"
+      },
+      {
+       "label": "順位割合",
+       "value": "70%以上"
+      },
+      {
+       "label": "最終コーナー",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "acceleration",
+       "value": 0.4,
+       "unit": "m/s²"
+      }
+     ],
+     "durationSec": 0.9,
+     "rankRanges": [
+      {
+       "championsMeeting": {
+        "runners": 9,
+        "min": 1,
+        "max": 6
+       },
+       "leagueOfHeroes": {
+        "runners": 12,
+        "min": 1,
+        "max": 8
+       },
+       "sources": [
+        "順位割合=70%以上"
+       ],
+       "status": "verified"
+      }
+     ],
+     "normalizedConditions": [
+      {
+       "type": "rank",
+       "role": "check",
+       "ranges": {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 1,
+         "max": 6
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 1,
+         "max": 8
+        }
+       },
+       "status": "normalized",
+       "raw": [
+        {
+         "label": "チャンミ条件",
+         "value": "1位~6位"
+        },
+        {
+         "label": "順位割合",
+         "value": "70%以上"
+        }
+       ]
+      },
+      {
+       "type": "runningStyle",
+       "role": "static",
+       "styles": [
+        "差し"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "作戦",
+        "value": "差し"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "late",
+       "fraction": [
+        0,
+        1
+       ],
+       "modifier": "onward",
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "終盤以降"
+       }
+      },
+      {
+       "type": "remainingDistance",
+       "role": "check",
+       "metersMin": 600,
+       "status": "approx",
+       "note": "他にwindowがなければ発動位置の境界として扱う",
+       "raw": {
+        "label": "残り距離",
+        "value": "600m以上"
+       }
+      },
+      {
+       "type": "trackSegment",
+       "role": "check",
+       "segment": "finalCorner",
+       "status": "normalized",
+       "raw": {
+        "label": "最終コーナー",
+        "value": null
+       }
+      }
+     ]
+    },
+    {
+     "relation": "after",
+     "conditions": [
+      {
+       "label": "他効果を発動済",
+       "value": null
+      },
+      {
+       "label": "最終直線",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "currentSpeed",
+       "value": 0.15,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "otherSkillActivated",
+       "role": "accumulated",
+       "status": "normalized",
+       "raw": {
+        "label": "他効果を発動済",
+        "value": null
+       }
+      },
+      {
+       "type": "trackSegment",
+       "role": "window",
+       "segment": "finalStraight",
+       "trigger": "segmentEntry",
+       "sampling": "earliest",
+       "status": "normalized",
+       "raw": {
+        "label": "最終直線",
+        "value": null
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/410051",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "レジェンズ"
+  },
+  {
+   "utoolsId": "410061",
+   "name": "雲上飛翔",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・レジェンズ",
+   "blocks": [
+    {
+     "relation": "after",
+     "conditions": [
+      {
+       "label": "チャンミ条件",
+       "value": "4位~9位"
+      },
+      {
+       "label": "作戦",
+       "value": "追込"
+      },
+      {
+       "label": "対象フェーズ後半のどこか",
+       "value": "中盤"
+      },
+      {
+       "label": "順位割合",
+       "value": "40%以下"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.35,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "rankRanges": [
+      {
+       "championsMeeting": {
+        "runners": 9,
+        "min": 4,
+        "max": 9
+       },
+       "leagueOfHeroes": {
+        "runners": 12,
+        "min": 5,
+        "max": 12
+       },
+       "sources": [
+        "順位割合=40%以下"
+       ],
+       "status": "verified"
+      }
+     ],
+     "normalizedConditions": [
+      {
+       "type": "rank",
+       "role": "check",
+       "ranges": {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 4,
+         "max": 9
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 5,
+         "max": 12
+        }
+       },
+       "status": "normalized",
+       "raw": [
+        {
+         "label": "チャンミ条件",
+         "value": "4位~9位"
+        },
+        {
+         "label": "順位割合",
+         "value": "40%以下"
+        }
+       ]
+      },
+      {
+       "type": "runningStyle",
+       "role": "static",
+       "styles": [
+        "追込"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "作戦",
+        "value": "追込"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0.5,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ後半のどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "after",
+     "conditions": [
+      {
+       "label": "他効果を発動済",
+       "value": null
+      },
+      {
+       "label": "ラストスパート",
+       "value": null
+      },
+      {
+       "label": "対象フェーズ前半のどこか",
+       "value": "ラストスパート"
+      }
+     ],
+     "effects": [
+      {
+       "type": "currentSpeed",
+       "value": 0.15,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "otherSkillActivated",
+       "role": "accumulated",
+       "status": "normalized",
+       "raw": {
+        "label": "他効果を発動済",
+        "value": null
+       }
+      },
+      {
+       "type": "lastSpurt",
+       "role": "check",
+       "fastest": false,
+       "status": "normalized",
+       "raw": {
+        "label": "ラストスパート",
+        "value": null
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "lastSpurt",
+       "fraction": [
+        0,
+        0.5
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ前半のどこか",
+        "value": "ラストスパート"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/410061",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "レジェンズ"
+  },
+  {
+   "utoolsId": "411011",
+   "name": "開拓者の軌跡",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・無人島",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "長距離"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "長距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "長距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/411011",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "無人島"
+  },
+  {
+   "utoolsId": "411021",
+   "name": "未知へのトライアル",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・無人島",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.35,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "長距離"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.35,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "長距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "長距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/411021",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "無人島"
+  },
+  {
+   "utoolsId": "411031",
+   "name": "不屈のサバイバル魂",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・無人島",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "対象フェーズのコーナー",
+       "value": "中盤"
+      },
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.25,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 4,
+     "normalizedConditions": [
+      {
+       "type": "phaseCornerWindow",
+       "role": "window",
+       "phase": "mid",
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのコーナー",
+        "value": "中盤"
+       }
+      },
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "対象フェーズのコーナー",
+       "value": "中盤"
+      },
+      {
+       "label": "レースの距離",
+       "value": "長距離"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.25,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 4,
+     "normalizedConditions": [
+      {
+       "type": "phaseCornerWindow",
+       "role": "window",
+       "phase": "mid",
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのコーナー",
+        "value": "中盤"
+       }
+      },
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "長距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "長距離"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "after",
+     "conditions": [
+      {
+       "label": "他効果を発動済",
+       "value": null
+      },
+      {
+       "label": "最終直線",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "currentSpeed",
+       "value": 0.15,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "otherSkillActivated",
+       "role": "accumulated",
+       "status": "normalized",
+       "raw": {
+        "label": "他効果を発動済",
+        "value": null
+       }
+      },
+      {
+       "type": "trackSegment",
+       "role": "window",
+       "segment": "finalStraight",
+       "trigger": "segmentEntry",
+       "sampling": "earliest",
+       "status": "normalized",
+       "raw": {
+        "label": "最終直線",
+        "value": null
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/411031",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "無人島"
+  },
+  {
+   "utoolsId": "411041",
+   "name": "大地を揺るがす疾走",
+   "category": "終盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・無人島",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "ラストスパート",
+       "value": null
+      },
+      {
+       "label": "対象フェーズ前半のどこか",
+       "value": "ラストスパート"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      },
+      {
+       "type": "lastSpurt",
+       "role": "check",
+       "fastest": false,
+       "status": "normalized",
+       "raw": {
+        "label": "ラストスパート",
+        "value": null
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "lastSpurt",
+       "fraction": [
+        0,
+        0.5
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ前半のどこか",
+        "value": "ラストスパート"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "長距離"
+      },
+      {
+       "label": "ラストスパート",
+       "value": null
+      },
+      {
+       "label": "対象フェーズ前半のどこか",
+       "value": "ラストスパート"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "長距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "長距離"
+       }
+      },
+      {
+       "type": "lastSpurt",
+       "role": "check",
+       "fastest": false,
+       "status": "normalized",
+       "raw": {
+        "label": "ラストスパート",
+        "value": null
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "lastSpurt",
+       "fraction": [
+        0,
+        0.5
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ前半のどこか",
+        "value": "ラストスパート"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/411041",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "無人島"
+  },
+  {
+   "utoolsId": "411051",
+   "name": "ワイルドアットハート",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・無人島",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "チャンミ条件",
+       "value": "2位~9位"
+      },
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      },
+      {
+       "label": "順位割合",
+       "value": "25%以下"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "rankRanges": [
+      {
+       "championsMeeting": {
+        "runners": 9,
+        "min": 2,
+        "max": 9
+       },
+       "leagueOfHeroes": {
+        "runners": 12,
+        "min": 3,
+        "max": 12
+       },
+       "sources": [
+        "順位割合=25%以下"
+       ],
+       "status": "verified"
+      }
+     ],
+     "normalizedConditions": [
+      {
+       "type": "rank",
+       "role": "check",
+       "ranges": {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 2,
+         "max": 9
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 3,
+         "max": 12
+        }
+       },
+       "status": "normalized",
+       "raw": [
+        {
+         "label": "チャンミ条件",
+         "value": "2位~9位"
+        },
+        {
+         "label": "順位割合",
+         "value": "25%以下"
+        }
+       ]
+      },
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/411051",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "無人島"
+  },
+  {
+   "utoolsId": "411061",
+   "name": "大自然の鼓動",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・無人島",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "チャンミ条件",
+       "value": "1位~6位"
+      },
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      },
+      {
+       "label": "順位割合",
+       "value": "70%以上"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "rankRanges": [
+      {
+       "championsMeeting": {
+        "runners": 9,
+        "min": 1,
+        "max": 6
+       },
+       "leagueOfHeroes": {
+        "runners": 12,
+        "min": 1,
+        "max": 8
+       },
+       "sources": [
+        "順位割合=70%以上"
+       ],
+       "status": "verified"
+      }
+     ],
+     "normalizedConditions": [
+      {
+       "type": "rank",
+       "role": "check",
+       "ranges": {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 1,
+         "max": 6
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 1,
+         "max": 8
+        }
+       },
+       "status": "normalized",
+       "raw": [
+        {
+         "label": "チャンミ条件",
+         "value": "1位~6位"
+        },
+        {
+         "label": "順位割合",
+         "value": "70%以上"
+        }
+       ]
+      },
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/411061",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "無人島"
+  },
+  {
+   "utoolsId": "412011",
+   "name": "走り湯ダッシュ",
+   "category": "特定条件",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・温泉",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "近くのレーン後方にウマ娘がいる秒数",
+       "value": "3秒以上"
+      },
+      {
+       "label": "発動可能タイミング",
+       "value": "10秒以降"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "nearbyBehindDuration",
+       "role": "accumulated",
+       "secondsMin": 3,
+       "status": "normalized",
+       "raw": {
+        "label": "近くのレーン後方にウマ娘がいる秒数",
+        "value": "3秒以上"
+       }
+      },
+      {
+       "type": "earliestTime",
+       "role": "window",
+       "secondsMin": 10,
+       "status": "normalized",
+       "raw": {
+        "label": "発動可能タイミング",
+        "value": "10秒以降"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 30,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/412011",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "温泉"
+  },
+  {
+   "utoolsId": "412021",
+   "name": "一番風呂いただきます！",
+   "category": "序盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・温泉",
+   "blocks": [
+    {
+     "relation": "after",
+     "conditions": [
+      {
+       "label": "作戦",
+       "value": "逃げ"
+      },
+      {
+       "label": "条件なし",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "acceleration",
+       "value": 0.4,
+       "unit": "m/s²"
+      }
+     ],
+     "durationSec": 1.2,
+     "normalizedConditions": [
+      {
+       "type": "runningStyle",
+       "role": "static",
+       "styles": [
+        "逃げ"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "作戦",
+        "value": "逃げ"
+       }
+      },
+      {
+       "type": "always",
+       "role": "check",
+       "status": "normalized",
+       "raw": {
+        "label": "条件なし",
+        "value": null
+       }
+      }
+     ]
+    },
+    {
+     "relation": "after",
+     "conditions": [
+      {
+       "label": "他効果を発動済",
+       "value": null
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.15,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "otherSkillActivated",
+       "role": "accumulated",
+       "status": "normalized",
+       "raw": {
+        "label": "他効果を発動済",
+        "value": null
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/412021",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "温泉"
+  },
+  {
+   "utoolsId": "412031",
+   "name": "噴泉スピリット",
+   "category": "特定条件",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・温泉",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "作戦",
+       "value": "先行"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤以前"
+      },
+      {
+       "label": "発動可能タイミング",
+       "value": "5秒以降"
+      },
+      {
+       "label": "順位を下げたとき",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "currentSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "runningStyle",
+       "role": "static",
+       "styles": [
+        "先行"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "作戦",
+        "value": "先行"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "modifier": "before",
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤以前"
+       }
+      },
+      {
+       "type": "earliestTime",
+       "role": "window",
+       "secondsMin": 5,
+       "status": "normalized",
+       "raw": {
+        "label": "発動可能タイミング",
+        "value": "5秒以降"
+       }
+      },
+      {
+       "type": "rankDown",
+       "role": "event",
+       "status": "normalized",
+       "raw": {
+        "label": "順位を下げたとき",
+        "value": null
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "作戦",
+       "value": "先行"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤以前"
+      },
+      {
+       "label": "競り合い",
+       "value": "2秒以上"
+      },
+      {
+       "label": "発動可能タイミング",
+       "value": "5秒以降"
+      }
+     ],
+     "effects": [
+      {
+       "type": "currentSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "runningStyle",
+       "role": "static",
+       "styles": [
+        "先行"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "作戦",
+        "value": "先行"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "modifier": "before",
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤以前"
+       }
+      },
+      {
+       "type": "duelDuration",
+       "role": "accumulated",
+       "secondsMin": 2,
+       "status": "normalized",
+       "raw": {
+        "label": "競り合い",
+        "value": "2秒以上"
+       }
+      },
+      {
+       "type": "earliestTime",
+       "role": "window",
+       "secondsMin": 5,
+       "status": "normalized",
+       "raw": {
+        "label": "発動可能タイミング",
+        "value": "5秒以降"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/412031",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "温泉"
+  },
+  {
+   "utoolsId": "412041",
+   "name": "湯に入りて湯に入らざれ",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・温泉",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 1.8,
+     "normalizedConditions": [
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/412041",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "温泉"
+  },
+  {
+   "utoolsId": "412051",
+   "name": "秘湯より湧くチカラ",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・温泉",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "作戦",
+       "value": "差し"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.35,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 4,
+     "normalizedConditions": [
+      {
+       "type": "runningStyle",
+       "role": "static",
+       "styles": [
+        "差し"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "作戦",
+        "value": "差し"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "作戦",
+       "value": "追込"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.35,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 4,
+     "normalizedConditions": [
+      {
+       "type": "runningStyle",
+       "role": "static",
+       "styles": [
+        "追込"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "作戦",
+        "value": "追込"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/412051",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "温泉"
+  },
+  {
+   "utoolsId": "413011",
+   "name": "スターダムを目指して！",
+   "category": "特定条件",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・Dreams",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "近くのレーン前方にウマ娘がいる秒数",
+       "value": "3秒以上"
+      },
+      {
+       "label": "発動可能タイミング",
+       "value": "10秒以降"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "nearbyAheadDuration",
+       "role": "accumulated",
+       "secondsMin": 3,
+       "status": "normalized",
+       "raw": {
+        "label": "近くのレーン前方にウマ娘がいる秒数",
+        "value": "3秒以上"
+       }
+      },
+      {
+       "type": "earliestTime",
+       "role": "window",
+       "secondsMin": 10,
+       "status": "normalized",
+       "raw": {
+        "label": "発動可能タイミング",
+        "value": "10秒以降"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "チャンミ条件",
+       "value": "1位"
+      },
+      {
+       "label": "順位",
+       "value": "1位"
+      },
+      {
+       "label": "近くのレーン後方にウマ娘がいる秒数",
+       "value": "3秒以上"
+      },
+      {
+       "label": "発動可能タイミング",
+       "value": "10秒以降"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "rankRanges": [
+      {
+       "championsMeeting": {
+        "runners": 9,
+        "min": 1,
+        "max": 1
+       },
+       "leagueOfHeroes": {
+        "runners": 12,
+        "min": 1,
+        "max": 1
+       },
+       "sources": [
+        "順位=1位"
+       ],
+       "status": "verified"
+      }
+     ],
+     "normalizedConditions": [
+      {
+       "type": "rank",
+       "role": "check",
+       "ranges": {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 1,
+         "max": 1
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 1,
+         "max": 1
+        }
+       },
+       "status": "normalized",
+       "raw": [
+        {
+         "label": "チャンミ条件",
+         "value": "1位"
+        },
+        {
+         "label": "順位",
+         "value": "1位"
+        }
+       ]
+      },
+      {
+       "type": "nearbyBehindDuration",
+       "role": "accumulated",
+       "secondsMin": 3,
+       "status": "normalized",
+       "raw": {
+        "label": "近くのレーン後方にウマ娘がいる秒数",
+        "value": "3秒以上"
+       }
+      },
+      {
+       "type": "earliestTime",
+       "role": "window",
+       "secondsMin": 10,
+       "status": "normalized",
+       "raw": {
+        "label": "発動可能タイミング",
+        "value": "10秒以降"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 30,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/413011",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "Dreams"
+  },
+  {
+   "utoolsId": "413021",
+   "name": "新しい夢への旅路",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・Dreams",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      },
+      {
+       "label": "順位を上げたとき",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.35,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      },
+      {
+       "type": "rankUp",
+       "role": "event",
+       "status": "normalized",
+       "raw": {
+        "label": "順位を上げたとき",
+        "value": null
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "チャンミ条件",
+       "value": "1位"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      },
+      {
+       "label": "順位",
+       "value": "1位"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.35,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "rankRanges": [
+      {
+       "championsMeeting": {
+        "runners": 9,
+        "min": 1,
+        "max": 1
+       },
+       "leagueOfHeroes": {
+        "runners": 12,
+        "min": 1,
+        "max": 1
+       },
+       "sources": [
+        "順位=1位"
+       ],
+       "status": "verified"
+      }
+     ],
+     "normalizedConditions": [
+      {
+       "type": "rank",
+       "role": "check",
+       "ranges": {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 1,
+         "max": 1
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 1,
+         "max": 1
+        }
+       },
+       "status": "normalized",
+       "raw": [
+        {
+         "label": "チャンミ条件",
+         "value": "1位"
+        },
+        {
+         "label": "順位",
+         "value": "1位"
+        }
+       ]
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "after",
+     "conditions": [
+      {
+       "label": "他効果を発動済",
+       "value": null
+      },
+      {
+       "label": "ラストスパート",
+       "value": null
+      },
+      {
+       "label": "対象フェーズ前半のどこか",
+       "value": "ラストスパート"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.15,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "otherSkillActivated",
+       "role": "accumulated",
+       "status": "normalized",
+       "raw": {
+        "label": "他効果を発動済",
+        "value": null
+       }
+      },
+      {
+       "type": "lastSpurt",
+       "role": "check",
+       "fastest": false,
+       "status": "normalized",
+       "raw": {
+        "label": "ラストスパート",
+        "value": null
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "lastSpurt",
+       "fraction": [
+        0,
+        0.5
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ前半のどこか",
+        "value": "ラストスパート"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/413021",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "Dreams"
+  },
+  {
+   "utoolsId": "413031",
+   "name": "Turn the tables!",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・Dreams",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "コース",
+       "value": "ダート"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.35,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 4,
+     "normalizedConditions": [
+      {
+       "type": "surface",
+       "role": "static",
+       "surfaces": [
+        "dirt"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "コース",
+        "value": "ダート"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/413031",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "Dreams"
+  },
+  {
+   "utoolsId": "413041",
+   "name": "世界を魅せる輝き",
+   "category": "終盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・Dreams",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "ラストスパート",
+       "value": null
+      },
+      {
+       "label": "対象フェーズ前半のどこか",
+       "value": "ラストスパート"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "lastSpurt",
+       "role": "check",
+       "fastest": false,
+       "status": "normalized",
+       "raw": {
+        "label": "ラストスパート",
+        "value": null
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "lastSpurt",
+       "fraction": [
+        0,
+        0.5
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ前半のどこか",
+        "value": "ラストスパート"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/413041",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "Dreams"
+  },
+  {
+   "utoolsId": "413051",
+   "name": "激アツ☆ロードマップ",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・Dreams",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "長距離"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "長距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "長距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/413051",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "Dreams"
+  },
+  {
+   "utoolsId": "414011",
+   "name": "バリカタ、一丁上がり！",
+   "category": "特定条件",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・ラーメン",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "近くのレーン後方にウマ娘がいる秒数",
+       "value": "3秒以上"
+      },
+      {
+       "label": "発動可能タイミング",
+       "value": "10秒以降"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "nearbyBehindDuration",
+       "role": "accumulated",
+       "secondsMin": 3,
+       "status": "normalized",
+       "raw": {
+        "label": "近くのレーン後方にウマ娘がいる秒数",
+        "value": "3秒以上"
+       }
+      },
+      {
+       "type": "earliestTime",
+       "role": "window",
+       "secondsMin": 10,
+       "status": "normalized",
+       "raw": {
+        "label": "発動可能タイミング",
+        "value": "10秒以降"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 30,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/414011",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "ラーメン"
+  },
+  {
+   "utoolsId": "414021",
+   "name": "じっくり仕込みの一杯",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・ラーメン",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "対象フェーズ前半のどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "recovery",
+       "value": 7.5,
+       "unit": "%"
+      },
+      {
+       "type": "currentSpeed",
+       "value": 0.15,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        0.5
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ前半のどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "長距離"
+      },
+      {
+       "label": "対象フェーズ前半のどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "recovery",
+       "value": 7.5,
+       "unit": "%"
+      },
+      {
+       "type": "currentSpeed",
+       "value": 0.15,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "長距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "長距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        0.5
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ前半のどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/414021",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "ラーメン"
+  },
+  {
+   "utoolsId": "414031",
+   "name": "麺の極意、見つけたり",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・ラーメン",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.35,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "長距離"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.35,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "長距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "長距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/414031",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "ラーメン"
+  },
+  {
+   "utoolsId": "414041",
+   "name": "湯切りの妙技",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・ラーメン",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      },
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "スピード",
+       "value": "1000以上"
+      },
+      {
+       "label": "スタミナ",
+       "value": "1000以上"
+      },
+      {
+       "label": "パワー",
+       "value": "1000以上"
+      },
+      {
+       "label": "根性",
+       "value": "1000以上"
+      },
+      {
+       "label": "賢さ",
+       "value": "1000以上"
+      }
+     ],
+     "effects": [
+      {
+       "type": "currentSpeed",
+       "value": 0.55,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 1.8,
+     "normalizedConditions": [
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      },
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      },
+      {
+       "type": "stat",
+       "role": "static",
+       "stat": "スピード",
+       "min": 1000,
+       "status": "normalized",
+       "raw": {
+        "label": "スピード",
+        "value": "1000以上"
+       }
+      },
+      {
+       "type": "stat",
+       "role": "static",
+       "stat": "スタミナ",
+       "min": 1000,
+       "status": "normalized",
+       "raw": {
+        "label": "スタミナ",
+        "value": "1000以上"
+       }
+      },
+      {
+       "type": "stat",
+       "role": "static",
+       "stat": "パワー",
+       "min": 1000,
+       "status": "normalized",
+       "raw": {
+        "label": "パワー",
+        "value": "1000以上"
+       }
+      },
+      {
+       "type": "stat",
+       "role": "static",
+       "stat": "根性",
+       "min": 1000,
+       "status": "normalized",
+       "raw": {
+        "label": "根性",
+        "value": "1000以上"
+       }
+      },
+      {
+       "type": "stat",
+       "role": "static",
+       "stat": "賢さ",
+       "min": 1000,
+       "status": "normalized",
+       "raw": {
+        "label": "賢さ",
+        "value": "1000以上"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 1.8,
+     "normalizedConditions": [
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/414041",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "ラーメン"
+  },
+  {
+   "utoolsId": "414051",
+   "name": "秘伝の味変アレンジ！",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・ラーメン",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "チャンミ条件",
+       "value": "1位~5位"
+      },
+      {
+       "label": "レースの距離",
+       "value": "マイル"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      },
+      {
+       "label": "順位割合",
+       "value": "50%以上"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "rankRanges": [
+      {
+       "championsMeeting": {
+        "runners": 9,
+        "min": 1,
+        "max": 5
+       },
+       "leagueOfHeroes": {
+        "runners": 12,
+        "min": 1,
+        "max": 6
+       },
+       "sources": [
+        "順位割合=50%以上"
+       ],
+       "status": "verified"
+      }
+     ],
+     "normalizedConditions": [
+      {
+       "type": "rank",
+       "role": "check",
+       "ranges": {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 1,
+         "max": 5
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 1,
+         "max": 6
+        }
+       },
+       "status": "normalized",
+       "raw": [
+        {
+         "label": "チャンミ条件",
+         "value": "1位~5位"
+        },
+        {
+         "label": "順位割合",
+         "value": "50%以上"
+        }
+       ]
+      },
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "マイル"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "マイル"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/414051",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "ラーメン"
+  },
+  {
+   "utoolsId": "414061",
+   "name": "元気特盛りのおもてなし",
+   "category": "終盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・ラーメン",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "マイル"
+      },
+      {
+       "label": "ラストスパート",
+       "value": null
+      },
+      {
+       "label": "対象フェーズ前半のどこか",
+       "value": "ラストスパート"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "マイル"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "マイル"
+       }
+      },
+      {
+       "type": "lastSpurt",
+       "role": "check",
+       "fastest": false,
+       "status": "normalized",
+       "raw": {
+        "label": "ラストスパート",
+        "value": null
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "lastSpurt",
+       "fraction": [
+        0,
+        0.5
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ前半のどこか",
+        "value": "ラストスパート"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/414061",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "ラーメン"
+  },
+  {
+   "utoolsId": "415011",
+   "name": "急之舞",
+   "category": "特定条件",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・駿大祭",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "指定距離以上のどこか",
+       "value": "50%"
+      }
+     ],
+     "effects": [
+      {
+       "type": "currentSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      },
+      {
+       "type": "recovery",
+       "value": 1.5,
+       "unit": "%"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "progressWindow",
+       "role": "window",
+       "fractionMin": 0.5,
+       "status": "normalized",
+       "raw": {
+        "label": "指定距離以上のどこか",
+        "value": "50%"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/415011",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "駿大祭"
+  },
+  {
+   "utoolsId": "415021",
+   "name": "吉兆の駆け手",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・駿大祭",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "currentSpeed",
+       "value": 0.35,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 4,
+     "normalizedConditions": [
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/415021",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "駿大祭"
+  },
+  {
+   "utoolsId": "415031",
+   "name": "満願成就",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・駿大祭",
+   "blocks": [
+    {
+     "relation": "after",
+     "conditions": [
+      {
+       "label": "対象フェーズのコーナーのどこか",
+       "value": "中盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.25,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 4,
+     "normalizedConditions": [
+      {
+       "type": "phaseCornerWindow",
+       "role": "window",
+       "phase": "mid",
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのコーナーのどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "after",
+     "conditions": [
+      {
+       "label": "他効果を発動済",
+       "value": null
+      },
+      {
+       "label": "対象フェーズ前半のどこか",
+       "value": "ラストスパート"
+      }
+     ],
+     "effects": [
+      {
+       "type": "currentSpeed",
+       "value": 0.15,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "otherSkillActivated",
+       "role": "accumulated",
+       "status": "normalized",
+       "raw": {
+        "label": "他効果を発動済",
+        "value": null
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "lastSpurt",
+       "fraction": [
+        0,
+        0.5
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ前半のどこか",
+        "value": "ラストスパート"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/415031",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み（2026-12-22ダブルチェックで訂正）",
+   "kind": "scenarioEvolution",
+   "scenario": "駿大祭"
+  },
+  {
+   "utoolsId": "415041",
+   "name": "捧ぐる願い",
+   "category": "終盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・駿大祭",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "ラストスパート",
+       "value": null
+      },
+      {
+       "label": "対象フェーズ前半のどこか",
+       "value": "ラストスパート"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "lastSpurt",
+       "role": "check",
+       "fastest": false,
+       "status": "normalized",
+       "raw": {
+        "label": "ラストスパート",
+        "value": null
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "lastSpurt",
+       "fraction": [
+        0,
+        0.5
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ前半のどこか",
+        "value": "ラストスパート"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/415041",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "駿大祭"
+  },
+  {
+   "utoolsId": "415051",
+   "name": "祈りの篝火",
+   "category": "終盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・駿大祭",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "マイル"
+      },
+      {
+       "label": "対象フェーズ前半のどこか",
+       "value": "終盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "currentSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "マイル"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "マイル"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "late",
+       "fraction": [
+        0,
+        0.5
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ前半のどこか",
+        "value": "終盤"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "対象フェーズ前半のどこか",
+       "value": "終盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "currentSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "late",
+       "fraction": [
+        0,
+        0.5
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ前半のどこか",
+        "value": "終盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/415051",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "駿大祭"
+  },
+  {
+   "utoolsId": "415061",
+   "name": "常磐なる誓い",
+   "category": "中盤",
+   "rarity": "UR",
+   "pt": null,
+   "note": "進化・駿大祭",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "チャンミ条件",
+       "value": "4位~9位"
+      },
+      {
+       "label": "レースの距離",
+       "value": "短距離"
+      },
+      {
+       "label": "対象フェーズ後半のどこか",
+       "value": "中盤"
+      },
+      {
+       "label": "順位割合",
+       "value": "40%以下"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "rankRanges": [
+      {
+       "championsMeeting": {
+        "runners": 9,
+        "min": 4,
+        "max": 9
+       },
+       "leagueOfHeroes": {
+        "runners": 12,
+        "min": 5,
+        "max": 12
+       },
+       "sources": [
+        "順位割合=40%以下"
+       ],
+       "status": "verified"
+      }
+     ],
+     "normalizedConditions": [
+      {
+       "type": "rank",
+       "role": "check",
+       "ranges": {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 4,
+         "max": 9
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 5,
+         "max": 12
+        }
+       },
+       "status": "normalized",
+       "raw": [
+        {
+         "label": "チャンミ条件",
+         "value": "4位~9位"
+        },
+        {
+         "label": "順位割合",
+         "value": "40%以下"
+        }
+       ]
+      },
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "短距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "短距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0.5,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ後半のどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/415061",
+   "checkedAt": "2026-12-21",
+   "status": "効果・条件入力済み",
+   "kind": "scenarioEvolution",
+   "scenario": "駿大祭"
+  }
+ ]
+}
