@@ -1,0 +1,2339 @@
+{
+ "format": "umamusume-preset-samples",
+ "version": "0.1",
+ "createdAt": "2026-12-23",
+ "source": "Google Sheets 1vIb00f9rtw8NomPvCTlnmSsnJ5EdqZKBDRWGc0FQCQo（へろ作成のプリセット個体9人分）",
+ "notes": "全スキル名はスキルDBと突合済み。差し3・差し4・追込1は本体固有のみの検証用個体（意図的な正規形）。",
+ "presets": [
+  {
+   "presetName": "サンプル大逃げ１",
+   "umaName": "ツインターボ",
+   "style": "逃げ",
+   "stats": {
+    "スピード": 2100,
+    "スタミナ": 1800,
+    "パワー": 1800,
+    "根性": 1300,
+    "賢さ": 1600
+   },
+   "aptitudes": {
+    "distance": "A",
+    "style": "A",
+    "surface": "A"
+   },
+   "motivation": "絶好調",
+   "gate": "ランダム",
+   "mainUnique": {
+    "name": "エンジン全開！大噴射！",
+    "uniqueId": 147
+   },
+   "inheritedEvolvedUniques": [],
+   "inheritedUniques": [],
+   "skills": [
+    {
+     "name": "盤石の構え",
+     "source": "general",
+     "utoolsId": "201602"
+    },
+    {
+     "name": "ターボについてこーい！",
+     "source": "umaEvolution",
+     "utoolsId": "106601211",
+     "umaName": "ツインターボ"
+    },
+    {
+     "name": "一番乗り",
+     "source": "general",
+     "utoolsId": "202692"
+    },
+    {
+     "name": "コンセントレーション",
+     "source": "general",
+     "utoolsId": "200431"
+    },
+    {
+     "name": "機先の勝負",
+     "source": "general",
+     "utoolsId": "202801"
+    },
+    {
+     "name": "出力1000万%！！",
+     "source": "umaEvolution",
+     "utoolsId": "106601111",
+     "umaName": "ツインターボ"
+    },
+    {
+     "name": "大逃げ",
+     "source": "general",
+     "utoolsId": "202051"
+    }
+   ]
+  },
+  {
+   "presetName": "サンプル逃げ１",
+   "umaName": "ネオユニヴァース(メガネ)",
+   "style": "逃げ",
+   "stats": {
+    "スピード": 2100,
+    "スタミナ": 1800,
+    "パワー": 1800,
+    "根性": 1300,
+    "賢さ": 1600
+   },
+   "aptitudes": {
+    "distance": "A",
+    "style": "A",
+    "surface": "A"
+   },
+   "motivation": "絶好調",
+   "gate": "ランダム",
+   "mainUnique": {
+    "name": "Encounter with U",
+    "uniqueId": 183
+   },
+   "inheritedEvolvedUniques": [],
+   "inheritedUniques": [],
+   "skills": [
+    {
+     "name": "左回り○",
+     "source": "general",
+     "utoolsId": "200022"
+    },
+    {
+     "name": "東京レース場○",
+     "source": "general",
+     "utoolsId": "200032"
+    },
+    {
+     "name": "根幹距離○",
+     "source": "general",
+     "utoolsId": "200132"
+    },
+    {
+     "name": "良バ場○",
+     "source": "general",
+     "utoolsId": "200152"
+    },
+    {
+     "name": "冬ウマ娘○",
+     "source": "general",
+     "utoolsId": "200202"
+    },
+    {
+     "name": "晴れの日○",
+     "source": "general",
+     "utoolsId": "200212"
+    },
+    {
+     "name": "伏兵○",
+     "source": "general",
+     "utoolsId": "200302"
+    },
+    {
+     "name": "逃げのコツ○",
+     "source": "general",
+     "utoolsId": "201522"
+    },
+    {
+     "name": "コネクト",
+     "source": "general",
+     "utoolsId": "201632"
+    },
+    {
+     "name": "自制心",
+     "source": "general",
+     "utoolsId": "202161"
+    },
+    {
+     "name": "自信家",
+     "source": "general",
+     "utoolsId": "202652"
+    },
+    {
+     "name": "天才肌",
+     "source": "general",
+     "utoolsId": "203952"
+    },
+    {
+     "name": "あふれる活力",
+     "source": "general",
+     "utoolsId": "204142"
+    },
+    {
+     "name": "戦略家",
+     "source": "general",
+     "utoolsId": "204202"
+    },
+    {
+     "name": "遊び心",
+     "source": "general",
+     "utoolsId": "204792"
+    },
+    {
+     "name": "ルミナス・スペクトラム",
+     "source": "umaEvolution",
+     "utoolsId": "110502111",
+     "umaName": "ネオユニヴァース(メガネ)"
+    },
+    {
+     "name": "地固め",
+     "source": "general",
+     "utoolsId": "201601"
+    },
+    {
+     "name": "先駆け",
+     "source": "general",
+     "utoolsId": "200532"
+    },
+    {
+     "name": "一番乗り",
+     "source": "general",
+     "utoolsId": "202692"
+    },
+    {
+     "name": "コンセントレーション",
+     "source": "general",
+     "utoolsId": "200431"
+    }
+   ]
+  },
+  {
+   "presetName": "サンプル先行１",
+   "umaName": "アーモンドアイ",
+   "style": "先行",
+   "stats": {
+    "スピード": 2100,
+    "スタミナ": 1800,
+    "パワー": 1800,
+    "根性": 1300,
+    "賢さ": 1600
+   },
+   "aptitudes": {
+    "distance": "S",
+    "style": "S",
+    "surface": "A"
+   },
+   "motivation": "絶好調",
+   "gate": "ランダム",
+   "mainUnique": {
+    "name": "Peerless Heroine",
+    "uniqueId": 1
+   },
+   "inheritedEvolvedUniques": [
+    {
+     "name": "光れ！弾けろ！超新星爆発！",
+     "uniqueId": 40
+    }
+   ],
+   "inheritedUniques": [
+    {
+     "name": "Shadow Ancestress",
+     "uniqueId": 31
+    },
+    {
+     "name": "Joy to the World",
+     "uniqueId": 176
+    },
+    {
+     "name": "G00 1st.F∞;",
+     "uniqueId": 236
+    },
+    {
+     "name": "恵福バルカローレ",
+     "uniqueId": 152
+    },
+    {
+     "name": "解けぬ結い目",
+     "uniqueId": 255
+    }
+   ],
+   "skills": [
+    {
+     "name": "左回り◎",
+     "source": "general",
+     "utoolsId": "200021"
+    },
+    {
+     "name": "冬ウマ娘◎",
+     "source": "general",
+     "utoolsId": "200201"
+    },
+    {
+     "name": "コーナー巧者○",
+     "source": "general",
+     "utoolsId": "200332"
+    },
+    {
+     "name": "コーナー回復○",
+     "source": "general",
+     "utoolsId": "200352"
+    },
+    {
+     "name": "ハヤテ一文字",
+     "source": "general",
+     "utoolsId": "200361"
+    },
+    {
+     "name": "直線回復",
+     "source": "general",
+     "utoolsId": "200382"
+    },
+    {
+     "name": "ペースアップ",
+     "source": "general",
+     "utoolsId": "200462"
+    },
+    {
+     "name": "垂れウマ回避",
+     "source": "general",
+     "utoolsId": "200492"
+    },
+    {
+     "name": "捧ぐる願い",
+     "source": "scenarioEvolution",
+     "utoolsId": "415041"
+    },
+    {
+     "name": "中距離直線◎",
+     "source": "general",
+     "utoolsId": "201101"
+    },
+    {
+     "name": "中距離コーナー◎",
+     "source": "general",
+     "utoolsId": "201111"
+    },
+    {
+     "name": "先行直線◎",
+     "source": "general",
+     "utoolsId": "201311"
+    },
+    {
+     "name": "先行コーナー◎",
+     "source": "general",
+     "utoolsId": "201321"
+    },
+    {
+     "name": "直滑降",
+     "source": "general",
+     "utoolsId": "201342"
+    },
+    {
+     "name": "先行のコツ○",
+     "source": "general",
+     "utoolsId": "201532"
+    },
+    {
+     "name": "ウマ好み",
+     "source": "general",
+     "utoolsId": "201591"
+    },
+    {
+     "name": "地固め",
+     "source": "general",
+     "utoolsId": "201601"
+    },
+    {
+     "name": "尻尾上がり",
+     "source": "general",
+     "utoolsId": "201611"
+    },
+    {
+     "name": "シンパシー",
+     "source": "general",
+     "utoolsId": "201631"
+    },
+    {
+     "name": "スリップストリーム",
+     "source": "general",
+     "utoolsId": "201651"
+    },
+    {
+     "name": "遊びはおしまいっ！",
+     "source": "general",
+     "utoolsId": "201661"
+    },
+    {
+     "name": "ありったけ",
+     "source": "general",
+     "utoolsId": "201702"
+    },
+    {
+     "name": "闘争心",
+     "source": "general",
+     "utoolsId": "202092"
+    },
+    {
+     "name": "下り坂巧者",
+     "source": "general",
+     "utoolsId": "202172"
+    },
+    {
+     "name": "アンストッパブル",
+     "source": "general",
+     "utoolsId": "202371"
+    },
+    {
+     "name": "食らいつき",
+     "source": "general",
+     "utoolsId": "202472"
+    },
+    {
+     "name": "急之舞",
+     "source": "scenarioEvolution",
+     "utoolsId": "415011"
+    },
+    {
+     "name": "イグニッション",
+     "source": "general",
+     "utoolsId": "202602"
+    },
+    {
+     "name": "自信家",
+     "source": "general",
+     "utoolsId": "202652"
+    },
+    {
+     "name": "込み上げる熱",
+     "source": "general",
+     "utoolsId": "202662"
+    },
+    {
+     "name": "探求心",
+     "source": "general",
+     "utoolsId": "202702"
+    },
+    {
+     "name": "会心の一歩",
+     "source": "general",
+     "utoolsId": "202712"
+    },
+    {
+     "name": "品行方正",
+     "source": "general",
+     "utoolsId": "202742"
+    },
+    {
+     "name": "機先の勝負",
+     "source": "general",
+     "utoolsId": "202801"
+    },
+    {
+     "name": "飛躍の予感",
+     "source": "general",
+     "utoolsId": "202982"
+    },
+    {
+     "name": "さらなる高みへ",
+     "source": "general",
+     "utoolsId": "203122"
+    },
+    {
+     "name": "決定打",
+     "source": "general",
+     "utoolsId": "203132"
+    },
+    {
+     "name": "アグレッシブ",
+     "source": "general",
+     "utoolsId": "203222"
+    },
+    {
+     "name": "逸る足取り",
+     "source": "general",
+     "utoolsId": "203232"
+    },
+    {
+     "name": "端緒",
+     "source": "general",
+     "utoolsId": "203242"
+    },
+    {
+     "name": "光差す方へ",
+     "source": "general",
+     "utoolsId": "203312"
+    },
+    {
+     "name": "己を信じて",
+     "source": "general",
+     "utoolsId": "203422"
+    },
+    {
+     "name": "躍動",
+     "source": "general",
+     "utoolsId": "203432"
+    },
+    {
+     "name": "憧れを越えて",
+     "source": "general",
+     "utoolsId": "203442"
+    },
+    {
+     "name": "英俊豪傑",
+     "source": "general",
+     "utoolsId": "203501"
+    },
+    {
+     "name": "確信された勝利",
+     "source": "umaEvolution",
+     "utoolsId": "112901211",
+     "umaName": "アーモンドアイ"
+    },
+    {
+     "name": "光明",
+     "source": "general",
+     "utoolsId": "203642"
+    },
+    {
+     "name": "パスファインダー",
+     "source": "general",
+     "utoolsId": "203651"
+    },
+    {
+     "name": "心惹かれて",
+     "source": "general",
+     "utoolsId": "203852"
+    },
+    {
+     "name": "気ままな足取り",
+     "source": "general",
+     "utoolsId": "203862"
+    },
+    {
+     "name": "目覚めの時",
+     "source": "general",
+     "utoolsId": "203992"
+    },
+    {
+     "name": "意地っ張り",
+     "source": "general",
+     "utoolsId": "204002"
+    },
+    {
+     "name": "力業",
+     "source": "general",
+     "utoolsId": "204012"
+    },
+    {
+     "name": "千鍛万錬",
+     "source": "general",
+     "utoolsId": "204031"
+    },
+    {
+     "name": "錦上添花",
+     "source": "general",
+     "utoolsId": "204041"
+    },
+    {
+     "name": "灯を胸に",
+     "source": "general",
+     "utoolsId": "204052"
+    },
+    {
+     "name": "順風満帆",
+     "source": "general",
+     "utoolsId": "204071"
+    },
+    {
+     "name": "余勢を駆って",
+     "source": "general",
+     "utoolsId": "204082"
+    },
+    {
+     "name": "淀みなし",
+     "source": "general",
+     "utoolsId": "204112"
+    },
+    {
+     "name": "勝負を懸けて",
+     "source": "general",
+     "utoolsId": "204122"
+    },
+    {
+     "name": "ぶっちぎり！",
+     "source": "general",
+     "utoolsId": "204151"
+    },
+    {
+     "name": "巨歩",
+     "source": "general",
+     "utoolsId": "204182"
+    },
+    {
+     "name": "戦略家",
+     "source": "general",
+     "utoolsId": "204202"
+    },
+    {
+     "name": "The Next Phase",
+     "source": "umaEvolution",
+     "utoolsId": "112901111",
+     "umaName": "アーモンドアイ"
+    },
+    {
+     "name": "もう一踏ん張り",
+     "source": "general",
+     "utoolsId": "204222"
+    },
+    {
+     "name": "阿吽の呼吸",
+     "source": "general",
+     "utoolsId": "204322"
+    },
+    {
+     "name": "大立ち回り",
+     "source": "general",
+     "utoolsId": "204362"
+    },
+    {
+     "name": "流れに任せて",
+     "source": "general",
+     "utoolsId": "204372"
+    },
+    {
+     "name": "悠々自適",
+     "source": "general",
+     "utoolsId": "204391"
+    },
+    {
+     "name": "憂いなし",
+     "source": "general",
+     "utoolsId": "204412"
+    },
+    {
+     "name": "奮い立つ心",
+     "source": "general",
+     "utoolsId": "204472"
+    },
+    {
+     "name": "存在感",
+     "source": "general",
+     "utoolsId": "204512"
+    },
+    {
+     "name": "華麗な踏み込み",
+     "source": "general",
+     "utoolsId": "204532"
+    },
+    {
+     "name": "純真無垢",
+     "source": "general",
+     "utoolsId": "204571"
+    },
+    {
+     "name": "連綿",
+     "source": "general",
+     "utoolsId": "204622"
+    },
+    {
+     "name": "立ち合い",
+     "source": "general",
+     "utoolsId": "204692"
+    },
+    {
+     "name": "素質の証明",
+     "source": "general",
+     "utoolsId": "204701"
+    },
+    {
+     "name": "機転",
+     "source": "general",
+     "utoolsId": "204731"
+    },
+    {
+     "name": "主導権",
+     "source": "general",
+     "utoolsId": "204752"
+    },
+    {
+     "name": "遊び心",
+     "source": "general",
+     "utoolsId": "204792"
+    },
+    {
+     "name": "前だけ見据えて",
+     "source": "general",
+     "utoolsId": "210082"
+    },
+    {
+     "name": "レースの真髄・速",
+     "source": "general",
+     "utoolsId": "210091"
+    },
+    {
+     "name": "レースの真髄・体",
+     "source": "general",
+     "utoolsId": "210101"
+    },
+    {
+     "name": "レースの真髄・力",
+     "source": "general",
+     "utoolsId": "210111"
+    },
+    {
+     "name": "陽の加護",
+     "source": "general",
+     "utoolsId": "210262"
+    },
+    {
+     "name": "地の加護",
+     "source": "general",
+     "utoolsId": "210282"
+    },
+    {
+     "name": "想いを背負って",
+     "source": "general",
+     "utoolsId": "210292"
+    },
+    {
+     "name": "時代を変える者",
+     "source": "general",
+     "utoolsId": "210352"
+    },
+    {
+     "name": "本気で休んで、もう一度",
+     "source": "general",
+     "utoolsId": "210372"
+    },
+    {
+     "name": "アメリカンドリーム",
+     "source": "general",
+     "utoolsId": "210382"
+    },
+    {
+     "name": "恩返し、召し上がれ",
+     "source": "general",
+     "utoolsId": "210392"
+    },
+    {
+     "name": "名にし負う夢",
+     "source": "general",
+     "utoolsId": "210401"
+    }
+   ]
+  },
+  {
+   "presetName": "サンプル先行２",
+   "umaName": "アーモンドアイ",
+   "style": "先行",
+   "stats": {
+    "スピード": 2100,
+    "スタミナ": 1800,
+    "パワー": 1800,
+    "根性": 1300,
+    "賢さ": 1600
+   },
+   "aptitudes": {
+    "distance": "S",
+    "style": "S",
+    "surface": "A"
+   },
+   "motivation": "絶好調",
+   "gate": "ランダム",
+   "mainUnique": {
+    "name": "Peerless Heroine",
+    "uniqueId": 1
+   },
+   "inheritedEvolvedUniques": [
+    {
+     "name": "光れ！弾けろ！超新星爆発！",
+     "uniqueId": 40
+    }
+   ],
+   "inheritedUniques": [
+    {
+     "name": "Shadow Ancestress",
+     "uniqueId": 31
+    },
+    {
+     "name": "Joy to the World",
+     "uniqueId": 176
+    },
+    {
+     "name": "夏空ハレーション",
+     "uniqueId": 6
+    },
+    {
+     "name": "恵福バルカローレ",
+     "uniqueId": 152
+    },
+    {
+     "name": "解けぬ結い目",
+     "uniqueId": 255
+    }
+   ],
+   "skills": [
+    {
+     "name": "左回り◎",
+     "source": "general",
+     "utoolsId": "200021"
+    },
+    {
+     "name": "冬ウマ娘◎",
+     "source": "general",
+     "utoolsId": "200201"
+    },
+    {
+     "name": "コーナー巧者○",
+     "source": "general",
+     "utoolsId": "200332"
+    },
+    {
+     "name": "コーナー回復○",
+     "source": "general",
+     "utoolsId": "200352"
+    },
+    {
+     "name": "ハヤテ一文字",
+     "source": "general",
+     "utoolsId": "200361"
+    },
+    {
+     "name": "直線回復",
+     "source": "general",
+     "utoolsId": "200382"
+    },
+    {
+     "name": "ペースアップ",
+     "source": "general",
+     "utoolsId": "200462"
+    },
+    {
+     "name": "垂れウマ回避",
+     "source": "general",
+     "utoolsId": "200492"
+    },
+    {
+     "name": "全身全霊",
+     "source": "general",
+     "utoolsId": "200511"
+    },
+    {
+     "name": "中距離直線◎",
+     "source": "general",
+     "utoolsId": "201101"
+    },
+    {
+     "name": "中距離コーナー◎",
+     "source": "general",
+     "utoolsId": "201111"
+    },
+    {
+     "name": "先行直線◎",
+     "source": "general",
+     "utoolsId": "201311"
+    },
+    {
+     "name": "先行コーナー◎",
+     "source": "general",
+     "utoolsId": "201321"
+    },
+    {
+     "name": "直滑降",
+     "source": "general",
+     "utoolsId": "201342"
+    },
+    {
+     "name": "先行のコツ○",
+     "source": "general",
+     "utoolsId": "201532"
+    },
+    {
+     "name": "ウマ好み",
+     "source": "general",
+     "utoolsId": "201591"
+    },
+    {
+     "name": "地固め",
+     "source": "general",
+     "utoolsId": "201601"
+    },
+    {
+     "name": "尻尾上がり",
+     "source": "general",
+     "utoolsId": "201611"
+    },
+    {
+     "name": "シンパシー",
+     "source": "general",
+     "utoolsId": "201631"
+    },
+    {
+     "name": "スリップストリーム",
+     "source": "general",
+     "utoolsId": "201651"
+    },
+    {
+     "name": "遊びはおしまいっ！",
+     "source": "general",
+     "utoolsId": "201661"
+    },
+    {
+     "name": "ありったけ",
+     "source": "general",
+     "utoolsId": "201702"
+    },
+    {
+     "name": "闘争心",
+     "source": "general",
+     "utoolsId": "202092"
+    },
+    {
+     "name": "下り坂巧者",
+     "source": "general",
+     "utoolsId": "202172"
+    },
+    {
+     "name": "アンストッパブル",
+     "source": "general",
+     "utoolsId": "202371"
+    },
+    {
+     "name": "食らいつき",
+     "source": "general",
+     "utoolsId": "202472"
+    },
+    {
+     "name": "急之舞",
+     "source": "scenarioEvolution",
+     "utoolsId": "415011"
+    },
+    {
+     "name": "イグニッション",
+     "source": "general",
+     "utoolsId": "202602"
+    },
+    {
+     "name": "自信家",
+     "source": "general",
+     "utoolsId": "202652"
+    },
+    {
+     "name": "込み上げる熱",
+     "source": "general",
+     "utoolsId": "202662"
+    },
+    {
+     "name": "探求心",
+     "source": "general",
+     "utoolsId": "202702"
+    },
+    {
+     "name": "会心の一歩",
+     "source": "general",
+     "utoolsId": "202712"
+    },
+    {
+     "name": "品行方正",
+     "source": "general",
+     "utoolsId": "202742"
+    },
+    {
+     "name": "機先の勝負",
+     "source": "general",
+     "utoolsId": "202801"
+    },
+    {
+     "name": "飛躍の予感",
+     "source": "general",
+     "utoolsId": "202982"
+    },
+    {
+     "name": "さらなる高みへ",
+     "source": "general",
+     "utoolsId": "203122"
+    },
+    {
+     "name": "決定打",
+     "source": "general",
+     "utoolsId": "203132"
+    },
+    {
+     "name": "アグレッシブ",
+     "source": "general",
+     "utoolsId": "203222"
+    },
+    {
+     "name": "逸る足取り",
+     "source": "general",
+     "utoolsId": "203232"
+    },
+    {
+     "name": "端緒",
+     "source": "general",
+     "utoolsId": "203242"
+    },
+    {
+     "name": "光差す方へ",
+     "source": "general",
+     "utoolsId": "203312"
+    },
+    {
+     "name": "己を信じて",
+     "source": "general",
+     "utoolsId": "203422"
+    },
+    {
+     "name": "躍動",
+     "source": "general",
+     "utoolsId": "203432"
+    },
+    {
+     "name": "憧れを越えて",
+     "source": "general",
+     "utoolsId": "203442"
+    },
+    {
+     "name": "吉兆の駆け手",
+     "source": "scenarioEvolution",
+     "utoolsId": "415021"
+    },
+    {
+     "name": "確信された勝利",
+     "source": "umaEvolution",
+     "utoolsId": "112901211",
+     "umaName": "アーモンドアイ"
+    },
+    {
+     "name": "光明",
+     "source": "general",
+     "utoolsId": "203642"
+    },
+    {
+     "name": "パスファインダー",
+     "source": "general",
+     "utoolsId": "203651"
+    },
+    {
+     "name": "心惹かれて",
+     "source": "general",
+     "utoolsId": "203852"
+    },
+    {
+     "name": "気ままな足取り",
+     "source": "general",
+     "utoolsId": "203862"
+    },
+    {
+     "name": "目覚めの時",
+     "source": "general",
+     "utoolsId": "203992"
+    },
+    {
+     "name": "意地っ張り",
+     "source": "general",
+     "utoolsId": "204002"
+    },
+    {
+     "name": "力業",
+     "source": "general",
+     "utoolsId": "204012"
+    },
+    {
+     "name": "千鍛万錬",
+     "source": "general",
+     "utoolsId": "204031"
+    },
+    {
+     "name": "錦上添花",
+     "source": "general",
+     "utoolsId": "204041"
+    },
+    {
+     "name": "灯を胸に",
+     "source": "general",
+     "utoolsId": "204052"
+    },
+    {
+     "name": "順風満帆",
+     "source": "general",
+     "utoolsId": "204071"
+    },
+    {
+     "name": "余勢を駆って",
+     "source": "general",
+     "utoolsId": "204082"
+    },
+    {
+     "name": "淀みなし",
+     "source": "general",
+     "utoolsId": "204112"
+    },
+    {
+     "name": "勝負を懸けて",
+     "source": "general",
+     "utoolsId": "204122"
+    },
+    {
+     "name": "ぶっちぎり！",
+     "source": "general",
+     "utoolsId": "204151"
+    },
+    {
+     "name": "巨歩",
+     "source": "general",
+     "utoolsId": "204182"
+    },
+    {
+     "name": "戦略家",
+     "source": "general",
+     "utoolsId": "204202"
+    },
+    {
+     "name": "The Next Phase",
+     "source": "umaEvolution",
+     "utoolsId": "112901111",
+     "umaName": "アーモンドアイ"
+    },
+    {
+     "name": "もう一踏ん張り",
+     "source": "general",
+     "utoolsId": "204222"
+    },
+    {
+     "name": "阿吽の呼吸",
+     "source": "general",
+     "utoolsId": "204322"
+    },
+    {
+     "name": "大立ち回り",
+     "source": "general",
+     "utoolsId": "204362"
+    },
+    {
+     "name": "流れに任せて",
+     "source": "general",
+     "utoolsId": "204372"
+    },
+    {
+     "name": "悠々自適",
+     "source": "general",
+     "utoolsId": "204391"
+    },
+    {
+     "name": "憂いなし",
+     "source": "general",
+     "utoolsId": "204412"
+    },
+    {
+     "name": "奮い立つ心",
+     "source": "general",
+     "utoolsId": "204472"
+    },
+    {
+     "name": "存在感",
+     "source": "general",
+     "utoolsId": "204512"
+    },
+    {
+     "name": "華麗な踏み込み",
+     "source": "general",
+     "utoolsId": "204532"
+    },
+    {
+     "name": "純真無垢",
+     "source": "general",
+     "utoolsId": "204571"
+    },
+    {
+     "name": "連綿",
+     "source": "general",
+     "utoolsId": "204622"
+    },
+    {
+     "name": "立ち合い",
+     "source": "general",
+     "utoolsId": "204692"
+    },
+    {
+     "name": "素質の証明",
+     "source": "general",
+     "utoolsId": "204701"
+    },
+    {
+     "name": "機転",
+     "source": "general",
+     "utoolsId": "204731"
+    },
+    {
+     "name": "主導権",
+     "source": "general",
+     "utoolsId": "204752"
+    },
+    {
+     "name": "遊び心",
+     "source": "general",
+     "utoolsId": "204792"
+    },
+    {
+     "name": "前だけ見据えて",
+     "source": "general",
+     "utoolsId": "210082"
+    },
+    {
+     "name": "レースの真髄・速",
+     "source": "general",
+     "utoolsId": "210091"
+    },
+    {
+     "name": "レースの真髄・体",
+     "source": "general",
+     "utoolsId": "210101"
+    },
+    {
+     "name": "レースの真髄・力",
+     "source": "general",
+     "utoolsId": "210111"
+    },
+    {
+     "name": "陽の加護",
+     "source": "general",
+     "utoolsId": "210262"
+    },
+    {
+     "name": "地の加護",
+     "source": "general",
+     "utoolsId": "210282"
+    },
+    {
+     "name": "想いを背負って",
+     "source": "general",
+     "utoolsId": "210292"
+    },
+    {
+     "name": "時代を変える者",
+     "source": "general",
+     "utoolsId": "210352"
+    },
+    {
+     "name": "本気で休んで、もう一度",
+     "source": "general",
+     "utoolsId": "210372"
+    },
+    {
+     "name": "アメリカンドリーム",
+     "source": "general",
+     "utoolsId": "210382"
+    },
+    {
+     "name": "恩返し、召し上がれ",
+     "source": "general",
+     "utoolsId": "210392"
+    },
+    {
+     "name": "名にし負う夢",
+     "source": "general",
+     "utoolsId": "210401"
+    }
+   ]
+  },
+  {
+   "presetName": "サンプル差し１",
+   "umaName": "デアリングタクト",
+   "style": "差し",
+   "stats": {
+    "スピード": 2100,
+    "スタミナ": 1800,
+    "パワー": 1800,
+    "根性": 1300,
+    "賢さ": 1600
+   },
+   "aptitudes": {
+    "distance": "S",
+    "style": "S",
+    "surface": "A"
+   },
+   "motivation": "絶好調",
+   "gate": "ランダム",
+   "mainUnique": {
+    "name": "灰雪の冠",
+    "uniqueId": 149
+   },
+   "inheritedEvolvedUniques": [
+    {
+     "name": "黄金を訪ねて",
+     "uniqueId": 117
+    }
+   ],
+   "inheritedUniques": [
+    {
+     "name": "Shadow Ancestress",
+     "uniqueId": 31
+    },
+    {
+     "name": "Joy to the World",
+     "uniqueId": 176
+    },
+    {
+     "name": "夏空ハレーション",
+     "uniqueId": 6
+    },
+    {
+     "name": "恵福バルカローレ",
+     "uniqueId": 152
+    },
+    {
+     "name": "スカーレットリリィの高揚",
+     "uniqueId": 118
+    }
+   ],
+   "skills": [
+    {
+     "name": "左回り◎",
+     "source": "general",
+     "utoolsId": "200021"
+    },
+    {
+     "name": "冬ウマ娘◎",
+     "source": "general",
+     "utoolsId": "200201"
+    },
+    {
+     "name": "コーナー巧者○",
+     "source": "general",
+     "utoolsId": "200332"
+    },
+    {
+     "name": "コーナー回復○",
+     "source": "general",
+     "utoolsId": "200352"
+    },
+    {
+     "name": "ハヤテ一文字",
+     "source": "general",
+     "utoolsId": "200361"
+    },
+    {
+     "name": "ペースアップ",
+     "source": "general",
+     "utoolsId": "200462"
+    },
+    {
+     "name": "垂れウマ回避",
+     "source": "general",
+     "utoolsId": "200492"
+    },
+    {
+     "name": "臨機応変",
+     "source": "general",
+     "utoolsId": "200502"
+    },
+    {
+     "name": "捧ぐる願い",
+     "source": "scenarioEvolution",
+     "utoolsId": "415041"
+    },
+    {
+     "name": "位置取り押し上げ",
+     "source": "general",
+     "utoolsId": "200592"
+    },
+    {
+     "name": "差し切り体勢",
+     "source": "general",
+     "utoolsId": "200602"
+    },
+    {
+     "name": "中距離直線◎",
+     "source": "general",
+     "utoolsId": "201101"
+    },
+    {
+     "name": "中距離コーナー◎",
+     "source": "general",
+     "utoolsId": "201111"
+    },
+    {
+     "name": "差し直線◎",
+     "source": "general",
+     "utoolsId": "201381"
+    },
+    {
+     "name": "差しコーナー◎",
+     "source": "general",
+     "utoolsId": "201391"
+    },
+    {
+     "name": "十万バリキ",
+     "source": "general",
+     "utoolsId": "201412"
+    },
+    {
+     "name": "ウマ好み",
+     "source": "general",
+     "utoolsId": "201591"
+    },
+    {
+     "name": "地固め",
+     "source": "general",
+     "utoolsId": "201601"
+    },
+    {
+     "name": "尻尾の滝登り",
+     "source": "general",
+     "utoolsId": "201612"
+    },
+    {
+     "name": "シンパシー",
+     "source": "general",
+     "utoolsId": "201631"
+    },
+    {
+     "name": "スリップストリーム",
+     "source": "general",
+     "utoolsId": "201651"
+    },
+    {
+     "name": "遊びはおしまいっ！",
+     "source": "general",
+     "utoolsId": "201661"
+    },
+    {
+     "name": "ありったけ",
+     "source": "general",
+     "utoolsId": "201702"
+    },
+    {
+     "name": "闘争心",
+     "source": "general",
+     "utoolsId": "202092"
+    },
+    {
+     "name": "恐れぬ心",
+     "source": "general",
+     "utoolsId": "202122"
+    },
+    {
+     "name": "フルスロットル",
+     "source": "general",
+     "utoolsId": "202152"
+    },
+    {
+     "name": "下り坂巧者",
+     "source": "general",
+     "utoolsId": "202172"
+    },
+    {
+     "name": "キレる脚",
+     "source": "general",
+     "utoolsId": "202452"
+    },
+    {
+     "name": "食らいつき",
+     "source": "general",
+     "utoolsId": "202472"
+    },
+    {
+     "name": "急之舞",
+     "source": "scenarioEvolution",
+     "utoolsId": "415011"
+    },
+    {
+     "name": "イグニッション",
+     "source": "general",
+     "utoolsId": "202602"
+    },
+    {
+     "name": "溢れる情熱",
+     "source": "general",
+     "utoolsId": "202612"
+    },
+    {
+     "name": "突撃魂",
+     "source": "general",
+     "utoolsId": "202621"
+    },
+    {
+     "name": "自信家",
+     "source": "general",
+     "utoolsId": "202652"
+    },
+    {
+     "name": "会心の一歩",
+     "source": "general",
+     "utoolsId": "202712"
+    },
+    {
+     "name": "品行方正",
+     "source": "general",
+     "utoolsId": "202742"
+    },
+    {
+     "name": "機先の勝負",
+     "source": "general",
+     "utoolsId": "202801"
+    },
+    {
+     "name": "むきだしの情熱",
+     "source": "general",
+     "utoolsId": "203152"
+    },
+    {
+     "name": "端緒",
+     "source": "general",
+     "utoolsId": "203242"
+    },
+    {
+     "name": "光差す方へ",
+     "source": "general",
+     "utoolsId": "203312"
+    },
+    {
+     "name": "駆け降り",
+     "source": "general",
+     "utoolsId": "203322"
+    },
+    {
+     "name": "下準備",
+     "source": "general",
+     "utoolsId": "203332"
+    },
+    {
+     "name": "躍動",
+     "source": "general",
+     "utoolsId": "203432"
+    },
+    {
+     "name": "英俊豪傑",
+     "source": "general",
+     "utoolsId": "203501"
+    },
+    {
+     "name": "覇気十分",
+     "source": "general",
+     "utoolsId": "203512"
+    },
+    {
+     "name": "雪中の松柏",
+     "source": "umaEvolution",
+     "utoolsId": "107501211",
+     "umaName": "デアリングタクト"
+    },
+    {
+     "name": "夢への挑戦",
+     "source": "general",
+     "utoolsId": "203632"
+    },
+    {
+     "name": "光明",
+     "source": "general",
+     "utoolsId": "203642"
+    },
+    {
+     "name": "パスファインダー",
+     "source": "general",
+     "utoolsId": "203651"
+    },
+    {
+     "name": "静かな熱",
+     "source": "general",
+     "utoolsId": "203672"
+    },
+    {
+     "name": "不断の鍛錬",
+     "source": "general",
+     "utoolsId": "203682"
+    },
+    {
+     "name": "間隙を突いて",
+     "source": "general",
+     "utoolsId": "203742"
+    },
+    {
+     "name": "好戦的",
+     "source": "general",
+     "utoolsId": "203792"
+    },
+    {
+     "name": "精神力",
+     "source": "general",
+     "utoolsId": "203812"
+    },
+    {
+     "name": "内なる獣",
+     "source": "general",
+     "utoolsId": "203822"
+    },
+    {
+     "name": "頂を目指して",
+     "source": "general",
+     "utoolsId": "203832"
+    },
+    {
+     "name": "心惹かれて",
+     "source": "general",
+     "utoolsId": "203852"
+    },
+    {
+     "name": "気ままな足取り",
+     "source": "general",
+     "utoolsId": "203862"
+    },
+    {
+     "name": "千鍛万錬",
+     "source": "general",
+     "utoolsId": "204031"
+    },
+    {
+     "name": "錦上添花",
+     "source": "general",
+     "utoolsId": "204041"
+    },
+    {
+     "name": "灯を胸に",
+     "source": "general",
+     "utoolsId": "204052"
+    },
+    {
+     "name": "順風満帆",
+     "source": "general",
+     "utoolsId": "204071"
+    },
+    {
+     "name": "淀みなし",
+     "source": "general",
+     "utoolsId": "204112"
+    },
+    {
+     "name": "勝負を懸けて",
+     "source": "general",
+     "utoolsId": "204122"
+    },
+    {
+     "name": "前人未到",
+     "source": "general",
+     "utoolsId": "204181"
+    },
+    {
+     "name": "もう一踏ん張り",
+     "source": "general",
+     "utoolsId": "204222"
+    },
+    {
+     "name": "阿吽の呼吸",
+     "source": "general",
+     "utoolsId": "204322"
+    },
+    {
+     "name": "大立ち回り",
+     "source": "general",
+     "utoolsId": "204362"
+    },
+    {
+     "name": "悠々自適",
+     "source": "general",
+     "utoolsId": "204391"
+    },
+    {
+     "name": "追尾",
+     "source": "general",
+     "utoolsId": "204442"
+    },
+    {
+     "name": "奮い立つ心",
+     "source": "general",
+     "utoolsId": "204472"
+    },
+    {
+     "name": "存在感",
+     "source": "general",
+     "utoolsId": "204512"
+    },
+    {
+     "name": "華麗な踏み込み",
+     "source": "general",
+     "utoolsId": "204532"
+    },
+    {
+     "name": "連綿",
+     "source": "general",
+     "utoolsId": "204622"
+    },
+    {
+     "name": "励声一番",
+     "source": "general",
+     "utoolsId": "204711"
+    },
+    {
+     "name": "機転",
+     "source": "general",
+     "utoolsId": "204731"
+    },
+    {
+     "name": "遊び心",
+     "source": "general",
+     "utoolsId": "204792"
+    },
+    {
+     "name": "ディアナの弓矢",
+     "source": "umaEvolution",
+     "utoolsId": "107501111",
+     "umaName": "デアリングタクト"
+    },
+    {
+     "name": "誠実な一歩",
+     "source": "general",
+     "utoolsId": "204922"
+    },
+    {
+     "name": "閃脚気鋭・序",
+     "source": "general",
+     "utoolsId": "204943"
+    },
+    {
+     "name": "前だけ見据えて",
+     "source": "general",
+     "utoolsId": "210082"
+    },
+    {
+     "name": "レースの真髄・速",
+     "source": "general",
+     "utoolsId": "210091"
+    },
+    {
+     "name": "レースの真髄・体",
+     "source": "general",
+     "utoolsId": "210101"
+    },
+    {
+     "name": "レースの真髄・力",
+     "source": "general",
+     "utoolsId": "210111"
+    },
+    {
+     "name": "陽の加護",
+     "source": "general",
+     "utoolsId": "210262"
+    },
+    {
+     "name": "地の加護",
+     "source": "general",
+     "utoolsId": "210282"
+    },
+    {
+     "name": "想いを背負って",
+     "source": "general",
+     "utoolsId": "210292"
+    },
+    {
+     "name": "時代を変える者",
+     "source": "general",
+     "utoolsId": "210352"
+    },
+    {
+     "name": "本気で休んで、もう一度",
+     "source": "general",
+     "utoolsId": "210372"
+    },
+    {
+     "name": "アメリカンドリーム",
+     "source": "general",
+     "utoolsId": "210382"
+    },
+    {
+     "name": "恩返し、召し上がれ",
+     "source": "general",
+     "utoolsId": "210392"
+    },
+    {
+     "name": "名にし負う夢",
+     "source": "general",
+     "utoolsId": "210401"
+    }
+   ]
+  },
+  {
+   "presetName": "サンプル差し２",
+   "umaName": "デアリングタクト",
+   "style": "差し",
+   "stats": {
+    "スピード": 2100,
+    "スタミナ": 1800,
+    "パワー": 1800,
+    "根性": 1300,
+    "賢さ": 1600
+   },
+   "aptitudes": {
+    "distance": "S",
+    "style": "S",
+    "surface": "A"
+   },
+   "motivation": "絶好調",
+   "gate": "ランダム",
+   "mainUnique": {
+    "name": "灰雪の冠",
+    "uniqueId": 149
+   },
+   "inheritedEvolvedUniques": [
+    {
+     "name": "黄金を訪ねて",
+     "uniqueId": 117
+    }
+   ],
+   "inheritedUniques": [
+    {
+     "name": "Shadow Ancestress",
+     "uniqueId": 31
+    },
+    {
+     "name": "Joy to the World",
+     "uniqueId": 176
+    },
+    {
+     "name": "夏空ハレーション",
+     "uniqueId": 6
+    },
+    {
+     "name": "かくて宿りし血は目覚め",
+     "uniqueId": 159
+    },
+    {
+     "name": "不凋なるCattleya",
+     "uniqueId": 98
+    }
+   ],
+   "skills": [
+    {
+     "name": "左回り◎",
+     "source": "general",
+     "utoolsId": "200021"
+    },
+    {
+     "name": "冬ウマ娘◎",
+     "source": "general",
+     "utoolsId": "200201"
+    },
+    {
+     "name": "コーナー巧者○",
+     "source": "general",
+     "utoolsId": "200332"
+    },
+    {
+     "name": "コーナー回復○",
+     "source": "general",
+     "utoolsId": "200352"
+    },
+    {
+     "name": "ハヤテ一文字",
+     "source": "general",
+     "utoolsId": "200361"
+    },
+    {
+     "name": "ペースアップ",
+     "source": "general",
+     "utoolsId": "200462"
+    },
+    {
+     "name": "垂れウマ回避",
+     "source": "general",
+     "utoolsId": "200492"
+    },
+    {
+     "name": "臨機応変",
+     "source": "general",
+     "utoolsId": "200502"
+    },
+    {
+     "name": "全身全霊",
+     "source": "general",
+     "utoolsId": "200511"
+    },
+    {
+     "name": "位置取り押し上げ",
+     "source": "general",
+     "utoolsId": "200592"
+    },
+    {
+     "name": "差し切り体勢",
+     "source": "general",
+     "utoolsId": "200602"
+    },
+    {
+     "name": "中距離直線◎",
+     "source": "general",
+     "utoolsId": "201101"
+    },
+    {
+     "name": "中距離コーナー◎",
+     "source": "general",
+     "utoolsId": "201111"
+    },
+    {
+     "name": "差し直線◎",
+     "source": "general",
+     "utoolsId": "201381"
+    },
+    {
+     "name": "差しコーナー◎",
+     "source": "general",
+     "utoolsId": "201391"
+    },
+    {
+     "name": "十万バリキ",
+     "source": "general",
+     "utoolsId": "201412"
+    },
+    {
+     "name": "ウマ好み",
+     "source": "general",
+     "utoolsId": "201591"
+    },
+    {
+     "name": "地固め",
+     "source": "general",
+     "utoolsId": "201601"
+    },
+    {
+     "name": "尻尾の滝登り",
+     "source": "general",
+     "utoolsId": "201612"
+    },
+    {
+     "name": "シンパシー",
+     "source": "general",
+     "utoolsId": "201631"
+    },
+    {
+     "name": "スリップストリーム",
+     "source": "general",
+     "utoolsId": "201651"
+    },
+    {
+     "name": "遊びはおしまいっ！",
+     "source": "general",
+     "utoolsId": "201661"
+    },
+    {
+     "name": "ありったけ",
+     "source": "general",
+     "utoolsId": "201702"
+    },
+    {
+     "name": "闘争心",
+     "source": "general",
+     "utoolsId": "202092"
+    },
+    {
+     "name": "恐れぬ心",
+     "source": "general",
+     "utoolsId": "202122"
+    },
+    {
+     "name": "フルスロットル",
+     "source": "general",
+     "utoolsId": "202152"
+    },
+    {
+     "name": "下り坂巧者",
+     "source": "general",
+     "utoolsId": "202172"
+    },
+    {
+     "name": "キレる脚",
+     "source": "general",
+     "utoolsId": "202452"
+    },
+    {
+     "name": "食らいつき",
+     "source": "general",
+     "utoolsId": "202472"
+    },
+    {
+     "name": "急之舞",
+     "source": "scenarioEvolution",
+     "utoolsId": "415011"
+    },
+    {
+     "name": "イグニッション",
+     "source": "general",
+     "utoolsId": "202602"
+    },
+    {
+     "name": "溢れる情熱",
+     "source": "general",
+     "utoolsId": "202612"
+    },
+    {
+     "name": "突撃魂",
+     "source": "general",
+     "utoolsId": "202621"
+    },
+    {
+     "name": "自信家",
+     "source": "general",
+     "utoolsId": "202652"
+    },
+    {
+     "name": "会心の一歩",
+     "source": "general",
+     "utoolsId": "202712"
+    },
+    {
+     "name": "品行方正",
+     "source": "general",
+     "utoolsId": "202742"
+    },
+    {
+     "name": "機先の勝負",
+     "source": "general",
+     "utoolsId": "202801"
+    },
+    {
+     "name": "むきだしの情熱",
+     "source": "general",
+     "utoolsId": "203152"
+    },
+    {
+     "name": "端緒",
+     "source": "general",
+     "utoolsId": "203242"
+    },
+    {
+     "name": "光差す方へ",
+     "source": "general",
+     "utoolsId": "203312"
+    },
+    {
+     "name": "駆け降り",
+     "source": "general",
+     "utoolsId": "203322"
+    },
+    {
+     "name": "下準備",
+     "source": "general",
+     "utoolsId": "203332"
+    },
+    {
+     "name": "躍動",
+     "source": "general",
+     "utoolsId": "203432"
+    },
+    {
+     "name": "吉兆の駆け手",
+     "source": "scenarioEvolution",
+     "utoolsId": "415021"
+    },
+    {
+     "name": "覇気十分",
+     "source": "general",
+     "utoolsId": "203512"
+    },
+    {
+     "name": "雪中の松柏",
+     "source": "umaEvolution",
+     "utoolsId": "107501211",
+     "umaName": "デアリングタクト"
+    },
+    {
+     "name": "夢への挑戦",
+     "source": "general",
+     "utoolsId": "203632"
+    },
+    {
+     "name": "光明",
+     "source": "general",
+     "utoolsId": "203642"
+    },
+    {
+     "name": "パスファインダー",
+     "source": "general",
+     "utoolsId": "203651"
+    },
+    {
+     "name": "静かな熱",
+     "source": "general",
+     "utoolsId": "203672"
+    },
+    {
+     "name": "不断の鍛錬",
+     "source": "general",
+     "utoolsId": "203682"
+    },
+    {
+     "name": "間隙を突いて",
+     "source": "general",
+     "utoolsId": "203742"
+    },
+    {
+     "name": "好戦的",
+     "source": "general",
+     "utoolsId": "203792"
+    },
+    {
+     "name": "精神力",
+     "source": "general",
+     "utoolsId": "203812"
+    },
+    {
+     "name": "内なる獣",
+     "source": "general",
+     "utoolsId": "203822"
+    },
+    {
+     "name": "頂を目指して",
+     "source": "general",
+     "utoolsId": "203832"
+    },
+    {
+     "name": "心惹かれて",
+     "source": "general",
+     "utoolsId": "203852"
+    },
+    {
+     "name": "気ままな足取り",
+     "source": "general",
+     "utoolsId": "203862"
+    },
+    {
+     "name": "千鍛万錬",
+     "source": "general",
+     "utoolsId": "204031"
+    },
+    {
+     "name": "錦上添花",
+     "source": "general",
+     "utoolsId": "204041"
+    },
+    {
+     "name": "灯を胸に",
+     "source": "general",
+     "utoolsId": "204052"
+    },
+    {
+     "name": "順風満帆",
+     "source": "general",
+     "utoolsId": "204071"
+    },
+    {
+     "name": "淀みなし",
+     "source": "general",
+     "utoolsId": "204112"
+    },
+    {
+     "name": "勝負を懸けて",
+     "source": "general",
+     "utoolsId": "204122"
+    },
+    {
+     "name": "前人未到",
+     "source": "general",
+     "utoolsId": "204181"
+    },
+    {
+     "name": "もう一踏ん張り",
+     "source": "general",
+     "utoolsId": "204222"
+    },
+    {
+     "name": "阿吽の呼吸",
+     "source": "general",
+     "utoolsId": "204322"
+    },
+    {
+     "name": "大立ち回り",
+     "source": "general",
+     "utoolsId": "204362"
+    },
+    {
+     "name": "悠々自適",
+     "source": "general",
+     "utoolsId": "204391"
+    },
+    {
+     "name": "追尾",
+     "source": "general",
+     "utoolsId": "204442"
+    },
+    {
+     "name": "奮い立つ心",
+     "source": "general",
+     "utoolsId": "204472"
+    },
+    {
+     "name": "存在感",
+     "source": "general",
+     "utoolsId": "204512"
+    },
+    {
+     "name": "華麗な踏み込み",
+     "source": "general",
+     "utoolsId": "204532"
+    },
+    {
+     "name": "連綿",
+     "source": "general",
+     "utoolsId": "204622"
+    },
+    {
+     "name": "励声一番",
+     "source": "general",
+     "utoolsId": "204711"
+    },
+    {
+     "name": "機転",
+     "source": "general",
+     "utoolsId": "204731"
+    },
+    {
+     "name": "遊び心",
+     "source": "general",
+     "utoolsId": "204792"
+    },
+    {
+     "name": "ディアナの弓矢",
+     "source": "umaEvolution",
+     "utoolsId": "107501111",
+     "umaName": "デアリングタクト"
+    },
+    {
+     "name": "誠実な一歩",
+     "source": "general",
+     "utoolsId": "204922"
+    },
+    {
+     "name": "閃脚気鋭・序",
+     "source": "general",
+     "utoolsId": "204943"
+    },
+    {
+     "name": "前だけ見据えて",
+     "source": "general",
+     "utoolsId": "210082"
+    },
+    {
+     "name": "レースの真髄・速",
+     "source": "general",
+     "utoolsId": "210091"
+    },
+    {
+     "name": "レースの真髄・体",
+     "source": "general",
+     "utoolsId": "210101"
+    },
+    {
+     "name": "レースの真髄・力",
+     "source": "general",
+     "utoolsId": "210111"
+    },
+    {
+     "name": "陽の加護",
+     "source": "general",
+     "utoolsId": "210262"
+    },
+    {
+     "name": "地の加護",
+     "source": "general",
+     "utoolsId": "210282"
+    },
+    {
+     "name": "想いを背負って",
+     "source": "general",
+     "utoolsId": "210292"
+    },
+    {
+     "name": "時代を変える者",
+     "source": "general",
+     "utoolsId": "210352"
+    },
+    {
+     "name": "本気で休んで、もう一度",
+     "source": "general",
+     "utoolsId": "210372"
+    },
+    {
+     "name": "アメリカンドリーム",
+     "source": "general",
+     "utoolsId": "210382"
+    },
+    {
+     "name": "恩返し、召し上がれ",
+     "source": "general",
+     "utoolsId": "210392"
+    },
+    {
+     "name": "名にし負う夢",
+     "source": "general",
+     "utoolsId": "210401"
+    }
+   ]
+  },
+  {
+   "presetName": "サンプル差し３",
+   "umaName": "ネオユニヴァース(メガネ)",
+   "style": "差し",
+   "stats": {
+    "スピード": 2100,
+    "スタミナ": 1800,
+    "パワー": 1800,
+    "根性": 1300,
+    "賢さ": 1600
+   },
+   "aptitudes": {
+    "distance": "A",
+    "style": "A",
+    "surface": "A"
+   },
+   "motivation": "絶好調",
+   "gate": "ランダム",
+   "mainUnique": {
+    "name": "Encounter with U",
+    "uniqueId": 183
+   },
+   "inheritedEvolvedUniques": [],
+   "inheritedUniques": [],
+   "skills": []
+  },
+  {
+   "presetName": "サンプル差し４",
+   "umaName": "ナイスネイチャ(チア)",
+   "style": "差し",
+   "stats": {
+    "スピード": 2100,
+    "スタミナ": 1800,
+    "パワー": 1800,
+    "根性": 1300,
+    "賢さ": 1600
+   },
+   "aptitudes": {
+    "distance": "A",
+    "style": "A",
+    "surface": "A"
+   },
+   "motivation": "絶好調",
+   "gate": "ランダム",
+   "mainUnique": {
+    "name": "Go☆Go☆for it!",
+    "uniqueId": 168
+   },
+   "inheritedEvolvedUniques": [],
+   "inheritedUniques": [],
+   "skills": []
+  },
+  {
+   "presetName": "サンプル追込１",
+   "umaName": "ネオユニヴァース(メガネ)",
+   "style": "追込",
+   "stats": {
+    "スピード": 2100,
+    "スタミナ": 1800,
+    "パワー": 1800,
+    "根性": 1300,
+    "賢さ": 1600
+   },
+   "aptitudes": {
+    "distance": "A",
+    "style": "A",
+    "surface": "A"
+   },
+   "motivation": "絶好調",
+   "gate": "ランダム",
+   "mainUnique": {
+    "name": "Encounter with U",
+    "uniqueId": 183
+   },
+   "inheritedEvolvedUniques": [],
+   "inheritedUniques": [],
+   "skills": []
+  }
+ ]
+}
