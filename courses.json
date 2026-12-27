@@ -1,0 +1,8819 @@
+{
+ "source": "レース場db (Google Sheets, user-provided)",
+ "checkedAt": "2026-12-21",
+ "courseCount": 138,
+ "anomalies": [],
+ "courses": [
+  {
+   "venue": "札幌",
+   "surface": "芝",
+   "distanceM": 1200,
+   "variant": null,
+   "totalLengthM": 1200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 400
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 400,
+     "endM": 675
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 675,
+     "endM": 934
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 934,
+     "endM": 1200
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 675,
+   "finalStraightStartM": 934,
+   "sourceRow": 2,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "札幌",
+   "surface": "芝",
+   "distanceM": 1500,
+   "variant": null,
+   "totalLengthM": 1500,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 150
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 150,
+     "endM": 425
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 425,
+     "endM": 700
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 700,
+     "endM": 975
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 975,
+     "endM": 1234
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1234,
+     "endM": 1500
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 975,
+   "finalStraightStartM": 1234,
+   "sourceRow": 3,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "札幌",
+   "surface": "芝",
+   "distanceM": 1800,
+   "variant": null,
+   "totalLengthM": 1800,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 175
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 175,
+     "endM": 450
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 450,
+     "endM": 725
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 725,
+     "endM": 1000
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1000,
+     "endM": 1275
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1275,
+     "endM": 1534
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1534,
+     "endM": 1800
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1275,
+   "finalStraightStartM": 1534,
+   "sourceRow": 4,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "札幌",
+   "surface": "芝",
+   "distanceM": 2000,
+   "variant": null,
+   "totalLengthM": 2000,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 375
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 375,
+     "endM": 650
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 650,
+     "endM": 925
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 925,
+     "endM": 1200
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1200,
+     "endM": 1475
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1475,
+     "endM": 1734
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1734,
+     "endM": 2000
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1475,
+   "finalStraightStartM": 1734,
+   "sourceRow": 5,
+   "factorStats": [
+    "パワー"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "札幌",
+   "surface": "芝",
+   "distanceM": 2600,
+   "variant": null,
+   "totalLengthM": 2600,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 175
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 175,
+     "endM": 450
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 450,
+     "endM": 725
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 725,
+     "endM": 975
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 975,
+     "endM": 1250
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1250,
+     "endM": 1525
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1525,
+     "endM": 1800
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 1800,
+     "endM": 2075
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 2075,
+     "endM": 2334
+    },
+    {
+     "type": "straight",
+     "index": 4,
+     "startM": 2334,
+     "endM": 2600
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 2075,
+   "finalStraightStartM": 2334,
+   "sourceRow": 6,
+   "factorStats": [
+    "スタミナ"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "札幌",
+   "surface": "ダート",
+   "distanceM": 1000,
+   "variant": null,
+   "totalLengthM": 1000,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 280
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 280,
+     "endM": 510
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 510,
+     "endM": 736
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 736,
+     "endM": 1000
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 510,
+   "finalStraightStartM": 736,
+   "sourceRow": 7,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "札幌",
+   "surface": "ダート",
+   "distanceM": 1700,
+   "variant": null,
+   "totalLengthM": 1700,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 240
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 240,
+     "endM": 470
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 470,
+     "endM": 700
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 700,
+     "endM": 980
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 980,
+     "endM": 1210
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1210,
+     "endM": 1436
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1436,
+     "endM": 1700
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1210,
+   "finalStraightStartM": 1436,
+   "sourceRow": 8,
+   "factorStats": [
+    "スピード"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "札幌",
+   "surface": "ダート",
+   "distanceM": 2400,
+   "variant": null,
+   "totalLengthM": 2400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 200
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 200,
+     "endM": 430
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 430,
+     "endM": 660
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 660,
+     "endM": 940
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 940,
+     "endM": 1170
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1170,
+     "endM": 1400
+    },
+    {
+     "type": "none",
+     "startM": 1400,
+     "endM": 1408
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1408,
+     "endM": 1680
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 1680,
+     "endM": 1910
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 1910,
+     "endM": 2136
+    },
+    {
+     "type": "straight",
+     "index": 4,
+     "startM": 2136,
+     "endM": 2400
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1910,
+   "finalStraightStartM": 2136,
+   "sourceRow": 9,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "函館",
+   "surface": "芝",
+   "distanceM": 1000,
+   "variant": null,
+   "totalLengthM": 1000,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 310
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 310,
+     "endM": 530
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 530,
+     "endM": 738
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 738,
+     "endM": 1000
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 0,
+     "endM": 555,
+     "gradientPercent": 1.0
+    }
+   ],
+   "finalCornerStartM": 530,
+   "finalStraightStartM": 738,
+   "sourceRow": 10,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "函館",
+   "surface": "芝",
+   "distanceM": 1200,
+   "variant": null,
+   "totalLengthM": 1200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 510
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 510,
+     "endM": 730
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 730,
+     "endM": 938
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 938,
+     "endM": 1200
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 0,
+     "endM": 755,
+     "gradientPercent": 1.0
+    }
+   ],
+   "finalCornerStartM": 730,
+   "finalStraightStartM": 938,
+   "sourceRow": 11,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "函館",
+   "surface": "芝",
+   "distanceM": 1800,
+   "variant": null,
+   "totalLengthM": 1800,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 320
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 320,
+     "endM": 540
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 540,
+     "endM": 760
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 760,
+     "endM": 1110
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1110,
+     "endM": 1330
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1330,
+     "endM": 1538
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1538,
+     "endM": 1800
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 220,
+     "endM": 420,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 665,
+     "endM": 1385,
+     "gradientPercent": 1.0
+    }
+   ],
+   "finalCornerStartM": 1330,
+   "finalStraightStartM": 1538,
+   "sourceRow": 12,
+   "factorStats": [
+    "パワー"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "函館",
+   "surface": "芝",
+   "distanceM": 2000,
+   "variant": null,
+   "totalLengthM": 2000,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 520
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 520,
+     "endM": 740
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 740,
+     "endM": 960
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 960,
+     "endM": 1310
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1310,
+     "endM": 1530
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1530,
+     "endM": 1738
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1738,
+     "endM": 2000
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 420,
+     "endM": 620,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 865,
+     "endM": 1585,
+     "gradientPercent": 1.0
+    }
+   ],
+   "finalCornerStartM": 1530,
+   "finalStraightStartM": 1738,
+   "sourceRow": 13,
+   "factorStats": [
+    "スピード"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "函館",
+   "surface": "芝",
+   "distanceM": 2600,
+   "variant": null,
+   "totalLengthM": 2600,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 260
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 260,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 500,
+     "endM": 730
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 730,
+     "endM": 1120
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1120,
+     "endM": 1340
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1340,
+     "endM": 1560
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1560,
+     "endM": 1910
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 1910,
+     "endM": 2130
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 2130,
+     "endM": 2338
+    },
+    {
+     "type": "straight",
+     "index": 4,
+     "startM": 2338,
+     "endM": 2600
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 0,
+     "endM": 495,
+     "gradientPercent": 1.0
+    },
+    {
+     "startM": 970,
+     "endM": 1170,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 1425,
+     "endM": 2145,
+     "gradientPercent": 1.0
+    }
+   ],
+   "finalCornerStartM": 2130,
+   "finalStraightStartM": 2338,
+   "sourceRow": 14,
+   "factorStats": [
+    "スタミナ"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "函館",
+   "surface": "ダート",
+   "distanceM": 1000,
+   "variant": null,
+   "totalLengthM": 1000,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 370
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 370,
+     "endM": 560
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 560,
+     "endM": 740
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 740,
+     "endM": 1000
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 560,
+   "finalStraightStartM": 740,
+   "sourceRow": 15,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "函館",
+   "surface": "ダート",
+   "distanceM": 1700,
+   "variant": null,
+   "totalLengthM": 1700,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 350
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 350,
+     "endM": 540
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 540,
+     "endM": 730
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 730,
+     "endM": 1070
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1070,
+     "endM": 1260
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1260,
+     "endM": 1440
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1440,
+     "endM": 1700
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 275,
+     "endM": 615,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 615,
+     "endM": 1285,
+     "gradientPercent": 1.0
+    }
+   ],
+   "finalCornerStartM": 1260,
+   "finalStraightStartM": 1440,
+   "sourceRow": 16,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "函館",
+   "surface": "ダート",
+   "distanceM": 2400,
+   "variant": null,
+   "totalLengthM": 2400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 292
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 292,
+     "endM": 482
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 482,
+     "endM": 672
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 672,
+     "endM": 1040
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1040,
+     "endM": 1230
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1230,
+     "endM": 1420
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1420,
+     "endM": 1770
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 1770,
+     "endM": 1960
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 1960,
+     "endM": 2140
+    },
+    {
+     "type": "straight",
+     "index": 4,
+     "startM": 2140,
+     "endM": 2400
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1960,
+   "finalStraightStartM": 2140,
+   "sourceRow": 17,
+   "factorStats": [
+    "スタミナ"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "新潟",
+   "surface": "芝",
+   "distanceM": 1000,
+   "variant": null,
+   "totalLengthM": 1000,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 1000
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 0,
+     "endM": 240,
+     "gradientPercent": 1.0
+    },
+    {
+     "startM": 240,
+     "endM": 300,
+     "gradientPercent": -1.0
+    }
+   ],
+   "finalCornerStartM": null,
+   "finalStraightStartM": 0,
+   "sourceRow": 18,
+   "factorStats": [
+    "パワー"
+   ],
+   "rotation": "straight"
+  },
+  {
+   "venue": "新潟",
+   "surface": "芝",
+   "distanceM": 1200,
+   "variant": "内",
+   "totalLengthM": 1200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 450
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 450,
+     "endM": 650
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 650,
+     "endM": 842
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 842,
+     "endM": 1200
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 650,
+   "finalStraightStartM": 842,
+   "sourceRow": 19,
+   "factorStats": [],
+   "rotation": "left"
+  },
+  {
+   "venue": "新潟",
+   "surface": "芝",
+   "distanceM": 1400,
+   "variant": "内",
+   "totalLengthM": 1400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 650
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 650,
+     "endM": 850
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 850,
+     "endM": 1042
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1042,
+     "endM": 1400
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 850,
+   "finalStraightStartM": 1042,
+   "sourceRow": 20,
+   "factorStats": [],
+   "rotation": "left"
+  },
+  {
+   "venue": "新潟",
+   "surface": "芝",
+   "distanceM": 1600,
+   "variant": "外",
+   "totalLengthM": 1600,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 550
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 550,
+     "endM": 750
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 750,
+     "endM": 942
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 942,
+     "endM": 1600
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 250,
+     "endM": 600,
+     "gradientPercent": 1.0
+    },
+    {
+     "startM": 600,
+     "endM": 900,
+     "gradientPercent": -1.5
+    }
+   ],
+   "finalCornerStartM": 750,
+   "finalStraightStartM": 942,
+   "sourceRow": 21,
+   "factorStats": [],
+   "rotation": "left"
+  },
+  {
+   "venue": "新潟",
+   "surface": "芝",
+   "distanceM": 1800,
+   "variant": "外",
+   "totalLengthM": 1800,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 750
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 750,
+     "endM": 950
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 950,
+     "endM": 1142
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1142,
+     "endM": 1800
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 450,
+     "endM": 800,
+     "gradientPercent": 1.0
+    },
+    {
+     "startM": 800,
+     "endM": 1100,
+     "gradientPercent": -1.5
+    }
+   ],
+   "finalCornerStartM": 950,
+   "finalStraightStartM": 1142,
+   "sourceRow": 22,
+   "factorStats": [
+    "パワー"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "新潟",
+   "surface": "芝",
+   "distanceM": 2000,
+   "variant": "内",
+   "totalLengthM": 2000,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 420
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 420,
+     "endM": 620
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 620,
+     "endM": 820
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 820,
+     "endM": 1250
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1250,
+     "endM": 1450
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1450,
+     "endM": 1642
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1642,
+     "endM": 2000
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1450,
+   "finalStraightStartM": 1642,
+   "sourceRow": 23,
+   "factorStats": [
+    "スタミナ",
+    "パワー"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "新潟",
+   "surface": "芝",
+   "distanceM": 2000,
+   "variant": "外",
+   "totalLengthM": 2000,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 950
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 950,
+     "endM": 1150
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 1150,
+     "endM": 1342
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1342,
+     "endM": 2000
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 650,
+     "endM": 1000,
+     "gradientPercent": 1.0
+    },
+    {
+     "startM": 1000,
+     "endM": 1300,
+     "gradientPercent": -1.5
+    }
+   ],
+   "finalCornerStartM": 1150,
+   "finalStraightStartM": 1342,
+   "sourceRow": 24,
+   "factorStats": [
+    "スタミナ",
+    "パワー"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "新潟",
+   "surface": "芝",
+   "distanceM": 2200,
+   "variant": "内",
+   "totalLengthM": 2200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 650
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 650,
+     "endM": 850
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 850,
+     "endM": 1050
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1050,
+     "endM": 1450
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1450,
+     "endM": 1650
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1650,
+     "endM": 1842
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1842,
+     "endM": 2200
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1650,
+   "finalStraightStartM": 1842,
+   "sourceRow": 25,
+   "factorStats": [
+    "スピード"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "新潟",
+   "surface": "芝",
+   "distanceM": 2400,
+   "variant": "内",
+   "totalLengthM": 2400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 810
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 810,
+     "endM": 1010
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 1010,
+     "endM": 1210
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1210,
+     "endM": 1650
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1650,
+     "endM": 1850
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1850,
+     "endM": 2042
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 2042,
+     "endM": 2400
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1850,
+   "finalStraightStartM": 2042,
+   "sourceRow": 26,
+   "factorStats": [],
+   "rotation": "left"
+  },
+  {
+   "venue": "新潟",
+   "surface": "ダート",
+   "distanceM": 1200,
+   "variant": null,
+   "totalLengthM": 1200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 540
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 540,
+     "endM": 700
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 700,
+     "endM": 847
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 847,
+     "endM": 1200
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 700,
+   "finalStraightStartM": 847,
+   "sourceRow": 27,
+   "factorStats": [],
+   "rotation": "left"
+  },
+  {
+   "venue": "新潟",
+   "surface": "ダート",
+   "distanceM": 1800,
+   "variant": null,
+   "totalLengthM": 1800,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 400
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 400,
+     "endM": 560
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 560,
+     "endM": 720
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 720,
+     "endM": 1140
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1140,
+     "endM": 1300
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1300,
+     "endM": 1447
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1447,
+     "endM": 1800
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1300,
+   "finalStraightStartM": 1447,
+   "sourceRow": 28,
+   "factorStats": [
+    "賢さ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "新潟",
+   "surface": "ダート",
+   "distanceM": 2500,
+   "variant": null,
+   "totalLengthM": 2500,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 380
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 380,
+     "endM": 540
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 540,
+     "endM": 700
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 700,
+     "endM": 1120
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1120,
+     "endM": 1280
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1280,
+     "endM": 1440
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1440,
+     "endM": 1850
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 1850,
+     "endM": 2010
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 2010,
+     "endM": 2170
+    },
+    {
+     "type": "straight",
+     "index": 4,
+     "startM": 2170,
+     "endM": 2500
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 2010,
+   "finalStraightStartM": 2170,
+   "sourceRow": 29,
+   "factorStats": [],
+   "rotation": "left"
+  },
+  {
+   "venue": "福島",
+   "surface": "芝",
+   "distanceM": 1200,
+   "variant": null,
+   "totalLengthM": 1200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 420
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 420,
+     "endM": 720
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 720,
+     "endM": 908
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 908,
+     "endM": 1200
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 180,
+     "endM": 280,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 720,
+   "finalStraightStartM": 908,
+   "sourceRow": 30,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "福島",
+   "surface": "芝",
+   "distanceM": 1800,
+   "variant": null,
+   "totalLengthM": 1800,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 330
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 330,
+     "endM": 530
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 530,
+     "endM": 730
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 730,
+     "endM": 1020
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1020,
+     "endM": 1320
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1320,
+     "endM": 1508
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1508,
+     "endM": 1800
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 780,
+     "endM": 880,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 1320,
+   "finalStraightStartM": 1508,
+   "sourceRow": 31,
+   "factorStats": [
+    "スタミナ"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "福島",
+   "surface": "芝",
+   "distanceM": 2000,
+   "variant": null,
+   "totalLengthM": 2000,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 530
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 530,
+     "endM": 730
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 730,
+     "endM": 930
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 930,
+     "endM": 1220
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1220,
+     "endM": 1520
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1520,
+     "endM": 1708
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1708,
+     "endM": 2000
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 980,
+     "endM": 1080,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 1520,
+   "finalStraightStartM": 1708,
+   "sourceRow": 32,
+   "factorStats": [
+    "スタミナ"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "福島",
+   "surface": "芝",
+   "distanceM": 2600,
+   "variant": null,
+   "totalLengthM": 2600,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 220
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 220,
+     "endM": 520
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 520,
+     "endM": 720
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 720,
+     "endM": 1130
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1130,
+     "endM": 1330
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1330,
+     "endM": 1530
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1530,
+     "endM": 1820
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 1820,
+     "endM": 2120
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 2120,
+     "endM": 2308
+    },
+    {
+     "type": "straight",
+     "index": 4,
+     "startM": 2308,
+     "endM": 2600
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 0,
+     "endM": 80,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 1580,
+     "endM": 1680,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 2120,
+   "finalStraightStartM": 2308,
+   "sourceRow": 33,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "福島",
+   "surface": "ダート",
+   "distanceM": 1150,
+   "variant": null,
+   "totalLengthM": 1150,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 500,
+     "endM": 710
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 710,
+     "endM": 855
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 855,
+     "endM": 1150
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 710,
+   "finalStraightStartM": 855,
+   "sourceRow": 34,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "福島",
+   "surface": "ダート",
+   "distanceM": 1700,
+   "variant": null,
+   "totalLengthM": 1700,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 360
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 360,
+     "endM": 530
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 530,
+     "endM": 700
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 700,
+     "endM": 1050
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1050,
+     "endM": 1260
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1260,
+     "endM": 1405
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1405,
+     "endM": 1700
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 285,
+     "endM": 605,
+     "gradientPercent": -1.0
+    }
+   ],
+   "finalCornerStartM": 1260,
+   "finalStraightStartM": 1405,
+   "sourceRow": 35,
+   "factorStats": [
+    "パワー"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "福島",
+   "surface": "ダート",
+   "distanceM": 2400,
+   "variant": null,
+   "totalLengthM": 2400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 310
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 310,
+     "endM": 520
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 520,
+     "endM": 680
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 680,
+     "endM": 1060
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1060,
+     "endM": 1230
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1230,
+     "endM": 1400
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1400,
+     "endM": 1750
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 1750,
+     "endM": 1960
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 1960,
+     "endM": 2105
+    },
+    {
+     "type": "straight",
+     "index": 4,
+     "startM": 2105,
+     "endM": 2400
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1960,
+   "finalStraightStartM": 2105,
+   "sourceRow": 36,
+   "factorStats": [
+    "スタミナ"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "中山",
+   "surface": "芝",
+   "distanceM": 1200,
+   "variant": "外",
+   "totalLengthM": 1200,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 300
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 300,
+     "endM": 650
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 650,
+     "endM": 890
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 890,
+     "endM": 1200
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 0,
+     "endM": 200,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 1025,
+     "endM": 1135,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 650,
+   "finalStraightStartM": 890,
+   "sourceRow": 37,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "中山",
+   "surface": "芝",
+   "distanceM": 1600,
+   "variant": "外",
+   "totalLengthM": 1600,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 50
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 50,
+     "endM": 500
+    },
+    {
+     "type": "none",
+     "startM": 500,
+     "endM": 700
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 700,
+     "endM": 1050
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1050,
+     "endM": 1290
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 1290,
+     "endM": 1600
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 300,
+     "endM": 600,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 1425,
+     "endM": 1535,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 1050,
+   "finalStraightStartM": 1290,
+   "sourceRow": 38,
+   "factorStats": [
+    "パワー"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "中山",
+   "surface": "芝",
+   "distanceM": 1800,
+   "variant": "内",
+   "totalLengthM": 1800,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 175
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 175,
+     "endM": 425
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 425,
+     "endM": 675
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 675,
+     "endM": 1000
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1000,
+     "endM": 1250
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1250,
+     "endM": 1490
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1490,
+     "endM": 1800
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 1,
+     "endM": 36,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 125,
+     "endM": 325,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 425,
+     "endM": 825,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 1625,
+     "endM": 1735,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 1250,
+   "finalStraightStartM": 1490,
+   "sourceRow": 39,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "中山",
+   "surface": "芝",
+   "distanceM": 2000,
+   "variant": "内",
+   "totalLengthM": 2000,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 375
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 375,
+     "endM": 625
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 625,
+     "endM": 875
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 875,
+     "endM": 1200
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1200,
+     "endM": 1450
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1450,
+     "endM": 1690
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1690,
+     "endM": 2000
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 125,
+     "endM": 235,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 325,
+     "endM": 525,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 625,
+     "endM": 1025,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 1825,
+     "endM": 1935,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 1450,
+   "finalStraightStartM": 1690,
+   "sourceRow": 40,
+   "factorStats": [
+    "スピード"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "中山",
+   "surface": "芝",
+   "distanceM": 2200,
+   "variant": "外",
+   "totalLengthM": 2200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 403
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 403,
+     "endM": 650
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 650,
+     "endM": 1100
+    },
+    {
+     "type": "none",
+     "startM": 1100,
+     "endM": 1300
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1300,
+     "endM": 1650
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1650,
+     "endM": 1900
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1900,
+     "endM": 2200
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 153,
+     "endM": 263,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 353,
+     "endM": 553,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 900,
+     "endM": 1200,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 2025,
+     "endM": 2135,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 1650,
+   "finalStraightStartM": 1900,
+   "sourceRow": 41,
+   "factorStats": [
+    "スタミナ",
+    "根性"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "中山",
+   "surface": "芝",
+   "distanceM": 2500,
+   "variant": null,
+   "totalLengthM": 2500,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 100
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 100,
+     "endM": 246
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 246,
+     "endM": 496
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 496,
+     "endM": 875
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 875,
+     "endM": 1125
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1125,
+     "endM": 1375
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1375,
+     "endM": 1700
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 1700,
+     "endM": 1950
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 1950,
+     "endM": 2190
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 2190,
+     "endM": 2500
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 621,
+     "endM": 731,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 825,
+     "endM": 1025,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 1125,
+     "endM": 1525,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 2325,
+     "endM": 2435,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 1950,
+   "finalStraightStartM": 2190,
+   "sourceRow": 42,
+   "factorStats": [
+    "スタミナ",
+    "根性"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "中山",
+   "surface": "芝",
+   "distanceM": 3600,
+   "variant": null,
+   "totalLengthM": 3600,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 290
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 290,
+     "endM": 540
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 540,
+     "endM": 790
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 790,
+     "endM": 1115
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1115,
+     "endM": 1365
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1365,
+     "endM": 1615
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1615,
+     "endM": 1975
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 1975,
+     "endM": 2225
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 2225,
+     "endM": 2475
+    },
+    {
+     "type": "straight",
+     "index": 4,
+     "startM": 2475,
+     "endM": 2800
+    },
+    {
+     "type": "corner",
+     "index": 7,
+     "startM": 2800,
+     "endM": 3050
+    },
+    {
+     "type": "corner",
+     "index": 8,
+     "startM": 3050,
+     "endM": 3290
+    },
+    {
+     "type": "straight",
+     "index": 5,
+     "startM": 3290,
+     "endM": 3600
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 40,
+     "endM": 150,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 240,
+     "endM": 440,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 540,
+     "endM": 940,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 1740,
+     "endM": 1850,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 1925,
+     "endM": 2125,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 2225,
+     "endM": 2625,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 3425,
+     "endM": 3535,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 3050,
+   "finalStraightStartM": 3290,
+   "sourceRow": 43,
+   "factorStats": [
+    "スタミナ"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "中山",
+   "surface": "ダート",
+   "distanceM": 1200,
+   "variant": null,
+   "totalLengthM": 1200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 500,
+     "endM": 700
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 700,
+     "endM": 892
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 892,
+     "endM": 1200
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 175,
+     "endM": 350,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 1000,
+     "endM": 1175,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 700,
+   "finalStraightStartM": 892,
+   "sourceRow": 44,
+   "factorStats": [
+    "パワー"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "中山",
+   "surface": "ダート",
+   "distanceM": 1800,
+   "variant": null,
+   "totalLengthM": 1800,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 350
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 350,
+     "endM": 550
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 550,
+     "endM": 750
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 750,
+     "endM": 1100
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1100,
+     "endM": 1300
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1300,
+     "endM": 1492
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1492,
+     "endM": 1800
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 100,
+     "endM": 275,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 350,
+     "endM": 525,
+     "gradientPercent": 1.0
+    },
+    {
+     "startM": 775,
+     "endM": 950,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 1600,
+     "endM": 1775,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 1300,
+   "finalStraightStartM": 1492,
+   "sourceRow": 45,
+   "factorStats": [
+    "パワー"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "中山",
+   "surface": "ダート",
+   "distanceM": 2400,
+   "variant": null,
+   "totalLengthM": 2400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 200
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 200,
+     "endM": 400
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 400,
+     "endM": 600
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 600,
+     "endM": 950
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 950,
+     "endM": 1150
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1150,
+     "endM": 1350
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1350,
+     "endM": 1700
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 1700,
+     "endM": 1900
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 1900,
+     "endM": 2092
+    },
+    {
+     "type": "straight",
+     "index": 4,
+     "startM": 2092,
+     "endM": 2400
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1900,
+   "finalStraightStartM": 2092,
+   "sourceRow": 46,
+   "factorStats": [
+    "スタミナ"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "中山",
+   "surface": "ダート",
+   "distanceM": 2500,
+   "variant": null,
+   "totalLengthM": 2500,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 300
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 300,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 500,
+     "endM": 700
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 700,
+     "endM": 1050
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1050,
+     "endM": 1250
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1250,
+     "endM": 1450
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1450,
+     "endM": 1800
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 1800,
+     "endM": 2000
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 2000,
+     "endM": 2192
+    },
+    {
+     "type": "straight",
+     "index": 4,
+     "startM": 2192,
+     "endM": 2500
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 2000,
+   "finalStraightStartM": 2192,
+   "sourceRow": 47,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "東京",
+   "surface": "芝",
+   "distanceM": 1400,
+   "variant": null,
+   "totalLengthM": 1400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 350
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 350,
+     "endM": 625
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 625,
+     "endM": 875
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 875,
+     "endM": 1400
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 125,
+     "endM": 200,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 250,
+     "endM": 500,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 950,
+     "endM": 1100,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 625,
+   "finalStraightStartM": 875,
+   "sourceRow": 48,
+   "factorStats": [
+    "スタミナ",
+    "パワー"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "東京",
+   "surface": "芝",
+   "distanceM": 1600,
+   "variant": null,
+   "totalLengthM": 1600,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 550
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 550,
+     "endM": 825
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 825,
+     "endM": 1075
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1075,
+     "endM": 1600
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 325,
+     "endM": 400,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 450,
+     "endM": 700,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 1150,
+     "endM": 1300,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 825,
+   "finalStraightStartM": 1075,
+   "sourceRow": 49,
+   "factorStats": [
+    "スタミナ",
+    "根性"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "東京",
+   "surface": "芝",
+   "distanceM": 1800,
+   "variant": null,
+   "totalLengthM": 1800,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 75
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 75,
+     "endM": 325
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 325,
+     "endM": 750
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 750,
+     "endM": 1025
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1025,
+     "endM": 1275
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1275,
+     "endM": 1800
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 525,
+     "endM": 600,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 650,
+     "endM": 900,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 1350,
+     "endM": 1500,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 1025,
+   "finalStraightStartM": 1275,
+   "sourceRow": 50,
+   "factorStats": [
+    "スピード"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "東京",
+   "surface": "芝",
+   "distanceM": 2000,
+   "variant": null,
+   "totalLengthM": 2000,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 200
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 200,
+     "endM": 400
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 400,
+     "endM": 950
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 950,
+     "endM": 1225
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1225,
+     "endM": 1475
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1475,
+     "endM": 2000
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 725,
+     "endM": 800,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 850,
+     "endM": 1100,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 1550,
+     "endM": 1700,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 1225,
+   "finalStraightStartM": 1475,
+   "sourceRow": 51,
+   "factorStats": [],
+   "rotation": "left"
+  },
+  {
+   "venue": "東京",
+   "surface": "芝",
+   "distanceM": 2300,
+   "variant": null,
+   "totalLengthM": 2300,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 225
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 225,
+     "endM": 475
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 475,
+     "endM": 800
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 800,
+     "endM": 1250
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1250,
+     "endM": 1525
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1525,
+     "endM": 1775
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1775,
+     "endM": 2300
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 1025,
+     "endM": 1100,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 1150,
+     "endM": 1400,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 1850,
+     "endM": 2000,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 1525,
+   "finalStraightStartM": 1775,
+   "sourceRow": 52,
+   "factorStats": [
+    "パワー"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "東京",
+   "surface": "芝",
+   "distanceM": 2400,
+   "variant": null,
+   "totalLengthM": 2400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 325
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 325,
+     "endM": 575
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 575,
+     "endM": 900
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 900,
+     "endM": 1350
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1350,
+     "endM": 1625
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1625,
+     "endM": 1875
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1875,
+     "endM": 2400
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 0,
+     "endM": 40,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 1125,
+     "endM": 1200,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 1250,
+     "endM": 1500,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 1950,
+     "endM": 2100,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 1625,
+   "finalStraightStartM": 1875,
+   "sourceRow": 53,
+   "factorStats": [],
+   "rotation": "left"
+  },
+  {
+   "venue": "東京",
+   "surface": "芝",
+   "distanceM": 2500,
+   "variant": null,
+   "totalLengthM": 2500,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 425
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 425,
+     "endM": 675
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 675,
+     "endM": 1000
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1000,
+     "endM": 1450
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1450,
+     "endM": 1725
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1725,
+     "endM": 1975
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1975,
+     "endM": 2500
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 0,
+     "endM": 140,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 1225,
+     "endM": 1300,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 1350,
+     "endM": 1600,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 2050,
+     "endM": 2200,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 1725,
+   "finalStraightStartM": 1975,
+   "sourceRow": 54,
+   "factorStats": [
+    "スタミナ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "東京",
+   "surface": "芝",
+   "distanceM": 3400,
+   "variant": null,
+   "totalLengthM": 3400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 292
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 292,
+     "endM": 567
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 567,
+     "endM": 842
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 842,
+     "endM": 1325
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1325,
+     "endM": 1575
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1575,
+     "endM": 1900
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1900,
+     "endM": 2350
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 2350,
+     "endM": 2625
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 2625,
+     "endM": 2875
+    },
+    {
+     "type": "straight",
+     "index": 4,
+     "startM": 2875,
+     "endM": 3400
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 67,
+     "endM": 142,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 192,
+     "endM": 442,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 892,
+     "endM": 1042,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 2125,
+     "endM": 2200,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 2250,
+     "endM": 2500,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 2950,
+     "endM": 3100,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 2625,
+   "finalStraightStartM": 2875,
+   "sourceRow": 55,
+   "factorStats": [],
+   "rotation": "left"
+  },
+  {
+   "venue": "東京",
+   "surface": "ダート",
+   "distanceM": 1300,
+   "variant": null,
+   "totalLengthM": 1300,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 350
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 350,
+     "endM": 575
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 575,
+     "endM": 799
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 799,
+     "endM": 1300
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 275,
+     "endM": 475,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 800,
+     "endM": 1050,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 575,
+   "finalStraightStartM": 799,
+   "sourceRow": 56,
+   "factorStats": [
+    "スピード"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "東京",
+   "surface": "ダート",
+   "distanceM": 1400,
+   "variant": null,
+   "totalLengthM": 1400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 450
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 450,
+     "endM": 675
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 675,
+     "endM": 899
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 899,
+     "endM": 1400
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 375,
+     "endM": 575,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 900,
+     "endM": 1150,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 675,
+   "finalStraightStartM": 899,
+   "sourceRow": 57,
+   "factorStats": [
+    "スタミナ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "東京",
+   "surface": "ダート",
+   "distanceM": 1600,
+   "variant": null,
+   "totalLengthM": 1600,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 650
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 650,
+     "endM": 875
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 875,
+     "endM": 1099
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1099,
+     "endM": 1600
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 575,
+     "endM": 775,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 1100,
+     "endM": 1350,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 875,
+   "finalStraightStartM": 1099,
+   "sourceRow": 58,
+   "factorStats": [
+    "スピード",
+    "スタミナ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "東京",
+   "surface": "ダート",
+   "distanceM": 2100,
+   "variant": null,
+   "totalLengthM": 2100,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 200
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 200,
+     "endM": 450
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 450,
+     "endM": 700
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 700,
+     "endM": 1150
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1150,
+     "endM": 1375
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1375,
+     "endM": 1599
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1599,
+     "endM": 2100
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 1075,
+     "endM": 1275,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 1600,
+     "endM": 1850,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 1375,
+   "finalStraightStartM": 1599,
+   "sourceRow": 59,
+   "factorStats": [],
+   "rotation": "left"
+  },
+  {
+   "venue": "東京",
+   "surface": "ダート",
+   "distanceM": 2400,
+   "variant": null,
+   "totalLengthM": 2400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 500,
+     "endM": 750
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 750,
+     "endM": 1000
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1000,
+     "endM": 1450
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1450,
+     "endM": 1675
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1675,
+     "endM": 1900
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1900,
+     "endM": 2400
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1675,
+   "finalStraightStartM": 1900,
+   "sourceRow": 60,
+   "factorStats": [
+    "スタミナ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "中京",
+   "surface": "芝",
+   "distanceM": 1200,
+   "variant": null,
+   "totalLengthM": 1200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 300
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 300,
+     "endM": 550
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 550,
+     "endM": 788
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 788,
+     "endM": 1200
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 100,
+     "endM": 875,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 875,
+     "endM": 975,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 550,
+   "finalStraightStartM": 788,
+   "sourceRow": 61,
+   "factorStats": [],
+   "rotation": "left"
+  },
+  {
+   "venue": "中京",
+   "surface": "芝",
+   "distanceM": 1400,
+   "variant": null,
+   "totalLengthM": 1400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 500,
+     "endM": 750
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 750,
+     "endM": 988
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 988,
+     "endM": 1400
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 300,
+     "endM": 1075,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 1075,
+     "endM": 1175,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 750,
+   "finalStraightStartM": 988,
+   "sourceRow": 62,
+   "factorStats": [],
+   "rotation": "left"
+  },
+  {
+   "venue": "中京",
+   "surface": "芝",
+   "distanceM": 1600,
+   "variant": null,
+   "totalLengthM": 1600,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 150
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 150,
+     "endM": 300
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 300,
+     "endM": 700
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 700,
+     "endM": 950
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 950,
+     "endM": 1188
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1188,
+     "endM": 1600
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 500,
+     "endM": 1275,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 1275,
+     "endM": 1375,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 950,
+   "finalStraightStartM": 1188,
+   "sourceRow": 63,
+   "factorStats": [
+    "スピード"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "中京",
+   "surface": "芝",
+   "distanceM": 2000,
+   "variant": null,
+   "totalLengthM": 2000,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 300
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 300,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 500,
+     "endM": 700
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 700,
+     "endM": 1100
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1100,
+     "endM": 1350
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1350,
+     "endM": 1588
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1588,
+     "endM": 2000
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 0,
+     "endM": 50,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 900,
+     "endM": 1675,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 1675,
+     "endM": 1775,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 1350,
+   "finalStraightStartM": 1588,
+   "sourceRow": 64,
+   "factorStats": [],
+   "rotation": "left"
+  },
+  {
+   "venue": "中京",
+   "surface": "芝",
+   "distanceM": 2200,
+   "variant": null,
+   "totalLengthM": 2200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 500,
+     "endM": 700
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 700,
+     "endM": 900
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 900,
+     "endM": 1300
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1300,
+     "endM": 1550
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1550,
+     "endM": 1788
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1788,
+     "endM": 2200
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 0,
+     "endM": 150,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 150,
+     "endM": 250,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 1100,
+     "endM": 1875,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 1875,
+     "endM": 1975,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 1550,
+   "finalStraightStartM": 1788,
+   "sourceRow": 65,
+   "factorStats": [
+    "スタミナ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "中京",
+   "surface": "ダート",
+   "distanceM": 1200,
+   "variant": null,
+   "totalLengthM": 1200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 400
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 400,
+     "endM": 600
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 600,
+     "endM": 790
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 790,
+     "endM": 1200
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 600,
+   "finalStraightStartM": 790,
+   "sourceRow": 66,
+   "factorStats": [],
+   "rotation": "left"
+  },
+  {
+   "venue": "中京",
+   "surface": "ダート",
+   "distanceM": 1400,
+   "variant": null,
+   "totalLengthM": 1400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 600
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 600,
+     "endM": 800
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 800,
+     "endM": 990
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 990,
+     "endM": 1400
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 425,
+     "endM": 1025,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 1025,
+     "endM": 1175,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 800,
+   "finalStraightStartM": 990,
+   "sourceRow": 67,
+   "factorStats": [],
+   "rotation": "left"
+  },
+  {
+   "venue": "中京",
+   "surface": "ダート",
+   "distanceM": 1800,
+   "variant": null,
+   "totalLengthM": 1800,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 270
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 270,
+     "endM": 435
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 435,
+     "endM": 600
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 600,
+     "endM": 1000
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1000,
+     "endM": 1200
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1200,
+     "endM": 1390
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1390,
+     "endM": 1800
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 0,
+     "endM": 50,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 825,
+     "endM": 1425,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 1425,
+     "endM": 1575,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 1200,
+   "finalStraightStartM": 1390,
+   "sourceRow": 68,
+   "factorStats": [
+    "スタミナ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "中京",
+   "surface": "ダート",
+   "distanceM": 1900,
+   "variant": null,
+   "totalLengthM": 1900,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 370
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 370,
+     "endM": 535
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 535,
+     "endM": 700
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 700,
+     "endM": 1100
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1100,
+     "endM": 1300
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1300,
+     "endM": 1490
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1490,
+     "endM": 1900
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1300,
+   "finalStraightStartM": 1490,
+   "sourceRow": 69,
+   "factorStats": [],
+   "rotation": "left"
+  },
+  {
+   "venue": "京都",
+   "surface": "芝",
+   "distanceM": 1200,
+   "variant": "内",
+   "totalLengthM": 1200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 320
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 320,
+     "endM": 595
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 595,
+     "endM": 872
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 872,
+     "endM": 1200
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 120,
+     "endM": 295,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 420,
+     "endM": 570,
+     "gradientPercent": -1.5
+    }
+   ],
+   "finalCornerStartM": 595,
+   "finalStraightStartM": 872,
+   "sourceRow": 70,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "京都",
+   "surface": "芝",
+   "distanceM": 1400,
+   "variant": "内",
+   "totalLengthM": 1400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 520
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 520,
+     "endM": 795
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 795,
+     "endM": 1072
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1072,
+     "endM": 1400
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 320,
+     "endM": 495,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 620,
+     "endM": 770,
+     "gradientPercent": -1.5
+    }
+   ],
+   "finalCornerStartM": 795,
+   "finalStraightStartM": 1072,
+   "sourceRow": 71,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "京都",
+   "surface": "芝",
+   "distanceM": 1400,
+   "variant": "外",
+   "totalLengthM": 1400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 500,
+     "endM": 750
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 750,
+     "endM": 997
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 997,
+     "endM": 1400
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 250,
+     "endM": 350,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 350,
+     "endM": 575,
+     "gradientPercent": 1.0
+    },
+    {
+     "startM": 575,
+     "endM": 725,
+     "gradientPercent": -2.0
+    }
+   ],
+   "finalCornerStartM": 750,
+   "finalStraightStartM": 997,
+   "sourceRow": 72,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "京都",
+   "surface": "芝",
+   "distanceM": 1600,
+   "variant": "内",
+   "totalLengthM": 1600,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 200
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 200,
+     "endM": 720
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 720,
+     "endM": 995
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 995,
+     "endM": 1272
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1272,
+     "endM": 1600
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 520,
+     "endM": 695,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 820,
+     "endM": 970,
+     "gradientPercent": -1.5
+    }
+   ],
+   "finalCornerStartM": 995,
+   "finalStraightStartM": 1272,
+   "sourceRow": 73,
+   "factorStats": [
+    "スピード"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "京都",
+   "surface": "芝",
+   "distanceM": 1600,
+   "variant": "外",
+   "totalLengthM": 1600,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 200
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 200,
+     "endM": 700
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 700,
+     "endM": 950
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 950,
+     "endM": 1197
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1197,
+     "endM": 1600
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 450,
+     "endM": 550,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 550,
+     "endM": 775,
+     "gradientPercent": 1.0
+    },
+    {
+     "startM": 775,
+     "endM": 925,
+     "gradientPercent": -2.0
+    }
+   ],
+   "finalCornerStartM": 950,
+   "finalStraightStartM": 1197,
+   "sourceRow": 74,
+   "factorStats": [
+    "スピード"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "京都",
+   "surface": "芝",
+   "distanceM": 1800,
+   "variant": "外",
+   "totalLengthM": 1800,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 400
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 400,
+     "endM": 900
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 900,
+     "endM": 1150
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 1150,
+     "endM": 1397
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1397,
+     "endM": 1800
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 650,
+     "endM": 750,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 750,
+     "endM": 975,
+     "gradientPercent": 1.0
+    },
+    {
+     "startM": 975,
+     "endM": 1125,
+     "gradientPercent": -2.0
+    }
+   ],
+   "finalCornerStartM": 1150,
+   "finalStraightStartM": 1397,
+   "sourceRow": 75,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "京都",
+   "surface": "芝",
+   "distanceM": 2000,
+   "variant": "内",
+   "totalLengthM": 2000,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 400
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 400,
+     "endM": 585
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 585,
+     "endM": 770
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 770,
+     "endM": 1120
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1120,
+     "endM": 1395
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1395,
+     "endM": 1672
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1672,
+     "endM": 2000
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 970,
+     "endM": 1145,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 1270,
+     "endM": 1420,
+     "gradientPercent": -1.5
+    }
+   ],
+   "finalCornerStartM": 1395,
+   "finalStraightStartM": 1672,
+   "sourceRow": 76,
+   "factorStats": [
+    "パワー"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "京都",
+   "surface": "芝",
+   "distanceM": 2200,
+   "variant": "外",
+   "totalLengthM": 2200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 400
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 400,
+     "endM": 600
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 600,
+     "endM": 800
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 800,
+     "endM": 1300
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1300,
+     "endM": 1550
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1550,
+     "endM": 1797
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1797,
+     "endM": 2200
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 1050,
+     "endM": 1150,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 1150,
+     "endM": 1375,
+     "gradientPercent": 1.0
+    },
+    {
+     "startM": 1375,
+     "endM": 1525,
+     "gradientPercent": -2.0
+    }
+   ],
+   "finalCornerStartM": 1550,
+   "finalStraightStartM": 1797,
+   "sourceRow": 77,
+   "factorStats": [
+    "スピード"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "京都",
+   "surface": "芝",
+   "distanceM": 2400,
+   "variant": "外",
+   "totalLengthM": 2400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 600
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 600,
+     "endM": 800
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 800,
+     "endM": 1000
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1000,
+     "endM": 1500
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1500,
+     "endM": 1750
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1750,
+     "endM": 1997
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1997,
+     "endM": 2400
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 1250,
+     "endM": 1350,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 1350,
+     "endM": 1575,
+     "gradientPercent": 1.0
+    },
+    {
+     "startM": 1575,
+     "endM": 1725,
+     "gradientPercent": -2.0
+    }
+   ],
+   "finalCornerStartM": 1750,
+   "finalStraightStartM": 1997,
+   "sourceRow": 78,
+   "factorStats": [
+    "パワー"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "京都",
+   "surface": "芝",
+   "distanceM": 3000,
+   "variant": "外",
+   "totalLengthM": 3000,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 261
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 261,
+     "endM": 511
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 511,
+     "endM": 761
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 761,
+     "endM": 1250
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1250,
+     "endM": 1450
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1450,
+     "endM": 1650
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1650,
+     "endM": 2100
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 2100,
+     "endM": 2350
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 2350,
+     "endM": 2597
+    },
+    {
+     "type": "straight",
+     "index": 4,
+     "startM": 2597,
+     "endM": 3000
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 11,
+     "endM": 111,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 111,
+     "endM": 336,
+     "gradientPercent": 1.0
+    },
+    {
+     "startM": 336,
+     "endM": 486,
+     "gradientPercent": -2.0
+    },
+    {
+     "startM": 1850,
+     "endM": 1950,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 1950,
+     "endM": 2175,
+     "gradientPercent": 1.0
+    },
+    {
+     "startM": 2175,
+     "endM": 2325,
+     "gradientPercent": -2.0
+    }
+   ],
+   "finalCornerStartM": 2350,
+   "finalStraightStartM": 2597,
+   "sourceRow": 79,
+   "factorStats": [
+    "パワー",
+    "賢さ"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "京都",
+   "surface": "芝",
+   "distanceM": 3200,
+   "variant": "外",
+   "totalLengthM": 3200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 458
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 458,
+     "endM": 708
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 708,
+     "endM": 958
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 958,
+     "endM": 1450
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1450,
+     "endM": 1650
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1650,
+     "endM": 1850
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1850,
+     "endM": 2300
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 2300,
+     "endM": 2550
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 2550,
+     "endM": 2797
+    },
+    {
+     "type": "straight",
+     "index": 4,
+     "startM": 2797,
+     "endM": 3200
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 208,
+     "endM": 308,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 308,
+     "endM": 533,
+     "gradientPercent": 1.0
+    },
+    {
+     "startM": 533,
+     "endM": 683,
+     "gradientPercent": -2.0
+    },
+    {
+     "startM": 2050,
+     "endM": 2150,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 2150,
+     "endM": 2375,
+     "gradientPercent": 1.0
+    },
+    {
+     "startM": 2375,
+     "endM": 2525,
+     "gradientPercent": -2.0
+    }
+   ],
+   "finalCornerStartM": 2550,
+   "finalStraightStartM": 2797,
+   "sourceRow": 80,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "京都",
+   "surface": "ダート",
+   "distanceM": 1200,
+   "variant": null,
+   "totalLengthM": 1200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 400
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 400,
+     "endM": 625
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 625,
+     "endM": 871
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 871,
+     "endM": 1200
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 175,
+     "endM": 375,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 475,
+     "endM": 675,
+     "gradientPercent": -1.5
+    }
+   ],
+   "finalCornerStartM": 625,
+   "finalStraightStartM": 871,
+   "sourceRow": 81,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "京都",
+   "surface": "ダート",
+   "distanceM": 1400,
+   "variant": null,
+   "totalLengthM": 1400,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 100
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 100,
+     "endM": 600
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 600,
+     "endM": 825
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 825,
+     "endM": 1071
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1071,
+     "endM": 1400
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 375,
+     "endM": 575,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 675,
+     "endM": 875,
+     "gradientPercent": -1.5
+    }
+   ],
+   "finalCornerStartM": 825,
+   "finalStraightStartM": 1071,
+   "sourceRow": 82,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "京都",
+   "surface": "ダート",
+   "distanceM": 1800,
+   "variant": null,
+   "totalLengthM": 1800,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 300
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 300,
+     "endM": 450
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 450,
+     "endM": 600
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 600,
+     "endM": 1000
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1000,
+     "endM": 1225
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1225,
+     "endM": 1471
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1471,
+     "endM": 1800
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 775,
+     "endM": 975,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 1075,
+     "endM": 1275,
+     "gradientPercent": -1.5
+    }
+   ],
+   "finalCornerStartM": 1225,
+   "finalStraightStartM": 1471,
+   "sourceRow": 83,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "京都",
+   "surface": "ダート",
+   "distanceM": 1900,
+   "variant": null,
+   "totalLengthM": 1900,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 400
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 400,
+     "endM": 550
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 550,
+     "endM": 700
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 700,
+     "endM": 1100
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1100,
+     "endM": 1325
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1325,
+     "endM": 1571
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1571,
+     "endM": 1900
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 875,
+     "endM": 1075,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 1175,
+     "endM": 1375,
+     "gradientPercent": -1.5
+    }
+   ],
+   "finalCornerStartM": 1325,
+   "finalStraightStartM": 1571,
+   "sourceRow": 84,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "阪神",
+   "surface": "芝",
+   "distanceM": 1200,
+   "variant": "内",
+   "totalLengthM": 1200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 250
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 250,
+     "endM": 550
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 550,
+     "endM": 844
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 844,
+     "endM": 1200
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 400,
+     "endM": 995,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 1000,
+     "endM": 1125,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 550,
+   "finalStraightStartM": 844,
+   "sourceRow": 85,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "阪神",
+   "surface": "芝",
+   "distanceM": 1400,
+   "variant": "内",
+   "totalLengthM": 1400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 450
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 450,
+     "endM": 750
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 750,
+     "endM": 1044
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1044,
+     "endM": 1400
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 600,
+     "endM": 1195,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 1200,
+     "endM": 1325,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 750,
+   "finalStraightStartM": 1044,
+   "sourceRow": 86,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "阪神",
+   "surface": "芝",
+   "distanceM": 1600,
+   "variant": "外",
+   "totalLengthM": 1600,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 450
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 450,
+     "endM": 800
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 800,
+     "endM": 1127
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1127,
+     "endM": 1600
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 950,
+     "endM": 1350,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 1405,
+     "endM": 1525,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 800,
+   "finalStraightStartM": 1127,
+   "sourceRow": 87,
+   "factorStats": [
+    "パワー"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "阪神",
+   "surface": "芝",
+   "distanceM": 1800,
+   "variant": "外",
+   "totalLengthM": 1800,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 650
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 650,
+     "endM": 1000
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 1000,
+     "endM": 1327
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1327,
+     "endM": 1800
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 1150,
+     "endM": 1550,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 1605,
+     "endM": 1725,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 1000,
+   "finalStraightStartM": 1327,
+   "sourceRow": 88,
+   "factorStats": [
+    "パワー"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "阪神",
+   "surface": "芝",
+   "distanceM": 2000,
+   "variant": "内",
+   "totalLengthM": 2000,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 320
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 320,
+     "endM": 510
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 510,
+     "endM": 700
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 700,
+     "endM": 1050
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1050,
+     "endM": 1350
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1350,
+     "endM": 1644
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1644,
+     "endM": 2000
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 0,
+     "endM": 90,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 95,
+     "endM": 220,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 1200,
+     "endM": 1795,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 1800,
+     "endM": 1925,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 1350,
+   "finalStraightStartM": 1644,
+   "sourceRow": 89,
+   "factorStats": [
+    "根性"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "阪神",
+   "surface": "芝",
+   "distanceM": 2200,
+   "variant": "内",
+   "totalLengthM": 2200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 520
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 520,
+     "endM": 710
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 710,
+     "endM": 900
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 900,
+     "endM": 1250
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1250,
+     "endM": 1550
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1550,
+     "endM": 1844
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1844,
+     "endM": 2200
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 0,
+     "endM": 290,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 295,
+     "endM": 420,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 1400,
+     "endM": 1995,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 2000,
+     "endM": 2125,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 1550,
+   "finalStraightStartM": 1844,
+   "sourceRow": 90,
+   "factorStats": [
+    "スピード"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "阪神",
+   "surface": "芝",
+   "distanceM": 2400,
+   "variant": "外",
+   "totalLengthM": 2400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 370
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 370,
+     "endM": 560
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 560,
+     "endM": 750
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 750,
+     "endM": 1250
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1250,
+     "endM": 1600
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1600,
+     "endM": 1927
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1927,
+     "endM": 2400
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 0,
+     "endM": 115,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 170,
+     "endM": 290,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 1750,
+     "endM": 2150,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 2205,
+     "endM": 2325,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 1600,
+   "finalStraightStartM": 1927,
+   "sourceRow": 91,
+   "factorStats": [
+    "パワー"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "阪神",
+   "surface": "芝",
+   "distanceM": 2600,
+   "variant": "外",
+   "totalLengthM": 2600,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 570
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 570,
+     "endM": 760
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 760,
+     "endM": 950
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 950,
+     "endM": 1450
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1450,
+     "endM": 1800
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1800,
+     "endM": 2127
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 2127,
+     "endM": 2600
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 0,
+     "endM": 315,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 370,
+     "endM": 490,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 1950,
+     "endM": 2350,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 2405,
+     "endM": 2525,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 1800,
+   "finalStraightStartM": 2127,
+   "sourceRow": 92,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "阪神",
+   "surface": "芝",
+   "distanceM": 3000,
+   "variant": "内",
+   "totalLengthM": 3000,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 345
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 345,
+     "endM": 645
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 645,
+     "endM": 939
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 939,
+     "endM": 1320
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1320,
+     "endM": 1510
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1510,
+     "endM": 1700
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1700,
+     "endM": 2050
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 2050,
+     "endM": 2350
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 2350,
+     "endM": 2644
+    },
+    {
+     "type": "straight",
+     "index": 4,
+     "startM": 2644,
+     "endM": 3000
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 495,
+     "endM": 1090,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 1095,
+     "endM": 1220,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 2200,
+     "endM": 2795,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 2800,
+     "endM": 2925,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 2350,
+   "finalStraightStartM": 2644,
+   "sourceRow": 93,
+   "factorStats": [
+    "パワー"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "阪神",
+   "surface": "芝",
+   "distanceM": 3200,
+   "variant": "外→内",
+   "totalLengthM": 3200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 370
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 370,
+     "endM": 720
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 720,
+     "endM": 1070
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1070,
+     "endM": 1520
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1520,
+     "endM": 1710
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1710,
+     "endM": 1900
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1900,
+     "endM": 2250
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 2250,
+     "endM": 2550
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 2550,
+     "endM": 2844
+    },
+    {
+     "type": "straight",
+     "index": 4,
+     "startM": 2844,
+     "endM": 3200
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 870,
+     "endM": 1270,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 1325,
+     "endM": 1445,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 2400,
+     "endM": 2995,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 3000,
+     "endM": 3125,
+     "gradientPercent": 2.0
+    }
+   ],
+   "finalCornerStartM": 2550,
+   "finalStraightStartM": 2844,
+   "sourceRow": 94,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "阪神",
+   "surface": "ダート",
+   "distanceM": 1200,
+   "variant": null,
+   "totalLengthM": 1200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 350
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 350,
+     "endM": 600
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 600,
+     "endM": 848
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 848,
+     "endM": 1200
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 600,
+   "finalStraightStartM": 848,
+   "sourceRow": 95,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "阪神",
+   "surface": "ダート",
+   "distanceM": 1400,
+   "variant": null,
+   "totalLengthM": 1400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 550
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 550,
+     "endM": 800
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 800,
+     "endM": 1048
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1048,
+     "endM": 1400
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 400,
+     "endM": 1200,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 1200,
+     "endM": 1325,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 800,
+   "finalStraightStartM": 1048,
+   "sourceRow": 96,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "阪神",
+   "surface": "ダート",
+   "distanceM": 1800,
+   "variant": null,
+   "totalLengthM": 1800,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 300
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 300,
+     "endM": 450
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 450,
+     "endM": 600
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 600,
+     "endM": 950
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 950,
+     "endM": 1200
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1200,
+     "endM": 1448
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1448,
+     "endM": 1800
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 75,
+     "endM": 200,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 800,
+     "endM": 1600,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 1600,
+     "endM": 1725,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 1200,
+   "finalStraightStartM": 1448,
+   "sourceRow": 97,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "阪神",
+   "surface": "ダート",
+   "distanceM": 2000,
+   "variant": null,
+   "totalLengthM": 2000,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 500,
+     "endM": 650
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 650,
+     "endM": 800
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 800,
+     "endM": 1150
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1150,
+     "endM": 1400
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1400,
+     "endM": 1648
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1648,
+     "endM": 2000
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 0,
+     "endM": 275,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 275,
+     "endM": 400,
+     "gradientPercent": 1.5
+    },
+    {
+     "startM": 1000,
+     "endM": 1800,
+     "gradientPercent": -1.0
+    },
+    {
+     "startM": 1800,
+     "endM": 1925,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 1400,
+   "finalStraightStartM": 1648,
+   "sourceRow": 98,
+   "factorStats": [
+    "スタミナ",
+    "パワー"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "小倉",
+   "surface": "芝",
+   "distanceM": 1200,
+   "variant": null,
+   "totalLengthM": 1200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 500,
+     "endM": 705
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 705,
+     "endM": 907
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 907,
+     "endM": 1200
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 0,
+     "endM": 60,
+     "gradientPercent": -1.5
+    }
+   ],
+   "finalCornerStartM": 705,
+   "finalStraightStartM": 907,
+   "sourceRow": 99,
+   "factorStats": [
+    "スピード"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "小倉",
+   "surface": "芝",
+   "distanceM": 1800,
+   "variant": null,
+   "totalLengthM": 1800,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 290
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 290,
+     "endM": 495
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 495,
+     "endM": 700
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 700,
+     "endM": 1100
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1100,
+     "endM": 1305
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1305,
+     "endM": 1507
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1507,
+     "endM": 1800
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 280,
+     "endM": 535,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 1305,
+   "finalStraightStartM": 1507,
+   "sourceRow": 100,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "小倉",
+   "surface": "芝",
+   "distanceM": 2000,
+   "variant": null,
+   "totalLengthM": 2000,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 490
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 490,
+     "endM": 695
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 695,
+     "endM": 900
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 900,
+     "endM": 1300
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1300,
+     "endM": 1505
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1505,
+     "endM": 1707
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1707,
+     "endM": 2000
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 480,
+     "endM": 735,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 1505,
+   "finalStraightStartM": 1707,
+   "sourceRow": 101,
+   "factorStats": [
+    "パワー"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "小倉",
+   "surface": "芝",
+   "distanceM": 2600,
+   "variant": null,
+   "totalLengthM": 2600,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 309
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 309,
+     "endM": 514
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 514,
+     "endM": 719
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 719,
+     "endM": 1110
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1110,
+     "endM": 1315
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1315,
+     "endM": 1520
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1520,
+     "endM": 1900
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 1900,
+     "endM": 2105
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 2105,
+     "endM": 2307
+    },
+    {
+     "type": "straight",
+     "index": 4,
+     "startM": 2307,
+     "endM": 2600
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 1100,
+     "endM": 1355,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 2105,
+   "finalStraightStartM": 2307,
+   "sourceRow": 102,
+   "factorStats": [
+    "スタミナ"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "小倉",
+   "surface": "ダート",
+   "distanceM": 1000,
+   "variant": null,
+   "totalLengthM": 1000,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 360
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 360,
+     "endM": 540
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 540,
+     "endM": 709
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 709,
+     "endM": 1000
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 540,
+   "finalStraightStartM": 709,
+   "sourceRow": 103,
+   "factorStats": [
+    "スピード"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "小倉",
+   "surface": "ダート",
+   "distanceM": 1700,
+   "variant": null,
+   "totalLengthM": 1700,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 340
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 340,
+     "endM": 520
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 520,
+     "endM": 700
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 700,
+     "endM": 1060
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1060,
+     "endM": 1240
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1240,
+     "endM": 1409
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1409,
+     "endM": 1700
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 370,
+     "endM": 520,
+     "gradientPercent": 1.5
+    }
+   ],
+   "finalCornerStartM": 1240,
+   "finalStraightStartM": 1409,
+   "sourceRow": 104,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "小倉",
+   "surface": "ダート",
+   "distanceM": 2400,
+   "variant": null,
+   "totalLengthM": 2400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 312
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 312,
+     "endM": 492
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 492,
+     "endM": 672
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 672,
+     "endM": 1040
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1040,
+     "endM": 1220
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1220,
+     "endM": 1400
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1400,
+     "endM": 1760
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 1760,
+     "endM": 1940
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 1940,
+     "endM": 2109
+    },
+    {
+     "type": "straight",
+     "index": 4,
+     "startM": 2109,
+     "endM": 2400
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1940,
+   "finalStraightStartM": 2109,
+   "sourceRow": 105,
+   "factorStats": [],
+   "rotation": "right"
+  },
+  {
+   "venue": "大井",
+   "surface": "ダート",
+   "distanceM": 1200,
+   "variant": null,
+   "totalLengthM": 1200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 500,
+     "endM": 650
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 650,
+     "endM": 814
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 814,
+     "endM": 1200
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 650,
+   "finalStraightStartM": 814,
+   "sourceRow": 106,
+   "factorStats": [
+    "根性",
+    "賢さ"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "大井",
+   "surface": "ダート",
+   "distanceM": 1800,
+   "variant": null,
+   "totalLengthM": 1800,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 300
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 300,
+     "endM": 450
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 450,
+     "endM": 600
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 600,
+     "endM": 1100
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1100,
+     "endM": 1250
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1250,
+     "endM": 1414
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1414,
+     "endM": 1800
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1250,
+   "finalStraightStartM": 1414,
+   "sourceRow": 107,
+   "factorStats": [
+    "パワー"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "大井",
+   "surface": "ダート",
+   "distanceM": 2000,
+   "variant": null,
+   "totalLengthM": 2000,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 500,
+     "endM": 650
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 650,
+     "endM": 800
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 800,
+     "endM": 1300
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1300,
+     "endM": 1450
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1450,
+     "endM": 1614
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1614,
+     "endM": 2000
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1450,
+   "finalStraightStartM": 1614,
+   "sourceRow": 108,
+   "factorStats": [
+    "スタミナ"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "川崎",
+   "surface": "ダート",
+   "distanceM": 1400,
+   "variant": null,
+   "totalLengthM": 1400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 300
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 300,
+     "endM": 400
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 400,
+     "endM": 500
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 500,
+     "endM": 900
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 900,
+     "endM": 1000
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1000,
+     "endM": 1100
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1100,
+     "endM": 1400
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1000,
+   "finalStraightStartM": 1100,
+   "sourceRow": 109,
+   "factorStats": [
+    "賢さ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "川崎",
+   "surface": "ダート",
+   "distanceM": 1600,
+   "variant": null,
+   "totalLengthM": 1600,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 100
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 100,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 500,
+     "endM": 600
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 600,
+     "endM": 700
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 700,
+     "endM": 1100
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1100,
+     "endM": 1200
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1200,
+     "endM": 1300
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1300,
+     "endM": 1600
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1200,
+   "finalStraightStartM": 1300,
+   "sourceRow": 110,
+   "factorStats": [
+    "賢さ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "川崎",
+   "surface": "ダート",
+   "distanceM": 2100,
+   "variant": null,
+   "totalLengthM": 2100,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 400
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 400,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 500,
+     "endM": 600
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 600,
+     "endM": 1000
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1000,
+     "endM": 1100
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1100,
+     "endM": 1200
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1200,
+     "endM": 1600
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 1600,
+     "endM": 1700
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 1700,
+     "endM": 1800
+    },
+    {
+     "type": "straight",
+     "index": 4,
+     "startM": 1800,
+     "endM": 2100
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1700,
+   "finalStraightStartM": 1800,
+   "sourceRow": 111,
+   "factorStats": [
+    "スタミナ",
+    "賢さ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "船橋",
+   "surface": "ダート",
+   "distanceM": 1000,
+   "variant": null,
+   "totalLengthM": 1000,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 370
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 370,
+     "endM": 540
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 540,
+     "endM": 692
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 692,
+     "endM": 1000
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 540,
+   "finalStraightStartM": 692,
+   "sourceRow": 112,
+   "factorStats": [
+    "スピード"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "船橋",
+   "surface": "ダート",
+   "distanceM": 1600,
+   "variant": null,
+   "totalLengthM": 1600,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 260
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 260,
+     "endM": 440
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 440,
+     "endM": 600
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 600,
+     "endM": 970
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 970,
+     "endM": 1140
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1140,
+     "endM": 1292
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1292,
+     "endM": 1600
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1140,
+   "finalStraightStartM": 1292,
+   "sourceRow": 113,
+   "factorStats": [],
+   "rotation": "left"
+  },
+  {
+   "venue": "船橋",
+   "surface": "ダート",
+   "distanceM": 1800,
+   "variant": null,
+   "totalLengthM": 1800,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 90
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 90,
+     "endM": 460
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 460,
+     "endM": 640
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 640,
+     "endM": 800
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 800,
+     "endM": 1170
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1170,
+     "endM": 1340
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1340,
+     "endM": 1492
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1492,
+     "endM": 1800
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1340,
+   "finalStraightStartM": 1492,
+   "sourceRow": 114,
+   "factorStats": [],
+   "rotation": "left"
+  },
+  {
+   "venue": "船橋",
+   "surface": "ダート",
+   "distanceM": 2400,
+   "variant": null,
+   "totalLengthM": 2400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 370
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 370,
+     "endM": 540
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 540,
+     "endM": 690
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 690,
+     "endM": 1060
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1060,
+     "endM": 1240
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1240,
+     "endM": 1400
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1400,
+     "endM": 1770
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 1770,
+     "endM": 1940
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 1940,
+     "endM": 2092
+    },
+    {
+     "type": "straight",
+     "index": 4,
+     "startM": 2092,
+     "endM": 2400
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1940,
+   "finalStraightStartM": 2092,
+   "sourceRow": 115,
+   "factorStats": [
+    "スタミナ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "盛岡",
+   "surface": "ダート",
+   "distanceM": 1200,
+   "variant": null,
+   "totalLengthM": 1200,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 100
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 100,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 500,
+     "endM": 700
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 700,
+     "endM": 900
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 900,
+     "endM": 1200
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 100,
+     "endM": 475,
+     "gradientPercent": 1.0
+    },
+    {
+     "startM": 475,
+     "endM": 925,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 975,
+     "endM": 1150,
+     "gradientPercent": 1.0
+    }
+   ],
+   "finalCornerStartM": 700,
+   "finalStraightStartM": 900,
+   "sourceRow": 116,
+   "factorStats": [
+    "スタミナ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "盛岡",
+   "surface": "ダート",
+   "distanceM": 1600,
+   "variant": null,
+   "totalLengthM": 1600,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 500
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 500,
+     "endM": 900
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 900,
+     "endM": 1100
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 1100,
+     "endM": 1300
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1300,
+     "endM": 1600
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 500,
+     "endM": 875,
+     "gradientPercent": 1.0
+    },
+    {
+     "startM": 875,
+     "endM": 1325,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 1375,
+     "endM": 1550,
+     "gradientPercent": 1.0
+    }
+   ],
+   "finalCornerStartM": 1100,
+   "finalStraightStartM": 1300,
+   "sourceRow": 117,
+   "factorStats": [
+    "スタミナ",
+    "賢さ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "盛岡",
+   "surface": "ダート",
+   "distanceM": 1800,
+   "variant": null,
+   "totalLengthM": 1800,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 300
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 300,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 500,
+     "endM": 700
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 700,
+     "endM": 1100
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1100,
+     "endM": 1300
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1300,
+     "endM": 1500
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1500,
+     "endM": 1800
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 0,
+     "endM": 150,
+     "gradientPercent": 1.0
+    },
+    {
+     "startM": 700,
+     "endM": 1150,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 1575,
+     "endM": 1750,
+     "gradientPercent": 1.0
+    }
+   ],
+   "finalCornerStartM": 1300,
+   "finalStraightStartM": 1500,
+   "sourceRow": 118,
+   "factorStats": [
+    "スタミナ",
+    "賢さ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "盛岡",
+   "surface": "ダート",
+   "distanceM": 2000,
+   "variant": null,
+   "totalLengthM": 2000,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 100
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 100,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 500,
+     "endM": 700
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 700,
+     "endM": 900
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 900,
+     "endM": 1300
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1300,
+     "endM": 1500
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1500,
+     "endM": 1700
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1700,
+     "endM": 2000
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 175,
+     "endM": 350,
+     "gradientPercent": 1.0
+    },
+    {
+     "startM": 900,
+     "endM": 1275,
+     "gradientPercent": 1.0
+    },
+    {
+     "startM": 1275,
+     "endM": 1725,
+     "gradientPercent": -1.5
+    },
+    {
+     "startM": 1775,
+     "endM": 1950,
+     "gradientPercent": 1.0
+    }
+   ],
+   "finalCornerStartM": 1500,
+   "finalStraightStartM": 1700,
+   "sourceRow": 119,
+   "factorStats": [
+    "スタミナ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "ロンシャン",
+   "surface": "芝",
+   "distanceM": 2400,
+   "variant": null,
+   "totalLengthM": 2400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 1000
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 1000,
+     "endM": 1417
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 1417,
+     "endM": 1617
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1617,
+     "endM": 1867
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1867,
+     "endM": 2400
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 400,
+     "endM": 1000,
+     "gradientPercent": 2.0
+    },
+    {
+     "startM": 1017,
+     "endM": 1400,
+     "gradientPercent": -2.0
+    },
+    {
+     "startM": 1400,
+     "endM": 1617,
+     "gradientPercent": -1.5
+    }
+   ],
+   "finalCornerStartM": 1417,
+   "finalStraightStartM": 1867,
+   "sourceRow": 120,
+   "factorStats": [
+    "スタミナ",
+    "パワー"
+   ],
+   "rotation": "right"
+  },
+  {
+   "venue": "サンタアニタパーク",
+   "surface": "芝",
+   "distanceM": 2000,
+   "variant": "?",
+   "totalLengthM": 2000,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 100
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 100,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 500,
+     "endM": 700
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 700,
+     "endM": 900
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 900,
+     "endM": 1300
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1300,
+     "endM": 1500
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1500,
+     "endM": 1700
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1700,
+     "endM": 2000
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 0,
+     "endM": 150,
+     "gradientPercent": -2.0
+    }
+   ],
+   "finalCornerStartM": 1500,
+   "finalStraightStartM": 1700,
+   "sourceRow": 121,
+   "factorStats": [
+    "スタミナ",
+    "賢さ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "サンタアニタパーク",
+   "surface": "芝",
+   "distanceM": 1000,
+   "variant": null,
+   "totalLengthM": 1000,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 400
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 400,
+     "endM": 550
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 550,
+     "endM": 700
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 700,
+     "endM": 1000
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 550,
+   "finalStraightStartM": 700,
+   "sourceRow": 122,
+   "factorStats": [
+    "スピード",
+    "パワー"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "サンタアニタパーク",
+   "surface": "芝",
+   "distanceM": 1600,
+   "variant": null,
+   "totalLengthM": 1600,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 300
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 300,
+     "endM": 450
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 450,
+     "endM": 600
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 600,
+     "endM": 1000
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1000,
+     "endM": 1150
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1150,
+     "endM": 1300
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1300,
+     "endM": 1600
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1150,
+   "finalStraightStartM": 1300,
+   "sourceRow": 123,
+   "factorStats": [
+    "賢さ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "サンタアニタパーク",
+   "surface": "芝",
+   "distanceM": 2000,
+   "variant": null,
+   "totalLengthM": 2000,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 100
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 100,
+     "endM": 300
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 300,
+     "endM": 700
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 700,
+     "endM": 850
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 850,
+     "endM": 1000
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1000,
+     "endM": 1400
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1400,
+     "endM": 1550
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 1550,
+     "endM": 1700
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1700,
+     "endM": 2000
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 0,
+     "endM": 150,
+     "gradientPercent": -2.0
+    }
+   ],
+   "finalCornerStartM": 1550,
+   "finalStraightStartM": 1700,
+   "sourceRow": 124,
+   "factorStats": [
+    "スタミナ",
+    "賢さ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "サンタアニタパーク",
+   "surface": "芝",
+   "distanceM": 2400,
+   "variant": null,
+   "totalLengthM": 2400,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 200
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 200,
+     "endM": 700
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 700,
+     "endM": 1100
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 1100,
+     "endM": 1250
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1250,
+     "endM": 1400
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1400,
+     "endM": 1800
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1800,
+     "endM": 1950
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 1950,
+     "endM": 2100
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 2100,
+     "endM": 2400
+    }
+   ],
+   "slopeSegments": [
+    {
+     "startM": 350,
+     "endM": 550,
+     "gradientPercent": -2.0
+    }
+   ],
+   "finalCornerStartM": 1950,
+   "finalStraightStartM": 2100,
+   "sourceRow": 125,
+   "factorStats": [
+    "スタミナ",
+    "根性"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "サンタアニタパーク",
+   "surface": "ダート",
+   "distanceM": 1200,
+   "variant": null,
+   "totalLengthM": 1200,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 90
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 90,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 500,
+     "endM": 695
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 695,
+     "endM": 890
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 890,
+     "endM": 1200
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 695,
+   "finalStraightStartM": 890,
+   "sourceRow": 126,
+   "factorStats": [
+    "スピード",
+    "パワー"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "サンタアニタパーク",
+   "surface": "ダート",
+   "distanceM": 1400,
+   "variant": null,
+   "totalLengthM": 1400,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 290
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 290,
+     "endM": 700
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 700,
+     "endM": 895
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 895,
+     "endM": 1090
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1090,
+     "endM": 1400
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 895,
+   "finalStraightStartM": 1090,
+   "sourceRow": 127,
+   "factorStats": [
+    "スピード"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "サンタアニタパーク",
+   "surface": "ダート",
+   "distanceM": 1600,
+   "variant": null,
+   "totalLengthM": 1600,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 100
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 100,
+     "endM": 295
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 295,
+     "endM": 490
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 490,
+     "endM": 900
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 900,
+     "endM": 1095
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1095,
+     "endM": 1290
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1290,
+     "endM": 1600
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1095,
+   "finalStraightStartM": 1290,
+   "sourceRow": 128,
+   "factorStats": [
+    "パワー",
+    "賢さ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "サンタアニタパーク",
+   "surface": "ダート",
+   "distanceM": 1800,
+   "variant": null,
+   "totalLengthM": 1800,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 300
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 300,
+     "endM": 495
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 495,
+     "endM": 690
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 690,
+     "endM": 1100
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1100,
+     "endM": 1295
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1295,
+     "endM": 1490
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1490,
+     "endM": 1800
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1295,
+   "finalStraightStartM": 1490,
+   "sourceRow": 129,
+   "factorStats": [
+    "パワー"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "サンタアニタパーク",
+   "surface": "ダート",
+   "distanceM": 2000,
+   "variant": null,
+   "totalLengthM": 2000,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 90
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 90,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 500,
+     "endM": 695
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 695,
+     "endM": 890
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 890,
+     "endM": 1300
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1300,
+     "endM": 1495
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1495,
+     "endM": 1690
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1690,
+     "endM": 2000
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1495,
+   "finalStraightStartM": 1690,
+   "sourceRow": 130,
+   "factorStats": [
+    "パワー",
+    "賢さ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "デルマー",
+   "surface": "芝",
+   "distanceM": 1000,
+   "variant": null,
+   "totalLengthM": 1000,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 31
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 31,
+     "endM": 381
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 381,
+     "endM": 566
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 566,
+     "endM": 751
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 751,
+     "endM": 1000
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 566,
+   "finalStraightStartM": 751,
+   "sourceRow": 131,
+   "factorStats": [
+    "スピード",
+    "パワー"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "デルマー",
+   "surface": "芝",
+   "distanceM": 1600,
+   "variant": null,
+   "totalLengthM": 1600,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 261
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 261,
+     "endM": 446
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 446,
+     "endM": 631
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 631,
+     "endM": 981
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 981,
+     "endM": 1166
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1166,
+     "endM": 1351
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1351,
+     "endM": 1600
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1166,
+   "finalStraightStartM": 1351,
+   "sourceRow": 132,
+   "factorStats": [
+    "賢さ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "デルマー",
+   "surface": "芝",
+   "distanceM": 2200,
+   "variant": null,
+   "totalLengthM": 2200,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 141
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 141,
+     "endM": 326
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 326,
+     "endM": 511
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 511,
+     "endM": 861
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 861,
+     "endM": 1046
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1046,
+     "endM": 1231
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1231,
+     "endM": 1581
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 1581,
+     "endM": 1766
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 1766,
+     "endM": 1951
+    },
+    {
+     "type": "straight",
+     "index": 4,
+     "startM": 1951,
+     "endM": 2200
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1766,
+   "finalStraightStartM": 1951,
+   "sourceRow": 133,
+   "factorStats": [
+    "パワー",
+    "賢さ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "デルマー",
+   "surface": "芝",
+   "distanceM": 2400,
+   "variant": null,
+   "totalLengthM": 2400,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 41
+    },
+    {
+     "type": "none",
+     "startM": 41,
+     "endM": 341
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 341,
+     "endM": 526
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 526,
+     "endM": 711
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 711,
+     "endM": 1061
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1061,
+     "endM": 1246
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1246,
+     "endM": 1431
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1431,
+     "endM": 1781
+    },
+    {
+     "type": "corner",
+     "index": 5,
+     "startM": 1781,
+     "endM": 1966
+    },
+    {
+     "type": "corner",
+     "index": 6,
+     "startM": 1966,
+     "endM": 2151
+    },
+    {
+     "type": "straight",
+     "index": 4,
+     "startM": 2151,
+     "endM": 2400
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1966,
+   "finalStraightStartM": 2151,
+   "sourceRow": 134,
+   "factorStats": [
+    "スタミナ",
+    "根性"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "デルマー",
+   "surface": "ダート",
+   "distanceM": 1200,
+   "variant": null,
+   "totalLengthM": 1200,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 120
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 120,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 500,
+     "endM": 710
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 710,
+     "endM": 920
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 920,
+     "endM": 1200
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 710,
+   "finalStraightStartM": 920,
+   "sourceRow": 135,
+   "factorStats": [
+    "スピード",
+    "パワー"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "デルマー",
+   "surface": "ダート",
+   "distanceM": 1400,
+   "variant": null,
+   "totalLengthM": 1400,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 320
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 320,
+     "endM": 700
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 700,
+     "endM": 910
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 910,
+     "endM": 1120
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 1120,
+     "endM": 1400
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 910,
+   "finalStraightStartM": 1120,
+   "sourceRow": 136,
+   "factorStats": [
+    "スピード"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "デルマー",
+   "surface": "ダート",
+   "distanceM": 1600,
+   "variant": null,
+   "totalLengthM": 1600,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 100
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 100,
+     "endM": 310
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 310,
+     "endM": 520
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 520,
+     "endM": 900
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 900,
+     "endM": 1110
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1110,
+     "endM": 1320
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1320,
+     "endM": 1600
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1110,
+   "finalStraightStartM": 1320,
+   "sourceRow": 137,
+   "factorStats": [
+    "パワー",
+    "賢さ"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "デルマー",
+   "surface": "ダート",
+   "distanceM": 1800,
+   "variant": null,
+   "totalLengthM": 1800,
+   "shapeSegments": [
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 0,
+     "endM": 300
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 300,
+     "endM": 510
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 510,
+     "endM": 720
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 720,
+     "endM": 1100
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1100,
+     "endM": 1310
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1310,
+     "endM": 1520
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1520,
+     "endM": 1800
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1310,
+   "finalStraightStartM": 1520,
+   "sourceRow": 138,
+   "factorStats": [
+    "パワー"
+   ],
+   "rotation": "left"
+  },
+  {
+   "venue": "デルマー",
+   "surface": "ダート",
+   "distanceM": 2000,
+   "variant": null,
+   "totalLengthM": 2000,
+   "shapeSegments": [
+    {
+     "type": "none",
+     "startM": 0,
+     "endM": 120
+    },
+    {
+     "type": "straight",
+     "index": 1,
+     "startM": 120,
+     "endM": 500
+    },
+    {
+     "type": "corner",
+     "index": 1,
+     "startM": 500,
+     "endM": 710
+    },
+    {
+     "type": "corner",
+     "index": 2,
+     "startM": 710,
+     "endM": 920
+    },
+    {
+     "type": "straight",
+     "index": 2,
+     "startM": 920,
+     "endM": 1300
+    },
+    {
+     "type": "corner",
+     "index": 3,
+     "startM": 1300,
+     "endM": 1510
+    },
+    {
+     "type": "corner",
+     "index": 4,
+     "startM": 1510,
+     "endM": 1720
+    },
+    {
+     "type": "straight",
+     "index": 3,
+     "startM": 1720,
+     "endM": 2000
+    }
+   ],
+   "slopeSegments": [],
+   "finalCornerStartM": 1510,
+   "finalStraightStartM": 1720,
+   "sourceRow": 139,
+   "factorStats": [
+    "パワー",
+    "賢さ"
+   ],
+   "rotation": "left"
+  }
+ ],
+ "factorStats": {
+  "source": "U-tools コース詳細ページの「補正ステータス」（ウマ娘スクールの「参照ステータス」に相当）",
+  "listUrl": "https://xn--gck1f423k.xn--1bvt37a.tools/race/tracks",
+  "checkedAt": "2026-12-24",
+  "note": "factorStats が無いレコードは未取得（未確認）であり「補正なし」を意味しない。2026-12-24 の実ブラウザ再取得と、同日のサンタアニタパーク・芝2000m についての本人確認（下記 missingNotes 参照）により、全138コースの補正ステータスが確定した（未取得0件）。",
+  "confirmedCourses": 138,
+  "withFactorCourses": 86,
+  "noFactorCourses": 52,
+  "missingCourses": [],
+  "missingNotes": [
+   "サンタアニタパーク・芝2000m（sourceRow 121・124）: 当初はページ側の値（courses/11612: スタミナ／courses/11615: スタミナ・賢さ）に対するDBレコードの対応付けが、DB側2レコードの坂形状データの重複のため判別できず、未取得として残していた。2026-12-24 に本人が courses/11615 を参照として指定し、補正ステータスは「スタミナ・賢さ」でOKであること、およびコース形状についてもDB側と相違ないことを確認したため、両レコードとも 11615 の値（スタミナ・賢さ）を設定して解消した。"
+  ]
+ }
+}
