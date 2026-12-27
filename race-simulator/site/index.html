@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レースシミュレーター（HTMLサイト・第6段階）</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; color: #222; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h3 { margin: 14px 0 6px; font-size: 15px; }
+  .sub { color: #666; font-size: 13px; margin-bottom: 12px; }
+  .tabbar { display: flex; gap: 6px; border-bottom: 2px solid #ccc; margin-bottom: 14px; }
+  .tabbar button { font-size: 15px; padding: 7px 18px; border: 1px solid #ccc; border-bottom: none; border-radius: 8px 8px 0 0; background: #f0f0f0; color: #555; }
+  .tabbar button.active { background: #fff; color: #222; font-weight: bold; border-color: #ccc; box-shadow: 0 2px 0 #fff; }
+  fieldset { margin-bottom: 14px; border: 1px solid #ccc; border-radius: 6px; }
+  legend { font-weight: bold; padding: 0 6px; }
+  label { margin-right: 12px; font-size: 14px; }
+  select, input[type="number"], input[type="text"] { font-size: 14px; padding: 2px 4px; }
+  .presets label { display: inline-block; margin: 2px 10px 2px 0; }
+  button { font-size: 14px; padding: 5px 14px; cursor: pointer; }
+  button.big { font-size: 15px; padding: 6px 18px; }
+  button:disabled { opacity: .5; cursor: default; }
+  button.small { font-size: 12px; padding: 2px 8px; }
+  #status { margin: 10px 0; font-size: 14px; color: #555; }
+  table { border-collapse: collapse; margin: 8px 0 16px; }
+  th, td { border: 1px solid #bbb; padding: 3px 8px; font-size: 13px; text-align: right; }
+  th { background: #f0f0f0; }
+  td.name, th.name { text-align: left; }
+  .error { color: #b91c1c; white-space: pre-wrap; }
+  .note { font-size: 12px; color: #666; }
+  .customRow { margin: 4px 0; font-size: 14px; }
+  .formGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px 16px; margin: 8px 0; }
+  .formGrid label { display: block; margin: 0; }
+  .formGrid select, .formGrid input { width: 100%; box-sizing: border-box; margin-top: 2px; }
+  #skillResults { max-height: 260px; overflow-y: auto; border: 1px solid #ddd; padding: 6px; margin-top: 6px; }
+  #skillResults .row { display: flex; align-items: center; gap: 8px; padding: 2px 0; font-size: 13px; border-bottom: 1px dotted #eee; }
+  #skillResults .row .meta { color: #666; font-size: 12px; }
+  #skillResults .row button { margin-left: auto; }
+  .selSkill { display: inline-block; margin: 2px 6px 2px 0; padding: 2px 4px 2px 8px; background: #eef4ff; border: 1px solid #b9cdf5; border-radius: 10px; font-size: 13px; }
+  .selSkill button { border: none; background: none; font-size: 13px; padding: 0 4px; color: #b91c1c; }
+  textarea { width: 100%; box-sizing: border-box; font-size: 12px; font-family: monospace; }
+  .bulkRow { padding: 3px 6px; font-size: 13px; border-bottom: 1px dotted #eee; }
+  .bulkRow .kind { color: #666; font-size: 12px; margin-right: 6px; }
+  .bulkRow.organized { color: #999; background: #f7f7f7; }
+  .bulkRow.unresolved { background: #fff7e6; }
+  .bulkRow.excluded { color: #92400e; background: #fef3c7; }
+  .bulkRow .reason { font-size: 12px; margin-left: 8px; }
+  .bulkRow button.choice { font-size: 12px; padding: 1px 8px; margin-left: 6px; }
+  .bulkRow button.choice.selected { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .bulkSearchResults { margin: 4px 0 6px 12px; }
+  .bulkSearchResults button { font-size: 12px; padding: 1px 8px; margin: 2px 4px 2px 0; }
+  footer.site-note { margin-top: 28px; padding-top: 8px; border-top: 1px solid #ddd; font-size: 11px; color: #888; line-height: 1.6; }
+  footer.site-note .note-title { font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>レースシミュレーター</h1>
+<div class="sub">sim <span id="simVersion">読み込み中…</span> / ブラウザ内でエンジンを実行します（第6段階: レース形式・チーム編成・枠番希望・中盤温存の正式定義）</div>
+
+<div class="tabbar">
+  <button id="tabBtnSim" class="active">シミュレーション</button>
+  <button id="tabBtnPreset">ウマ娘プリセット登録</button>
+</div>
+
+<div id="tabSim">
+<fieldset>
+  <legend>レース設定</legend>
+  <label>レース場
+    <select id="venueSel"></select>
+  </label>
+  <label>コース
+    <select id="courseSel"></select>
+  </label>
+  <span id="rotationLabel" style="font-size:14px;"></span>
+  <br><br>
+  <label>馬場状態
+    <select id="trackConditionSel">
+      <option value="firm">良</option>
+      <option value="good">稍重</option>
+      <option value="soft">重</option>
+      <option value="heavy">不良</option>
+    </select>
+  </label>
+  <label>季節
+    <select id="seasonSel">
+      <option>春</option><option>夏</option><option>秋</option><option selected>冬</option>
+    </select>
+  </label>
+  <label>天候
+    <select id="weatherSel">
+      <option selected>晴れ</option><option>曇り</option><option>雨</option><option>雪</option>
+    </select>
+  </label>
+  <label>試行回数
+    <input type="number" id="trialsInput" value="80" min="1" max="2000" style="width:80px">
+  </label>
+  <label>シード
+    <input type="number" id="seedInput" value="20261223" style="width:120px">
+  </label>
+  <label><input type="checkbox" id="g1Check"> G1レース</label>
+  <br><br>
+  <label>レース形式
+    <select id="formatSel">
+      <option value="champions" selected>チャンミ（9頭立て）</option>
+      <option value="loh">LoH（12頭立て）</option>
+      <option value="free">自由（頭数制限なし）</option>
+    </select>
+  </label>
+  <span id="mobSettings" style="display:none">
+    <label>モブの脚質
+      <select id="mobStyleSel">
+        <option value="ランダム" selected>ランダム（試行ごとに抽選）</option>
+        <option value="逃げ">逃げ</option>
+        <option value="先行">先行</option>
+        <option value="差し">差し</option>
+        <option value="追込">追込</option>
+      </select>
+    </label>
+  </span>
+  <div class="note" id="formatNote"></div>
+</fieldset>
+
+<fieldset class="presets">
+  <legend>出走メンバー</legend>
+  <h3>プリセット</h3>
+  <div id="presetList">読み込み中…</div>
+  <h3>カスタム個体</h3>
+  <div id="customMemberList"><span class="note">保存済みのカスタム個体がここに並びます</span></div>
+  <div class="note">プリセットとカスタム個体は混ぜて編成できます。同名の個体は同時に出走できません。カスタム個体の作成・編集は「ウマ娘プリセット登録」タブで行います。各メンバーの横でチーム（A／B／C、LoH は A／B まで）と枠番希望（ランダム／内枠／外枠）を指定できます。デバフは同じチームの味方には当たらず、チーム対象スキルは同じチームにだけ届きます。枠番希望が競合した場合は希望者の中でランダムに割り当てます（内枠は1〜3番、外枠はチャンミ7〜9番・LoH 7〜12番の範囲から）。</div>
+</fieldset>
+
+<button id="runBtn" class="big" disabled>実行</button>
+<span id="status"></span>
+
+<div id="resultArea"></div>
+
+<fieldset id="replayField" style="display:none">
+  <legend>リプレイ</legend>
+  <label>試行
+    <select id="replayTrialSel"></select>
+  </label>
+  <button id="replayBtn">この試行をリプレイ表示</button>
+  <div class="note">同じ設定・シードでその試行だけを再実行し、既存の展開図ビューアで開きます。</div>
+</fieldset>
+</div>
+
+<div id="tabPreset" style="display:none">
+<fieldset>
+  <legend>カスタム個体の管理</legend>
+  <div id="customList"><span class="note">読み込み中…</span></div>
+  <p><button id="newCustomBtn">＋ 新規作成</button> <span id="customStatus"></span></p>
+
+  <div id="editorArea" style="display:none">
+    <h3 id="editorTitle">個体を作成</h3>
+    <div class="formGrid">
+      <label>名前
+        <input type="text" id="edName" placeholder="例: わたしの差し１">
+      </label>
+      <label>ベースの育成ウマ娘（本体固有の決定用）
+        <select id="edBaseUma"></select>
+      </label>
+      <label>脚質
+        <select id="edStyle">
+          <option>逃げ</option><option>先行</option><option selected>差し</option><option>追込</option>
+        </select>
+      </label>
+      <label>やる気
+        <select id="edMotivation">
+          <option selected>絶好調</option><option>好調</option><option>普通</option><option>不調</option><option>絶不調</option>
+        </select>
+      </label>
+      <label>スピード <input type="number" id="edSpeed" value="1200" min="1" max="3000"></label>
+      <label>スタミナ <input type="number" id="edStamina" value="1200" min="1" max="3000"></label>
+      <label>パワー <input type="number" id="edPower" value="1200" min="1" max="3000"></label>
+      <label>根性 <input type="number" id="edGuts" value="1200" min="1" max="3000"></label>
+      <label>賢さ <input type="number" id="edWisdom" value="1200" min="1" max="3000"></label>
+      <label>馬場適性
+        <select id="edAptSurface"><option>S</option><option selected>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select>
+      </label>
+      <label>距離適性
+        <select id="edAptDistance"><option>S</option><option selected>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select>
+      </label>
+      <label>脚質適性
+        <select id="edAptStyle"><option>S</option><option selected>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select>
+      </label>
+    </div>
+    <div class="note">本体固有スキル: <span id="edMainUniqueName">-</span>（ベースの育成ウマ娘から自動で付きます）</div>
+
+    <h3>スキル選択</h3>
+    <label>カテゴリ
+      <select id="skillCatSel">
+        <option value="all">すべて</option>
+        <option value="inheritedUnique">継承固有</option>
+        <option value="inheritedEvolved">継承進化固有</option>
+        <option value="general">一般</option>
+        <option value="umaEvolution">育成進化</option>
+        <option value="scenarioEvolution">シナリオ進化</option>
+      </select>
+    </label>
+    <label>名前で検索
+      <input type="text" id="skillSearchInput" placeholder="スキル名の一部" style="width:220px">
+    </label>
+    <span id="skillCountLabel" class="note"></span>
+    <div id="skillResults"><span class="note">スキルDBを読み込み中…</span></div>
+    <h3>選択中のスキル</h3>
+    <div id="selectedSkills"><span class="note">まだ選択されていません</span></div>
+    <p>
+      <button id="saveCustomBtn">保存する</button>
+      <button id="cancelEditBtn">キャンセル</button>
+      <span id="editorError" class="error"></span>
+    </p>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>スキル一括登録</legend>
+  <div class="note">所持スキル一覧（1列構成、スキル名と育成ウマ娘名が混在するテキスト）を貼り付けると、1行ずつ自動で判定します。育成ウマ娘名は継承固有に変換され（継承進化がある名前は選択できます）、上位スキル（金・◎）がある場合は下位スキルが自動で整理されます。一致しない行は「要確認」に残るので、検索して手動で割り当ててください。末尾の「★n」は読み飛ばします。</div>
+  <textarea id="bulkText" rows="10" placeholder="スキル名・育成ウマ娘名を1行に1つずつ貼り付け"></textarea>
+  <p><button id="bulkParseBtn">プレビューを作成</button> <span id="bulkSummary" class="note"></span></p>
+  <div id="bulkPreview"></div>
+  <p>
+    <label>個体名 <input type="text" id="bulkName" placeholder="一括登録個体" style="width:220px"></label>
+    <button id="bulkRegisterBtn" disabled>この内容で登録する</button>
+    <span id="bulkStatus"></span>
+  </p>
+  <div class="note">登録するとカスタム個体が新規作成され、そのまま個体編集が開きます。名前・ベースの育成ウマ娘・脚質・ステータス・適性は編集画面で仕上げてください。</div>
+</fieldset>
+
+<fieldset>
+  <legend>カスタム個体の書き出し・読み込み</legend>
+  <div class="note">書き出しは「要約＋JSON（コードブロック）」形式です。読み込みは、そのテキストをそのまま貼り付ければ取り込めます（JSONだけでも可。複数個体の配列も可）。形式はプリセット（samples-9.json）と同一です。</div>
+  <p><button id="exportAllBtn" class="small">保存済みを全て書き出す</button></p>
+  <textarea id="ioText" rows="10" placeholder="ここに書き出し結果が表示されます／読み込みたいテキストを貼り付けます"></textarea>
+  <p><button id="importBtn">読み込む</button> <span id="ioStatus"></span></p>
+</fieldset>
+</div>
+
+<footer class="site-note">
+  <div class="note-title">注意事項</div>
+  <div>本サイトはウマ娘 プリティーダービーの非公式ファンサイトです。Cygamesおよび関連各社による提供・監修・公認を受けていません。ゲーム内の名称・画像などの権利は各権利者に帰属します。</div>
+  <div>各種情報は最新でない可能性があります</div>
+</footer>
+
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
