@@ -94,7 +94,7 @@ import {
   kakariProbability,
 } from "../stamina-prototype/stamina.mjs";
 
-export const SIM_VERSION = "0.39.0-v38";
+export const SIM_VERSION = "0.40.0-v39";
 export const BODY_LENGTH_M = 2.5; // 1バ身 = 2.5m（2026-12-23 本人決定で統一。contribution-metric-spec.md）
 export const DT = 1 / 15; // 1フレーム = 1/15秒（2026-12-22 本人確認）
 
@@ -3913,8 +3913,10 @@ function blockConditionsPass(block, state, ctx) {
 }
 
 // ステージの位置ウィンドウ内にいるか（reactive ステージ用）
+// v39（不具合A）: positionInIntervals は真偽値を返すのに null 比較をしていた
+// ため常に true になり、reactive 系の窓ゲートが無効化していた
 function stageWindowContains(stage, pos) {
-  return stage.blockWindows.some((w) => positionInIntervals(w.intervals, pos) !== null);
+  return stage.blockWindows.some((w) => positionInIntervals(w.intervals, pos));
 }
 function stageWindowPassed(stage, pos) {
   return stage.blockWindows.every(
@@ -5552,6 +5554,39 @@ function laterStageArmed(entry, stage) {
 }
 
 function attemptWindowStage(r, entry, stage, state, ctx, time) {
+  // v39（不具合C）: 抽選位置を通過済みのままクールダウン（や timeGate）が
+  // 明けると、現在位置が窓の外でも発動してしまっていた。窓内にいなければ
+  // 残り区間から再抽選し、残りが無ければステージを終了する
+  {
+    const inWindow = stage.blockWindows.some((w) =>
+      (w.intervals ?? []).some(([a, b]) => r.position >= a && r.position < b),
+    );
+    // 抽選位置を今まさに越えたフレーム（数m以内）は、窓端を僅かに越えても
+    // 「窓内で試行した」ものとして扱う（フレーム粒度の誤差）
+    const justCrossed =
+      stage.position != null && r.position >= stage.position && r.position - stage.position <= 3;
+    if (!inWindow && !justCrossed) {
+      const rest = stage.blockWindows.flatMap((w) =>
+        (w.intervals ?? [])
+          .map(([a, b]) => [Math.max(a, r.position + 0.01), b])
+          .filter(([a, b]) => b > a),
+      );
+      if (!rest.length) {
+        stage.kind = "done";
+        if (
+          stage.index === 0 &&
+          entry.activations === 0 &&
+          !laterStageArmed(entry, stage) &&
+          entry.outcome === "ready"
+        ) {
+          entry.outcome = "conditionFail";
+        }
+      } else if (entry.streams) {
+        stage.position = samplePosition(rest, stage.blockWindows[0]?.earliest, entry.streams.position);
+      }
+      return;
+    }
+  }
   for (let bi = 0; bi < stage.blocks.length; bi++) {
     const block = stage.blocks[bi];
     state.currentBlock = block;
@@ -5633,6 +5668,28 @@ function attemptContinuousStage(r, entry, stage, state, ctx, time) {
 // 段付きブロックが発動したら、そのステージは終了する（段付きブロックの
 // クールダウン再発動は、再予約が必要なため v17 では扱わない）。
 function processStagedWindowStage(r, entry, stage, state, ctx, time) {
+  // v39（不具合C）: 段なしブロックの主試行も、抽選位置を通過済みのまま
+  // クールダウン等が明けた場合は窓の残りから再抽選する（残りが無ければ
+  // 主試行を打ち切り、(d) の終了判定へ委ねる）
+  if (!stage.mainTried && stage.position != null && r.position >= stage.position && time >= stage.timeGate) {
+    const unstagedWindows = stage.blockWindows.filter((_, bi) => !stage.plans[bi]);
+    const inWindow = unstagedWindows.some((w) =>
+      (w.intervals ?? []).some(([a, b]) => r.position >= a && r.position < b),
+    );
+    const justCrossed = r.position - stage.position <= 3;
+    if (!inWindow && !justCrossed) {
+      const rest = unstagedWindows.flatMap((w) =>
+        (w.intervals ?? [])
+          .map(([a, b]) => [Math.max(a, r.position + 0.01), b])
+          .filter(([a, b]) => b > a),
+      );
+      if (!rest.length) {
+        stage.mainTried = true;
+      } else if (entry.streams) {
+        stage.position = samplePosition(rest, unstagedWindows[0]?.earliest, entry.streams.position);
+      }
+    }
+  }
   // (a) 段なしブロック: stage.position での試行（従来の attemptWindowStage
   // と同じ規則。発動時のクールダウン再抽選も同じ）
   if (!stage.mainTried && stage.position != null && r.position >= stage.position && time >= stage.timeGate) {
@@ -5727,7 +5784,7 @@ function attemptStagedReactiveStage(r, entry, stage, state, ctx, time) {
     const plan = stage.plans[bi];
     state.currentBlock = block;
     if (!plan) {
-      if (positionInIntervals(stage.blockWindows[bi].intervals, pos) == null) continue;
+      if (!positionInIntervals(stage.blockWindows[bi].intervals, pos)) continue;
       if (!blockConditionsPass(block, state, ctx)) continue;
       fireBlock(r, entry, block, stage, ctx, time);
       armNextStage(entry, stage);
@@ -5740,12 +5797,12 @@ function attemptStagedReactiveStage(r, entry, stage, state, ctx, time) {
       return;
     }
     if (!stage.reserved.has(bi)) {
-      if (positionInIntervals(plan.w1.intervals, pos) == null) continue;
+      if (!positionInIntervals(plan.w1.intervals, pos)) continue;
       if (!blockConditionsPass(plan.s1Block, state, ctx)) continue;
       stage.reserved.add(bi);
       continue;
     }
-    if (plan.w2 && positionInIntervals(plan.w2.intervals, pos) == null) continue;
+    if (plan.w2 && !positionInIntervals(plan.w2.intervals, pos)) continue;
     if (!blockConditionsPass(plan.s2Block, state, ctx)) continue;
     fireBlock(r, entry, block, stage, ctx, time);
     armNextStage(entry, stage);
@@ -5793,6 +5850,14 @@ function processSkills(runners, ctx, time, leaderPos, lastPos) {
       const armed = entry.stages.filter((s) => s.armed && s.kind !== "done" && s.kind !== "dead");
       for (const stage of armed) {
         if (time < stage.nextEligibleTime) continue;
+        // v39（不具合B）: reactive 系では earliestTime（発動可能タイミング）を
+        // どこも参照しておらず、開始直後でも発動し得た。窓ゲートと同じ場所で
+        // 一律に担保する（window 種別は stage.timeGate、継続チェック型は
+        // ブロック側で別途チェック済み）
+        if (stage.kind === "reactiveInstant" || stage.kind === "reactiveAlways") {
+          const tg = Math.max(0, ...stage.blockWindows.map((w) => w.timeGate ?? 0));
+          if (time < tg) continue;
+        }
         state.stageIndex = stage.index;
         // v17: ブロック内ステージ（2段構え）を含むステージは専用経路で評価
         const hasStaged = stage.plans != null && stage.plans.some(Boolean);
