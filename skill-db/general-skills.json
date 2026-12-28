@@ -127,7 +127,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200013",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200014",
@@ -304,7 +305,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200023",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200024",
@@ -487,7 +489,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200033",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200034",
@@ -677,7 +680,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200043",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200051",
@@ -812,7 +816,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200053",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200061",
@@ -947,7 +952,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200063",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200064",
@@ -1137,7 +1143,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200073",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200081",
@@ -1272,7 +1279,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200083",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200091",
@@ -1407,7 +1415,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200093",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200101",
@@ -1542,7 +1551,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200103",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200111",
@@ -1677,7 +1687,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200113",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200121",
@@ -1812,7 +1823,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200123",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200131",
@@ -1941,7 +1953,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200133",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200141",
@@ -2070,7 +2083,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200143",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200151",
@@ -2205,7 +2219,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200153",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200154",
@@ -2576,7 +2591,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200163",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200164",
@@ -2833,7 +2849,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200173",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200174",
@@ -3018,7 +3035,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200183",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200184",
@@ -3203,7 +3221,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200193",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200194",
@@ -3388,7 +3407,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200203",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200204",
@@ -3753,7 +3773,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200233",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200241",
@@ -4706,7 +4727,8 @@
    "cooldownSec": 30,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200333",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200341",
@@ -4835,7 +4857,8 @@
    "cooldownSec": 30,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200343",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200351",
@@ -5009,7 +5032,8 @@
    "cooldownSec": 500,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200353",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200361",
@@ -12900,7 +12924,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/200953",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "200961",
@@ -29035,7 +29060,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/202141",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "202151",
@@ -29322,7 +29348,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/202181",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "202191",
@@ -29643,7 +29670,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/202203",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "202211",
@@ -29778,7 +29806,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/202213",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "202221",
@@ -29913,7 +29942,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/202223",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "202231",
@@ -30042,7 +30072,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/202233",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "202241",
@@ -30171,7 +30202,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/202243",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "202251",
@@ -30300,7 +30332,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/202253",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "202254",
@@ -31573,7 +31606,8 @@
    "cooldownSec": 500,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/202303",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "202311",
@@ -32693,7 +32727,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/202344",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "202351",
@@ -36741,7 +36776,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/202511",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "202521",
@@ -38025,7 +38061,8 @@
    "cooldownSec": 500,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/202571",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "202581",
@@ -41472,7 +41509,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/202733",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "202734",
@@ -46793,7 +46831,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/202993",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "203001",
@@ -51989,7 +52028,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/203281",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "203301",
@@ -60577,7 +60617,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/203691",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "203701",
@@ -71638,7 +71679,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/204234",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "204242",
@@ -71773,7 +71815,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/204244",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "204251",
@@ -71801,7 +71844,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/204251",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "204262",
@@ -73813,7 +73857,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/204401",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "204412",
@@ -73957,7 +74002,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/204421",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "204431",
@@ -76621,7 +76667,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/204581",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "204591",
@@ -76649,7 +76696,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/204591",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "204601",
@@ -76748,7 +76796,8 @@
    "cooldownSec": 500,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/204601",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "204611",
@@ -76776,7 +76825,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/204611",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "204622",
@@ -84985,7 +85035,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/300011",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "300021",
@@ -85031,7 +85082,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/300021",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "300031",
@@ -85059,7 +85111,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/300031",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "300041",
@@ -85087,7 +85140,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/300041",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "300051",
@@ -85132,7 +85186,8 @@
    "cooldownSec": 500,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/300051",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "300061",
@@ -85178,7 +85233,8 @@
    "cooldownSec": 500,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/300061",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "300071",
@@ -85222,7 +85278,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/300071",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "300081",
@@ -85266,7 +85323,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/300081",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "300091",
@@ -85310,7 +85368,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/300091",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "300101",
@@ -85369,7 +85428,8 @@
    "cooldownSec": 500,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/300101",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "300111",
@@ -85397,7 +85457,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/300111",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "300121",
@@ -85425,7 +85486,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/300121",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "300131",
@@ -85484,7 +85546,8 @@
    "cooldownSec": 500,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/300131",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "300141",
@@ -85543,7 +85606,8 @@
    "cooldownSec": 500,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/300141",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "300151",
@@ -85571,7 +85635,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/300151",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み（2026-12-22ダブルチェックで訂正）"
+   "status": "効果・条件入力済み（2026-12-22ダブルチェックで訂正）",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "300161",
@@ -85616,7 +85681,8 @@
    "cooldownSec": 500,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/300161",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み（2026-12-22ダブルチェックで訂正）"
+   "status": "効果・条件入力済み（2026-12-22ダブルチェックで訂正）",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "407011",
@@ -92073,7 +92139,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/1300011",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "1300021",
@@ -92139,7 +92206,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/1300021",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "1300031",
@@ -92211,7 +92279,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/1300031",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "1300041",
@@ -92308,7 +92377,8 @@
    "cooldownSec": 500,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/1300041",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "1300051",
@@ -92405,7 +92475,8 @@
    "cooldownSec": null,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/1300051",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "1300061",
@@ -92520,7 +92591,8 @@
    "cooldownSec": 500,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/1300061",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "1300071",
@@ -92575,7 +92647,8 @@
    "cooldownSec": 500,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/1300071",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "1400011",
@@ -92647,7 +92720,8 @@
    "cooldownSec": 500,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/1400011",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
   },
   {
    "utoolsId": "1400021",
@@ -92705,7 +92779,794 @@
    "cooldownSec": 500,
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/1400021",
    "checkedAt": "2026-12-21",
-   "status": "効果・条件入力済み"
+   "status": "効果・条件入力済み",
+   "tab2Excluded": true
+  },
+  {
+   "utoolsId": "209901",
+   "name": "想いのままに",
+   "category": "特定条件",
+   "rarity": "R",
+   "pt": 180,
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "作戦",
+       "value": "追込"
+      },
+      {
+       "label": "指定距離以上進んだどこか",
+       "value": "50%"
+      }
+     ],
+     "effects": [
+      {
+       "type": "currentSpeed",
+       "value": 0.15,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "runningStyle",
+       "role": "static",
+       "styles": [
+        "追込"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "作戦",
+        "value": "追込"
+       }
+      },
+      {
+       "type": "progressWindow",
+       "role": "window",
+       "fractionMin": 0.5,
+       "status": "normalized",
+       "raw": {
+        "label": "指定距離以上進んだどこか",
+        "value": "50%"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "公式発表（ぱかライブTV）および本人のゲーム内確認（2026-12-28）",
+   "checkedAt": "2026-12-28",
+   "status": "新規追加（utoolsId仮・要差し替え）。効果・条件は本人のゲーム内確認済み"
+  },
+  {
+   "utoolsId": "209902",
+   "name": "沸き立つ感情",
+   "category": "特定条件",
+   "rarity": "SR",
+   "pt": 180,
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "作戦",
+       "value": "追込"
+      },
+      {
+       "label": "指定距離以上進んだどこか",
+       "value": "50%"
+      }
+     ],
+     "effects": [
+      {
+       "type": "currentSpeed",
+       "value": 0.35,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "runningStyle",
+       "role": "static",
+       "styles": [
+        "追込"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "作戦",
+        "value": "追込"
+       }
+      },
+      {
+       "type": "progressWindow",
+       "role": "window",
+       "fractionMin": 0.5,
+       "status": "normalized",
+       "raw": {
+        "label": "指定距離以上進んだどこか",
+        "value": "50%"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "公式発表（ぱかライブTV）および本人のゲーム内確認（2026-12-28）",
+   "checkedAt": "2026-12-28",
+   "status": "新規追加（utoolsId仮・要差し替え）。効果・条件は本人のゲーム内確認済み"
+  },
+  {
+   "utoolsId": "209903",
+   "name": "先触れ",
+   "category": "中盤",
+   "rarity": "R",
+   "pt": 160,
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "チャンミ条件",
+       "value": "1位~5位"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      },
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "順位割合",
+       "value": "50%以上"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.05,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 4,
+     "rankRanges": [
+      {
+       "championsMeeting": {
+        "runners": 9,
+        "min": 1,
+        "max": 5
+       },
+       "leagueOfHeroes": {
+        "runners": 12,
+        "min": 1,
+        "max": 6
+       },
+       "sources": [
+        "順位割合=50%以上"
+       ],
+       "status": "verified"
+      }
+     ],
+     "normalizedConditions": [
+      {
+       "type": "rank",
+       "role": "check",
+       "ranges": {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 1,
+         "max": 5
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 1,
+         "max": 6
+        }
+       },
+       "status": "normalized",
+       "raw": [
+        {
+         "label": "チャンミ条件",
+         "value": "1位~5位"
+        },
+        {
+         "label": "順位割合",
+         "value": "50%以上"
+        }
+       ]
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      },
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "公式発表（ぱかライブTV）および本人のゲーム内確認（2026-12-28）",
+   "checkedAt": "2026-12-28",
+   "status": "新規追加（utoolsId仮・要差し替え）。効果・条件は本人のゲーム内確認済み"
+  },
+  {
+   "utoolsId": "209904",
+   "name": "新風の旗印",
+   "category": "中盤",
+   "rarity": "SR",
+   "pt": 160,
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "チャンミ条件",
+       "value": "1位~5位"
+      },
+      {
+       "label": "対象フェーズのどこか",
+       "value": "中盤"
+      },
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "順位割合",
+       "value": "50%以上"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.25,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 4,
+     "rankRanges": [
+      {
+       "championsMeeting": {
+        "runners": 9,
+        "min": 1,
+        "max": 5
+       },
+       "leagueOfHeroes": {
+        "runners": 12,
+        "min": 1,
+        "max": 6
+       },
+       "sources": [
+        "順位割合=50%以上"
+       ],
+       "status": "verified"
+      }
+     ],
+     "normalizedConditions": [
+      {
+       "type": "rank",
+       "role": "check",
+       "ranges": {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 1,
+         "max": 5
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 1,
+         "max": 6
+        }
+       },
+       "status": "normalized",
+       "raw": [
+        {
+         "label": "チャンミ条件",
+         "value": "1位~5位"
+        },
+        {
+         "label": "順位割合",
+         "value": "50%以上"
+        }
+       ]
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズのどこか",
+        "value": "中盤"
+       }
+      },
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "公式発表（ぱかライブTV）および本人のゲーム内確認（2026-12-28）",
+   "checkedAt": "2026-12-28",
+   "status": "新規追加（utoolsId仮・要差し替え）。効果・条件は本人のゲーム内確認済み"
+  },
+  {
+   "utoolsId": "209905",
+   "name": "手ごたえ上々",
+   "category": "中盤",
+   "rarity": "R",
+   "pt": 180,
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "チャンミ条件",
+       "value": "4位~9位"
+      },
+      {
+       "label": "対象フェーズの後半のどこか",
+       "value": "中盤"
+      },
+      {
+       "label": "順位割合",
+       "value": "40%以下"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.15,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "rankRanges": [
+      {
+       "championsMeeting": {
+        "runners": 9,
+        "min": 4,
+        "max": 9
+       },
+       "leagueOfHeroes": {
+        "runners": 12,
+        "min": 5,
+        "max": 12
+       },
+       "sources": [
+        "順位割合=40%以下"
+       ],
+       "status": "verified"
+      }
+     ],
+     "normalizedConditions": [
+      {
+       "type": "rank",
+       "role": "check",
+       "ranges": {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 4,
+         "max": 9
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 5,
+         "max": 12
+        }
+       },
+       "status": "normalized",
+       "raw": [
+        {
+         "label": "チャンミ条件",
+         "value": "4位~9位"
+        },
+        {
+         "label": "順位割合",
+         "value": "40%以下"
+        }
+       ]
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0.5,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズの後半のどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "公式発表（ぱかライブTV）および本人のゲーム内確認（2026-12-28）",
+   "checkedAt": "2026-12-28",
+   "status": "新規追加（utoolsId仮・要差し替え）。効果・条件は本人のゲーム内確認済み"
+  },
+  {
+   "utoolsId": "209906",
+   "name": "万事快調",
+   "category": "中盤",
+   "rarity": "SR",
+   "pt": 180,
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "チャンミ条件",
+       "value": "4位~9位"
+      },
+      {
+       "label": "対象フェーズの後半のどこか",
+       "value": "中盤"
+      },
+      {
+       "label": "順位割合",
+       "value": "40%以下"
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.35,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 2.4,
+     "rankRanges": [
+      {
+       "championsMeeting": {
+        "runners": 9,
+        "min": 4,
+        "max": 9
+       },
+       "leagueOfHeroes": {
+        "runners": 12,
+        "min": 5,
+        "max": 12
+       },
+       "sources": [
+        "順位割合=40%以下"
+       ],
+       "status": "verified"
+      }
+     ],
+     "normalizedConditions": [
+      {
+       "type": "rank",
+       "role": "check",
+       "ranges": {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 4,
+         "max": 9
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 5,
+         "max": 12
+        }
+       },
+       "status": "normalized",
+       "raw": [
+        {
+         "label": "チャンミ条件",
+         "value": "4位~9位"
+        },
+        {
+         "label": "順位割合",
+         "value": "40%以下"
+        }
+       ]
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "mid",
+       "fraction": [
+        0.5,
+        1
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズの後半のどこか",
+        "value": "中盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "公式発表（ぱかライブTV）および本人のゲーム内確認（2026-12-28）",
+   "checkedAt": "2026-12-28",
+   "status": "新規追加（utoolsId仮・要差し替え）。効果・条件は本人のゲーム内確認済み"
+  },
+  {
+   "utoolsId": "209907",
+   "name": "芝直線○",
+   "category": "特定条件",
+   "rarity": "R",
+   "pt": 100,
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "コース",
+       "value": "芝"
+      },
+      {
+       "label": "直線のどこか",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.15,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "surface",
+       "role": "static",
+       "surfaces": [
+        "turf"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "コース",
+        "value": "芝"
+       }
+      },
+      {
+       "type": "segmentWindow",
+       "role": "window",
+       "segment": "straight",
+       "status": "normalized",
+       "raw": {
+        "label": "直線のどこか",
+        "value": null
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "公式発表（ぱかライブTV）および本人のゲーム内確認（2026-12-28）",
+   "checkedAt": "2026-12-28",
+   "status": "新規追加（utoolsId仮・要差し替え）。効果・条件は本人のゲーム内確認済み"
+  },
+  {
+   "utoolsId": "209908",
+   "name": "芝直線◎",
+   "category": "特定条件",
+   "rarity": "R",
+   "pt": 110,
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "コース",
+       "value": "芝"
+      },
+      {
+       "label": "直線のどこか",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.25,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "surface",
+       "role": "static",
+       "surfaces": [
+        "turf"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "コース",
+        "value": "芝"
+       }
+      },
+      {
+       "type": "segmentWindow",
+       "role": "window",
+       "segment": "straight",
+       "status": "normalized",
+       "raw": {
+        "label": "直線のどこか",
+        "value": null
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "公式発表（ぱかライブTV）および本人のゲーム内確認（2026-12-28）",
+   "checkedAt": "2026-12-28",
+   "status": "新規追加（utoolsId仮・要差し替え）。効果・条件は本人のゲーム内確認済み"
+  },
+  {
+   "utoolsId": "209909",
+   "name": "芝コーナー○",
+   "category": "特定条件",
+   "rarity": "R",
+   "pt": 100,
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "コース",
+       "value": "芝"
+      },
+      {
+       "label": "全コーナーのどこか",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.15,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "surface",
+       "role": "static",
+       "surfaces": [
+        "turf"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "コース",
+        "value": "芝"
+       }
+      },
+      {
+       "type": "segmentWindow",
+       "role": "window",
+       "segment": "anyCorner",
+       "status": "normalized",
+       "raw": {
+        "label": "全コーナーのどこか",
+        "value": null
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "公式発表（ぱかライブTV）および本人のゲーム内確認（2026-12-28）",
+   "checkedAt": "2026-12-28",
+   "status": "新規追加（utoolsId仮・要差し替え）。効果・条件は本人のゲーム内確認済み"
+  },
+  {
+   "utoolsId": "209910",
+   "name": "芝コーナー◎",
+   "category": "特定条件",
+   "rarity": "R",
+   "pt": 110,
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "コース",
+       "value": "芝"
+      },
+      {
+       "label": "全コーナーのどこか",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.25,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "surface",
+       "role": "static",
+       "surfaces": [
+        "turf"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "コース",
+        "value": "芝"
+       }
+      },
+      {
+       "type": "segmentWindow",
+       "role": "window",
+       "segment": "anyCorner",
+       "status": "normalized",
+       "raw": {
+        "label": "全コーナーのどこか",
+        "value": null
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "公式発表（ぱかライブTV）および本人のゲーム内確認（2026-12-28）",
+   "checkedAt": "2026-12-28",
+   "status": "新規追加（utoolsId仮・要差し替え）。効果・条件は本人のゲーム内確認済み"
   }
  ]
 }

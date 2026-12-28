@@ -81076,6 +81076,422 @@
    "source": "https://xn--gck1f423k.xn--1bvt37a.tools/skills/114901211",
    "checkedAt": "2026-12-21",
    "status": "効果・条件入力済み"
+  },
+  {
+   "utoolsId": "109904111",
+   "name": "雲上の杜若",
+   "kind": "umaEvolution",
+   "rarity": "SSR",
+   "umaLabel": "正月シーナ",
+   "umaId": 277,
+   "umaName": "ヴィルシーナ(正月)",
+   "mainUniqueId": "109901",
+   "evolutionIndex": 1,
+   "category": "中盤",
+   "pt": null,
+   "note": "-",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "作戦",
+       "value": "逃げまたは先行"
+      },
+      {
+       "label": "走行距離",
+       "value": "50%以降"
+      },
+      {
+       "label": "追い越し状態または追い越し対象時間1秒以上",
+       "value": null
+      }
+     ],
+     "effects": [
+      {
+       "type": "targetSpeed",
+       "value": 0.35,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 4,
+     "normalizedConditions": [
+      {
+       "type": "runningStyle",
+       "role": "static",
+       "styles": [
+        "逃げ",
+        "先行"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "作戦",
+        "value": "逃げまたは先行"
+       }
+      },
+      {
+       "type": "progress",
+       "role": "check",
+       "fractionMin": 0.5,
+       "status": "approx",
+       "note": "他にwindowがなければ発動位置の境界として扱う",
+       "raw": {
+        "label": "走行距離",
+        "value": "50%以降"
+       }
+      },
+      {
+       "type": "anyOf",
+       "role": "event",
+       "children": [
+        {
+         "type": "overtaking",
+         "role": "event"
+        },
+        {
+         "type": "overtakeTargetDuration",
+         "role": "accumulated",
+         "secondsMin": 1
+        }
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "追い越し状態または追い越し対象時間1秒以上",
+        "value": null
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 30,
+   "source": "公式発表（ぱかライブTV）および本人のゲーム内確認（2026-12-28）",
+   "checkedAt": "2026-12-28",
+   "status": "新規追加（utoolsId仮・要差し替え）。効果・条件は本人のゲーム内確認済み。「追い抜くか近寄られると」の正規化表現は既存ラベル流用の推定"
+  },
+  {
+   "utoolsId": "109904211",
+   "name": "焔蝶乱舞",
+   "kind": "umaEvolution",
+   "rarity": "SSR",
+   "umaLabel": "正月シーナ",
+   "umaId": 277,
+   "umaName": "ヴィルシーナ(正月)",
+   "mainUniqueId": "109901",
+   "evolutionIndex": 2,
+   "category": "終盤",
+   "pt": null,
+   "note": "-",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "マイル"
+      },
+      {
+       "label": "対象フェーズ前半のどこか",
+       "value": "終盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "currentSpeed",
+       "value": 0.35,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "マイル"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "マイル"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "late",
+       "fraction": [
+        0,
+        0.5
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ前半のどこか",
+        "value": "終盤"
+       }
+      }
+     ]
+    },
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "レースの距離",
+       "value": "中距離"
+      },
+      {
+       "label": "対象フェーズ前半のどこか",
+       "value": "終盤"
+      }
+     ],
+     "effects": [
+      {
+       "type": "currentSpeed",
+       "value": 0.35,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 4,
+     "normalizedConditions": [
+      {
+       "type": "raceDistance",
+       "role": "static",
+       "categories": [
+        "中距離"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "レースの距離",
+        "value": "中距離"
+       }
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "late",
+       "fraction": [
+        0,
+        0.5
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ前半のどこか",
+        "value": "終盤"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "公式発表（ぱかライブTV）および本人のゲーム内確認（2026-12-28）",
+   "checkedAt": "2026-12-28",
+   "status": "新規追加（utoolsId仮・要差し替え）。効果・条件は本人のゲーム内確認済み"
+  },
+  {
+   "utoolsId": "109905111",
+   "name": "不滅の熾火",
+   "kind": "umaEvolution",
+   "rarity": "SSR",
+   "umaLabel": "正月シオン",
+   "umaId": 278,
+   "umaName": "ウインバリアシオン(正月)",
+   "mainUniqueId": "109902",
+   "evolutionIndex": 1,
+   "category": "終盤",
+   "pt": null,
+   "note": "-",
+   "blocks": [
+    {
+     "relation": "or",
+     "conditions": [
+      {
+       "label": "チャンミ条件",
+       "value": "4位~9位"
+      },
+      {
+       "label": "対象フェーズ前半のどこか",
+       "value": "終盤"
+      },
+      {
+       "label": "順位割合",
+       "value": "40%以下"
+      },
+      {
+       "label": "作戦",
+       "value": "追込"
+      },
+      {
+       "label": "コース",
+       "value": "芝"
+      }
+     ],
+     "effects": [
+      {
+       "type": "currentSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "rankRanges": [
+      {
+       "championsMeeting": {
+        "runners": 9,
+        "min": 4,
+        "max": 9
+       },
+       "leagueOfHeroes": {
+        "runners": 12,
+        "min": 5,
+        "max": 12
+       },
+       "sources": [
+        "順位割合=40%以下"
+       ],
+       "status": "verified"
+      }
+     ],
+     "normalizedConditions": [
+      {
+       "type": "rank",
+       "role": "check",
+       "ranges": {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 4,
+         "max": 9
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 5,
+         "max": 12
+        }
+       },
+       "status": "normalized",
+       "raw": [
+        {
+         "label": "チャンミ条件",
+         "value": "4位~9位"
+        },
+        {
+         "label": "順位割合",
+         "value": "40%以下"
+        }
+       ]
+      },
+      {
+       "type": "phaseWindow",
+       "role": "window",
+       "phase": "late",
+       "fraction": [
+        0,
+        0.5
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "対象フェーズ前半のどこか",
+        "value": "終盤"
+       }
+      },
+      {
+       "type": "runningStyle",
+       "role": "static",
+       "styles": [
+        "追込"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "作戦",
+        "value": "追込"
+       }
+      },
+      {
+       "type": "surface",
+       "role": "static",
+       "surfaces": [
+        "turf"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "コース",
+        "value": "芝"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "公式発表（ぱかライブTV）および本人のゲーム内確認（2026-12-28）",
+   "checkedAt": "2026-12-28",
+   "status": "新規追加（utoolsId仮・要差し替え）。効果・条件は本人のゲーム内確認済み。本人の指示で作戦・追込とコース・芝の条件を追加し、元の距離条件（中距離／長距離）は削除（2026-12-28）"
+  },
+  {
+   "utoolsId": "109905211",
+   "name": "燎原に舞う白鳥",
+   "kind": "umaEvolution",
+   "rarity": "SSR",
+   "umaLabel": "正月シオン",
+   "umaId": 278,
+   "umaName": "ウインバリアシオン(正月)",
+   "mainUniqueId": "109902",
+   "evolutionIndex": 2,
+   "category": "特定条件",
+   "pt": null,
+   "note": "-",
+   "blocks": [
+    {
+     "relation": "single",
+     "conditions": [
+      {
+       "label": "作戦",
+       "value": "追込"
+      },
+      {
+       "label": "指定距離以上進んだどこか",
+       "value": "50%"
+      }
+     ],
+     "effects": [
+      {
+       "type": "currentSpeed",
+       "value": 0.45,
+       "unit": "m/s"
+      }
+     ],
+     "durationSec": 3,
+     "normalizedConditions": [
+      {
+       "type": "runningStyle",
+       "role": "static",
+       "styles": [
+        "追込"
+       ],
+       "status": "normalized",
+       "raw": {
+        "label": "作戦",
+        "value": "追込"
+       }
+      },
+      {
+       "type": "progressWindow",
+       "role": "window",
+       "fractionMin": 0.5,
+       "status": "normalized",
+       "raw": {
+        "label": "指定距離以上進んだどこか",
+        "value": "50%"
+       }
+      }
+     ]
+    }
+   ],
+   "wisdomCheck": true,
+   "cooldownSec": 500,
+   "source": "公式発表（ぱかライブTV）および本人のゲーム内確認（2026-12-28）",
+   "checkedAt": "2026-12-28",
+   "status": "新規追加（utoolsId仮・要差し替え）。効果・条件は本人のゲーム内確認済み"
   }
  ]
 }

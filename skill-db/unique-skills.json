@@ -107598,6 +107598,654 @@
     ]
    },
    "inheritedEvolvedUnique": null
+  },
+  {
+   "id": 277,
+   "baseName": "ヴィルシーナ",
+   "variantIndex": 2,
+   "variant": "正月",
+   "umaName": "ヴィルシーナ(正月)",
+   "mainUnique": {
+    "kind": "本体固有",
+    "skillName": "高雅たれ、不撓たれ",
+    "reference": {
+     "utoolsId": "109901",
+     "umasimName": null
+    },
+    "conditions": [],
+    "effects": [],
+    "durationSec": null,
+    "cooldownSec": 500,
+    "wisdomCheck": false,
+    "source": "公式発表（ぱかライブTV）および本人のゲーム内確認（2026-12-28）",
+    "checkedAt": "2026-12-28",
+    "status": "新規追加（utoolsId仮・要差し替え）。効果・条件は本人のゲーム内確認済み。LoH順位1〜5位は類似条件の多数派パターンからの推定を採用",
+    "blocks": [
+     {
+      "relation": "single",
+      "conditions": [
+       {
+        "label": "チャンミ条件",
+        "value": "1位~4位"
+       },
+       {
+        "label": "フェーズ",
+        "value": "中盤"
+       },
+       {
+        "label": "順位割合",
+        "value": "40%以上"
+       },
+       {
+        "label": "追い越し対象時間",
+        "value": "2秒以上"
+       }
+      ],
+      "effects": [
+       {
+        "type": "targetSpeed",
+        "value": 0.25,
+        "unit": "m/s"
+       }
+      ],
+      "durationSec": 5,
+      "rankRanges": [
+       {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 1,
+         "max": 4
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 1,
+         "max": 5
+        },
+        "sources": [
+         "順位割合=40%以上"
+        ],
+        "status": "estimated"
+       }
+      ],
+      "normalizedConditions": [
+       {
+        "type": "rank",
+        "role": "check",
+        "ranges": {
+         "championsMeeting": {
+          "runners": 9,
+          "min": 1,
+          "max": 4
+         },
+         "leagueOfHeroes": {
+          "runners": 12,
+          "min": 1,
+          "max": 5
+         }
+        },
+        "status": "approx",
+        "raw": [
+         {
+          "label": "チャンミ条件",
+          "value": "1位~4位"
+         },
+         {
+          "label": "順位割合",
+          "value": "40%以上"
+         }
+        ]
+       },
+       {
+        "type": "phase",
+        "role": "check",
+        "phase": "mid",
+        "status": "normalized",
+        "raw": {
+         "label": "フェーズ",
+         "value": "中盤"
+        }
+       },
+       {
+        "type": "overtakeTargetDuration",
+        "role": "accumulated",
+        "secondsMin": 2,
+        "status": "normalized",
+        "raw": {
+         "label": "追い越し対象時間",
+         "value": "2秒以上"
+        }
+       }
+      ]
+     },
+     {
+      "relation": "after",
+      "conditions": [
+       {
+        "label": "他の効果を発動済",
+        "value": null
+       },
+       {
+        "label": "レースの距離",
+        "value": "中距離"
+       },
+       {
+        "label": "フェーズ",
+        "value": "終盤"
+       },
+       {
+        "label": "追い越し対象時間",
+        "value": "2秒以上"
+       }
+      ],
+      "effects": [
+       {
+        "type": "currentSpeed",
+        "value": 0.25,
+        "unit": "m/s"
+       }
+      ],
+      "durationSec": 4,
+      "normalizedConditions": [
+       {
+        "type": "otherSkillActivated",
+        "role": "accumulated",
+        "status": "normalized",
+        "raw": {
+         "label": "他の効果を発動済",
+         "value": null
+        }
+       },
+       {
+        "type": "raceDistance",
+        "role": "static",
+        "categories": [
+         "中距離"
+        ],
+        "status": "normalized",
+        "raw": {
+         "label": "レースの距離",
+         "value": "中距離"
+        }
+       },
+       {
+        "type": "phase",
+        "role": "check",
+        "phase": "late",
+        "status": "normalized",
+        "raw": {
+         "label": "フェーズ",
+         "value": "終盤"
+        }
+       },
+       {
+        "type": "overtakeTargetDuration",
+        "role": "accumulated",
+        "secondsMin": 2,
+        "status": "normalized",
+        "raw": {
+         "label": "追い越し対象時間",
+         "value": "2秒以上"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "inheritedUnique": {
+    "kind": "継承固有",
+    "skillName": "高雅たれ、不撓たれ",
+    "reference": {
+     "utoolsId": "909901",
+     "umasimName": null
+    },
+    "conditions": [],
+    "effects": [],
+    "durationSec": null,
+    "cooldownSec": 500,
+    "wisdomCheck": true,
+    "source": "公式発表（ぱかライブTV）および本人のゲーム内確認（2026-12-28）",
+    "checkedAt": "2026-12-28",
+    "status": "新規追加（utoolsId仮・要差し替え）。効果・条件は本人のゲーム内確認済み。LoH順位1〜5位は類似条件の多数派パターンからの推定を採用",
+    "blocks": [
+     {
+      "relation": "single",
+      "conditions": [
+       {
+        "label": "チャンミ条件",
+        "value": "1位~4位"
+       },
+       {
+        "label": "フェーズ",
+        "value": "中盤"
+       },
+       {
+        "label": "順位割合",
+        "value": "40%以上"
+       },
+       {
+        "label": "追い越し対象時間",
+        "value": "2秒以上"
+       }
+      ],
+      "effects": [
+       {
+        "type": "targetSpeed",
+        "value": 0.05,
+        "unit": "m/s"
+       }
+      ],
+      "durationSec": 3,
+      "rankRanges": [
+       {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 1,
+         "max": 4
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 1,
+         "max": 5
+        },
+        "sources": [
+         "順位割合=40%以上"
+        ],
+        "status": "estimated"
+       }
+      ],
+      "normalizedConditions": [
+       {
+        "type": "rank",
+        "role": "check",
+        "ranges": {
+         "championsMeeting": {
+          "runners": 9,
+          "min": 1,
+          "max": 4
+         },
+         "leagueOfHeroes": {
+          "runners": 12,
+          "min": 1,
+          "max": 5
+         }
+        },
+        "status": "approx",
+        "raw": [
+         {
+          "label": "チャンミ条件",
+          "value": "1位~4位"
+         },
+         {
+          "label": "順位割合",
+          "value": "40%以上"
+         }
+        ]
+       },
+       {
+        "type": "phase",
+        "role": "check",
+        "phase": "mid",
+        "status": "normalized",
+        "raw": {
+         "label": "フェーズ",
+         "value": "中盤"
+        }
+       },
+       {
+        "type": "overtakeTargetDuration",
+        "role": "accumulated",
+        "secondsMin": 2,
+        "status": "normalized",
+        "raw": {
+         "label": "追い越し対象時間",
+         "value": "2秒以上"
+        }
+       }
+      ]
+     },
+     {
+      "relation": "after",
+      "conditions": [
+       {
+        "label": "他の効果を発動済",
+        "value": null
+       },
+       {
+        "label": "レースの距離",
+        "value": "中距離"
+       },
+       {
+        "label": "フェーズ",
+        "value": "終盤"
+       },
+       {
+        "label": "追い越し対象時間",
+        "value": "2秒以上"
+       }
+      ],
+      "effects": [
+       {
+        "type": "currentSpeed",
+        "value": 0.05,
+        "unit": "m/s"
+       }
+      ],
+      "durationSec": 2.4,
+      "normalizedConditions": [
+       {
+        "type": "otherSkillActivated",
+        "role": "accumulated",
+        "status": "normalized",
+        "raw": {
+         "label": "他の効果を発動済",
+         "value": null
+        }
+       },
+       {
+        "type": "raceDistance",
+        "role": "static",
+        "categories": [
+         "中距離"
+        ],
+        "status": "normalized",
+        "raw": {
+         "label": "レースの距離",
+         "value": "中距離"
+        }
+       },
+       {
+        "type": "phase",
+        "role": "check",
+        "phase": "late",
+        "status": "normalized",
+        "raw": {
+         "label": "フェーズ",
+         "value": "終盤"
+        }
+       },
+       {
+        "type": "overtakeTargetDuration",
+        "role": "accumulated",
+        "secondsMin": 2,
+        "status": "normalized",
+        "raw": {
+         "label": "追い越し対象時間",
+         "value": "2秒以上"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "inheritedEvolvedUnique": null
+  },
+  {
+   "id": 278,
+   "baseName": "ウインバリアシオン",
+   "variantIndex": 2,
+   "variant": "正月",
+   "umaName": "ウインバリアシオン(正月)",
+   "mainUnique": {
+    "kind": "本体固有",
+    "skillName": "舞いて踊りて天翔けの夢",
+    "reference": {
+     "utoolsId": "109902",
+     "umasimName": null
+    },
+    "conditions": [],
+    "effects": [],
+    "durationSec": null,
+    "cooldownSec": 500,
+    "wisdomCheck": false,
+    "source": "公式発表（ぱかライブTV）および本人のゲーム内確認（2026-12-28）",
+    "checkedAt": "2026-12-28",
+    "status": "新規追加（utoolsId仮・要差し替え）。効果・条件は本人のゲーム内確認済み。①の第3コーナーは最終コーナー前の第3コーナーを指す（第4コーナー前の第3コーナーは対象外）",
+    "blocks": [
+     {
+      "relation": "single",
+      "conditions": [
+       {
+        "label": "チャンミ条件",
+        "value": "4位~9位"
+       },
+       {
+        "label": "対象コーナーのどこか",
+        "value": "第3コーナー"
+       },
+       {
+        "label": "順位割合",
+        "value": "40%以下"
+       }
+      ],
+      "effects": [
+       {
+        "type": "currentSpeed",
+        "value": 0.25,
+        "unit": "m/s"
+       }
+      ],
+      "durationSec": 3,
+      "rankRanges": [
+       {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 4,
+         "max": 9
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 5,
+         "max": 12
+        },
+        "sources": [
+         "順位割合=40%以下"
+        ],
+        "status": "verified"
+       }
+      ],
+      "normalizedConditions": [
+       {
+        "type": "rank",
+        "role": "check",
+        "ranges": {
+         "championsMeeting": {
+          "runners": 9,
+          "min": 4,
+          "max": 9
+         },
+         "leagueOfHeroes": {
+          "runners": 12,
+          "min": 5,
+          "max": 12
+         }
+        },
+        "status": "normalized",
+        "raw": [
+         {
+          "label": "チャンミ条件",
+          "value": "4位~9位"
+         },
+         {
+          "label": "順位割合",
+          "value": "40%以下"
+         }
+        ]
+       },
+       {
+        "type": "segmentWindow",
+        "role": "window",
+        "segment": "corner",
+        "cornerIndex": 3,
+        "status": "normalized",
+        "raw": {
+         "label": "対象コーナーのどこか",
+         "value": "第3コーナー"
+        }
+       }
+      ]
+     },
+     {
+      "relation": "after",
+      "conditions": [
+       {
+        "label": "他の効果を発動済",
+        "value": null
+       },
+       {
+        "label": "レースの距離",
+        "value": "2000m以上"
+       },
+       {
+        "label": "最終コーナーのどこか",
+        "value": null
+       }
+      ],
+      "effects": [
+       {
+        "type": "currentSpeed",
+        "value": 0.45,
+        "unit": "m/s"
+       }
+      ],
+      "durationSec": 3,
+      "normalizedConditions": [
+       {
+        "type": "otherSkillActivated",
+        "role": "accumulated",
+        "status": "normalized",
+        "raw": {
+         "label": "他の効果を発動済",
+         "value": null
+        }
+       },
+       {
+        "type": "raceDistance",
+        "role": "static",
+        "meters": {
+         "min": 2000
+        },
+        "status": "normalized",
+        "raw": {
+         "label": "レースの距離",
+         "value": "2000m以上"
+        }
+       },
+       {
+        "type": "segmentWindow",
+        "role": "window",
+        "segment": "finalCorner",
+        "status": "normalized",
+        "raw": {
+         "label": "最終コーナーのどこか",
+         "value": null
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "inheritedUnique": {
+    "kind": "継承固有",
+    "skillName": "舞いて踊りて天翔けの夢",
+    "reference": {
+     "utoolsId": "909902",
+     "umasimName": null
+    },
+    "conditions": [],
+    "effects": [],
+    "durationSec": null,
+    "cooldownSec": 500,
+    "wisdomCheck": true,
+    "source": "公式発表（ぱかライブTV）および本人のゲーム内確認（2026-12-28）",
+    "checkedAt": "2026-12-28",
+    "status": "新規追加（utoolsId仮・要差し替え）。効果・条件は本人のゲーム内確認済み。①の第3コーナーは最終コーナー前の第3コーナーを指す（第4コーナー前の第3コーナーは対象外）",
+    "blocks": [
+     {
+      "relation": "single",
+      "conditions": [
+       {
+        "label": "チャンミ条件",
+        "value": "4位~9位"
+       },
+       {
+        "label": "対象コーナーのどこか",
+        "value": "第3コーナー"
+       },
+       {
+        "label": "順位割合",
+        "value": "40%以下"
+       }
+      ],
+      "effects": [
+       {
+        "type": "currentSpeed",
+        "value": 0.05,
+        "unit": "m/s"
+       }
+      ],
+      "durationSec": 3,
+      "rankRanges": [
+       {
+        "championsMeeting": {
+         "runners": 9,
+         "min": 4,
+         "max": 9
+        },
+        "leagueOfHeroes": {
+         "runners": 12,
+         "min": 5,
+         "max": 12
+        },
+        "sources": [
+         "順位割合=40%以下"
+        ],
+        "status": "verified"
+       }
+      ],
+      "normalizedConditions": [
+       {
+        "type": "rank",
+        "role": "check",
+        "ranges": {
+         "championsMeeting": {
+          "runners": 9,
+          "min": 4,
+          "max": 9
+         },
+         "leagueOfHeroes": {
+          "runners": 12,
+          "min": 5,
+          "max": 12
+         }
+        },
+        "status": "normalized",
+        "raw": [
+         {
+          "label": "チャンミ条件",
+          "value": "4位~9位"
+         },
+         {
+          "label": "順位割合",
+          "value": "40%以下"
+         }
+        ]
+       },
+       {
+        "type": "segmentWindow",
+        "role": "window",
+        "segment": "corner",
+        "cornerIndex": 3,
+        "status": "normalized",
+        "raw": {
+         "label": "対象コーナーのどこか",
+         "value": "第3コーナー"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "inheritedEvolvedUnique": null
   }
  ]
 }
