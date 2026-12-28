@@ -96,6 +96,7 @@ import {
 
 export const SIM_VERSION = "0.40.0-v39";
 export const BODY_LENGTH_M = 2.5; // 1バ身 = 2.5m（2026-12-23 本人決定で統一。contribution-metric-spec.md）
+export const INTEGRAL_BIN_M = 10; // バ身収益グラフ用: 積分型の蓄積を振り分ける区間幅（m）。仕様は bashin-revenue-graph-spec-2026-12-28.md
 export const DT = 1 / 15; // 1フレーム = 1/15秒（2026-12-22 本人確認）
 
 export const STYLE_KEYS = {
@@ -3351,6 +3352,35 @@ export function classifySkillContribution(def) {
 function addIntegral(r, key, meters) {
   if (!r.integralBySkill || !(meters > 0)) return;
   r.integralBySkill.set(key, (r.integralBySkill.get(key) ?? 0) + meters);
+  // バ身収益グラフ用（bashin-revenue-graph-spec-2026-12-28.md §4.1）:
+  // 蓄積の瞬間の自位置で 10mビンへも振り分ける（加速度オフセットの
+  // 減衰分も、この呼び出し時点の位置のビンへ入る）。読み取り専用の
+  // 集計であり、物理計算には影響しない
+  if (r.integralBinsBySkill) {
+    let bins = r.integralBinsBySkill.get(key);
+    if (!bins) {
+      bins = [];
+      r.integralBinsBySkill.set(key, bins);
+    }
+    const idx = Math.max(0, Math.floor((r.position ?? 0) / INTEGRAL_BIN_M));
+    bins[idx] = (bins[idx] ?? 0) + meters;
+  }
+}
+
+// 疎なビン配列を長さ n の密な配列へそろえる（不足分は 0）
+function denseBins(sparse, n) {
+  const out = new Array(Math.max(n, sparse?.length ?? 0)).fill(0);
+  if (sparse) {
+    for (let i = 0; i < sparse.length; i++) out[i] = sparse[i] ?? 0;
+  }
+  return out;
+}
+
+// ビン配列同士の加算（target を src の長さまで拡張する）
+function addBinsInto(target, src) {
+  for (let i = 0; i < src.length; i++) {
+    if (src[i]) target[i] = (target[i] ?? 0) + src[i];
+  }
 }
 
 // 加速度・即時速度上昇が生んだ「上乗せ速度」（m/s）の帰属先。
@@ -6054,6 +6084,7 @@ export function runRace(config, trial = 0, seed = 1) {
   for (const r of runners) {
     r.trackers = newTrackers();
     r.integralBySkill = new Map();
+    r.integralBinsBySkill = new Map();
     r.speedOffsets = new Map();
     r.finishSpeed = null;
     r.streams = {
@@ -6465,6 +6496,11 @@ export function runRace(config, trial = 0, seed = 1) {
         activations: s.activations,
         forced: s.forced,
         integralMeters: r.integralBySkill?.get(s.key) ?? 0,
+        // バ身収益グラフ用: 10mビン別の積分量（m）。合計は integralMeters と一致する
+        integralBins: denseBins(
+          r.integralBinsBySkill?.get(s.key),
+          Math.ceil(course.distance / INTEGRAL_BIN_M),
+        ),
       })),
     })),
     unevaluated: [...ctx.unevaluated],
@@ -6545,6 +6581,12 @@ export function runTrials(config, options = {}) {
         intActCount: 0,
         intMax: null,
         intMin: null,
+        // バ身収益グラフ用: 10mビン × 着順区分の積分量合計（m）。
+        // 区分は不発の着順別内訳と同じ 全体 / 1着 / 2〜3着 / 4着以下
+        binAll: [],
+        binRank1: [],
+        binRank23: [],
+        binRank4Plus: [],
       });
     }
     return map;
@@ -6575,6 +6617,8 @@ export function runTrials(config, options = {}) {
   const staminaKeepTrials = new Array(n).fill(0);
   const staminaKeepDistanceSums = new Array(n).fill(0);
   const staminaKeepRecoveryMax = new Array(n).fill(0);
+  // 試行ごとの着順（個体index順）。サイトのリプレイ選択肢の表示用
+  const trialRanks = [];
   const hasStyleWeights = rawRunners.some((raw) => raw.styleWeights);
   const styleCountMaps = rawRunners.map(() => ({}));
   // notWonWinner[i][j] = 個体 i が勝てなかった試行で個体 j が勝った回数
@@ -6583,6 +6627,9 @@ export function runTrials(config, options = {}) {
   for (let t = 0; t < trials; t++) {
     const { results, unevaluated: un } = runRace(raceConfig, t, seed);
     for (const u of un) unevaluated.add(u);
+    trialRanks.push(results.map((r) => r.rank));
+    // 進捗通知（任意のコールバック。観測専用で挙動には影響しない）
+    if (options.onProgress) options.onProgress(t + 1, trials);
     const winner = results.find((r) => r.rank === 1);
     for (const rr of results) {
       const agg = runners[rr.index];
@@ -6651,6 +6698,13 @@ export function runTrials(config, options = {}) {
         // 積分型の集計: 最大/最小/発動あたり平均は「発動した試行」を母集団にする
         if (a.contributionClass.type === "integral") {
           a.intSum += s.integralMeters ?? 0;
+          // バ身収益グラフ用: この試行のビン別積分量を着順区分へ加算する
+          if (s.integralBins && s.integralBins.length) {
+            addBinsInto(a.binAll, s.integralBins);
+            if (rr.rank === 1) addBinsInto(a.binRank1, s.integralBins);
+            else if (rr.rank <= 3) addBinsInto(a.binRank23, s.integralBins);
+            else addBinsInto(a.binRank4Plus, s.integralBins);
+          }
           if (s.outcome === "activated" || s.outcome === "forceActivated") {
             a.intActCount++;
             const v = s.integralMeters ?? 0;
@@ -6715,6 +6769,20 @@ export function runTrials(config, options = {}) {
             .filter((x) => x.count > 0)
             .sort((a, b) => b.count - a.count || a.index - b.index)
         : [];
+    // バ身収益グラフ用: 着順区分の試行数（n）とビン数の共通長
+    const nRank1 = agg.rankCounts[0] ?? 0;
+    const nRank23 = (agg.rankCounts[1] ?? 0) + (agg.rankCounts[2] ?? 0);
+    const nRank4Plus = trials - nRank1 - nRank23;
+    let binCount = Math.ceil((raceConfig.course?.distance ?? 0) / INTEGRAL_BIN_M);
+    for (const a of skillAgg[i].values()) {
+      binCount = Math.max(
+        binCount,
+        a.binAll.length,
+        a.binRank1.length,
+        a.binRank23.length,
+        a.binRank4Plus.length,
+      );
+    }
     agg.skills = [...skillAgg[i].values()].map((a) => {
       const isInt = a.contributionClass.type === "integral";
       const avgPerAct = isInt && a.intActCount > 0 ? a.intSum / a.intActCount : null;
@@ -6747,6 +6815,22 @@ export function runTrials(config, options = {}) {
           avgPerActivationBodies: avgPerAct != null ? avgPerAct / BODY_LENGTH_M : null,
           expectationBodies: expectation != null ? expectation / BODY_LENGTH_M : null,
         },
+        // バ身収益グラフ用（積分型のみ）: 10mビン × 着順区分の積分量
+        // 合計（m）と区分ごとの試行数。平均化とバ身換算は表示側で行う。
+        // binSumsM.all の総和は contribution.expectationM × 試行数 と一致し、
+        // 各ビンで all = rank1 + rank23 + rank4plus が成り立つ
+        revenue: isInt
+          ? {
+              binWidthM: INTEGRAL_BIN_M,
+              counts: { all: trials, rank1: nRank1, rank23: nRank23, rank4plus: nRank4Plus },
+              binSumsM: {
+                all: denseBins(a.binAll, binCount),
+                rank1: denseBins(a.binRank1, binCount),
+                rank23: denseBins(a.binRank23, binCount),
+                rank4plus: denseBins(a.binRank4Plus, binCount),
+              },
+            }
+          : null,
       };
     });
     // 初期ソートは獲得距離の期待値順（積分型が先、対象外は元の並びを維持）
@@ -6767,7 +6851,7 @@ export function runTrials(config, options = {}) {
       })
       .map(({ s }) => s);
   });
-  return { trials, seed, runners, unevaluated: [...unevaluated].sort() };
+  return { trials, seed, runners, unevaluated: [...unevaluated].sort(), trialRanks };
 }
 
 // ---------------------------------------------------------------------------
