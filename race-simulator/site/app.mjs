@@ -1,10 +1,15 @@
-// レースシミュレーター HTMLサイト（第5段階）の画面ロジック。
+// Vamos-me!（バモスメ）サイトの画面ロジック。
 // 計算は worker.mjs（Web Worker）側でエンジンを回し、画面は固まらない。
+// 構成: 固定ヘッダー（サイト名／タブ名／セーブ）＋ 4タブの固定フッター。
+//   タブ1 レース／シミュ（新デザイン。スロット選択・五角形の発走ボタン・
+//     結果カード・スキル発動表・バ身収益グラフ・リプレイ導線）
+//   タブ2 育成設計／サポート（tab2.mjs）
+//   タブ3 因子設計／サマリ（準備中。タブ2の登録内容の一覧のみ）
+//   タブ4 空白
+//   プリセット登録ビュー（従来のカスタム個体管理・編集・一括登録・
+//     書き出し/読み込み。タブ1の選択窓とタブ2から導線を張っている）
 // カスタム個体はプリセット（samples-9.json）と同一形式で保持し、
 // worker 側でも同じ変換（presetToRunner）を通す。
-// 第5段階: 「シミュレーション」「ウマ娘プリセット登録」の2タブ構成にし、
-// カスタム個体の管理・書き出し/読み込み・スキル一括登録を後者へ集約した。
-// スキル一括登録の解決ロジックは bulk-register.mjs（純粋関数）。
 
 import {
   resolveLines,
@@ -12,16 +17,33 @@ import {
   sortForPreview,
   toSkillRefs,
 } from "./bulk-register.mjs";
+import { totalRevenue, buildSeries, contributorsAt, drawGraph, REV_CLASSES } from "./bashin-graph.mjs";
+import { buildSaveUrl, copyTextToClipboard, decodeSave, saveUrlFromHash } from "./save-url.mjs";
+import { initTab2, activateTab2, getTab2SaveData, applyTab2SaveData, refreshTab2Bar } from "./tab2.mjs";
 
 const $ = (id) => document.getElementById(id);
 const worker = new Worker(new URL("worker.mjs", import.meta.url), { type: "module" });
 
 let courses = [];
+let presets = []; // { presetName, umaName, style }
 let catalog = null; // { umas, inheritedUniques, inheritedEvolved, pool }
-let lastRun = null; // { settings, courseSourceRow, members }
+let lastRun = null; // { settings, courseSourceRow, members, format }
+let lastResult = null;
+let lastDistanceM = 2400;
+let numByIndex = new Map();
 
 const ROTATION_JP = { right: "右回り", left: "左回り", straight: "直線" };
+const TRACK_JP = { firm: "良", good: "稍重", soft: "重", heavy: "不良" };
+const FORMAT_JP = { champions: "チャンミ", loh: "LoH", free: "自由" };
 const LS_KEY = "raceSimCustomsV1";
+
+function escapeHtml(s) {
+  return String(s ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
 
 // ---------------------------------------------------------------------------
 // カスタム個体の保存（localStorage）
@@ -68,114 +90,293 @@ function uniqueCustomName(base) {
 }
 
 // ---------------------------------------------------------------------------
-// レース設定・メンバー選択（第1段階から継続）
-// 第6段階: レース形式（チャンミ／LoH／自由）、チーム振り分け、
-// 枠番希望（内枠／外枠／ランダム）をメンバーごとに指定できる
+// タブ1: 基本設定タイル
 // ---------------------------------------------------------------------------
-// 形式ごとの制約（worker 側でも同じ内容を検証する）
-const FORMAT_RULES = {
-  champions: { fieldSize: 9, maxTeams: 3, teamSize: 3, label: "チャンミ（9頭立て・3人×3グループまで）" },
-  loh: { fieldSize: 12, maxTeams: 2, teamSize: 3, mobs: true, label: "LoH（12頭立て・3人×2グループ＋モブ）" },
-  free: { fieldSize: Infinity, maxTeams: 3, teamSize: Infinity, label: "自由（頭数制限なし）" },
+const sim = {
+  courseRow: null,
+  trackCondition: "firm",
+  season: "冬",
+  weather: "晴れ",
+  g1: false,
+  format: "champions",
+  trials: 80,
+  slots: new Array(9).fill(null), // {kind:'preset',name} | {kind:'custom',id} | null
+  gates: new Array(9).fill("random"),
 };
-// メンバーごとの指定（キー: "preset:<名前>" / "custom:<id>"）
-const memberOptions = new Map();
-function memberOpt(key) {
-  if (!memberOptions.has(key)) memberOptions.set(key, { team: "", gate: "random" });
-  return memberOptions.get(key);
+let openTile = null;
+
+function curCourse() {
+  return courses.find((c) => c.sourceRow === sim.courseRow) ?? null;
 }
-function teamOptionsHtml(selected) {
-  const maxTeams = FORMAT_RULES[$("formatSel").value]?.maxTeams ?? 3;
-  const labels = ["A", "B", "C"].slice(0, maxTeams);
-  const opts = [`<option value="">チームなし</option>`]
-    .concat(labels.map((t) => `<option value="${t}" ${selected === t ? "selected" : ""}>チーム ${t}</option>`))
-    .join("");
-  return `<select data-opt="team">${opts}</select>`;
+
+const TILES = [
+  { id: "venue", label: "レース場", value: () => curCourse()?.venue ?? "…" },
+  {
+    id: "course",
+    label: "コース",
+    value: () => {
+      const c = curCourse();
+      return c ? `${c.surface}／${c.distanceM}m${c.variant ? `<br>（${escapeHtml(c.variant)}）` : ""}` : "…";
+    },
+  },
+  { id: "rotation", label: "コースの向き", value: () => ROTATION_JP[curCourse()?.rotation] ?? "未指定" },
+  { id: "season", label: "季節", value: () => sim.season },
+  { id: "track", label: "バ場", value: () => TRACK_JP[sim.trackCondition] },
+  { id: "weather", label: "天候", value: () => sim.weather },
+  { id: "g1", label: "G1レース", value: () => (sim.g1 ? "ON" : "OFF") },
+  { id: "format", label: "レース形式", value: () => FORMAT_JP[sim.format] },
+  { id: "trials", label: "試行回数", value: () => `${sim.trials}回` },
+];
+
+function renderTiles() {
+  $("tiles").innerHTML = TILES.map(
+    (t) =>
+      `<button class="tile ${openTile === t.id ? "open" : ""}" data-tile="${t.id}">` +
+      `<span class="t-label">${t.label}</span><span class="t-value">${t.value()}</span></button>`,
+  ).join("");
 }
-function gateOptionsHtml(selected) {
-  const defs = [["random", "枠: ランダム"], ["inner", "枠: 内枠"], ["outer", "枠: 外枠"]];
-  return `<select data-opt="gate">${defs
-    .map(([v, l]) => `<option value="${v}" ${selected === v ? "selected" : ""}>${l}</option>`)
-    .join("")}</select>`;
+
+function chip(label, selected, data) {
+  return `<button class="chip ${selected ? "selected" : ""}" data-chip="${escapeHtml(data)}">${escapeHtml(label)}</button>`;
 }
-function memberControlsHtml(key) {
-  const o = memberOpt(key);
-  return `<span class="memberOpts" data-key="${escapeHtml(key)}">${teamOptionsHtml(o.team)} ${gateOptionsHtml(o.gate)}</span>`;
+
+function renderTilePicker() {
+  const box = $("tilePicker");
+  if (!openTile) {
+    box.style.display = "none";
+    box.innerHTML = "";
+    return;
+  }
+  box.style.display = "";
+  const c = curCourse();
+  let html = "";
+  if (openTile === "venue") {
+    const venues = [...new Set(courses.map((x) => x.venue))];
+    html = `<span class="tp-label">レース場を選択</span>` + venues.map((v) => chip(v, v === c?.venue, `venue:${v}`)).join("");
+  } else if (openTile === "course") {
+    const list = courses.filter((x) => x.venue === c?.venue);
+    html =
+      `<span class="tp-label">コースを選択</span>` +
+      list
+        .map((x) => chip(`${x.surface}${x.distanceM}m${x.variant ? `（${x.variant}）` : ""}`, x.sourceRow === sim.courseRow, `course:${x.sourceRow}`))
+        .join("");
+  } else if (openTile === "rotation") {
+    html = `<span class="tp-label">コースの向きはコースDBから自動で決まります（変更できません）</span>`;
+  } else if (openTile === "season") {
+    html = ["春", "夏", "秋", "冬"].map((s) => chip(s, s === sim.season, `season:${s}`)).join("");
+  } else if (openTile === "track") {
+    html = Object.entries(TRACK_JP).map(([v, l]) => chip(l, v === sim.trackCondition, `track:${v}`)).join("");
+  } else if (openTile === "weather") {
+    html = ["晴れ", "曇り", "雨", "雪"].map((s) => chip(s, s === sim.weather, `weather:${s}`)).join("");
+  } else if (openTile === "g1") {
+    html = chip("OFF", !sim.g1, "g1:off") + chip("ON", sim.g1, "g1:on");
+  } else if (openTile === "format") {
+    html = Object.entries(FORMAT_JP).map(([v, l]) => chip(l, v === sim.format, `format:${v}`)).join("");
+  } else if (openTile === "trials") {
+    html =
+      [10, 80, 100, 200, 500].map((n) => chip(`${n}回`, n === sim.trials, `trials:${n}`)).join("") +
+      `<input type="number" id="trialsCustom" value="${sim.trials}" min="1" max="2000" style="width:90px"> <button class="chip" data-chip="trials:set">設定</button>`;
+  }
+  box.innerHTML = html;
 }
-// チーム／枠番セレクトの変更を memberOptions へ反映する（再描画しても保持）
-document.addEventListener("change", (ev) => {
-  const sel = ev.target.closest?.("select[data-opt]");
-  if (!sel) return;
-  const wrap = sel.closest(".memberOpts");
-  if (!wrap) return;
-  const o = memberOpt(wrap.dataset.key);
-  o[sel.dataset.opt] = sel.value;
+
+$("tiles").addEventListener("click", (ev) => {
+  const btn = ev.target.closest("button[data-tile]");
+  if (!btn) return;
+  openTile = openTile === btn.dataset.tile ? null : btn.dataset.tile;
+  renderTiles();
+  renderTilePicker();
 });
 
-function currentFormat() {
-  return {
-    kind: $("formatSel").value,
-    mobStyle: $("mobStyleSel").value,
-  };
+$("tilePicker").addEventListener("click", (ev) => {
+  const btn = ev.target.closest("button[data-chip]");
+  if (!btn) return;
+  const sep = btn.dataset.chip.indexOf(":");
+  const kindVal = btn.dataset.chip.slice(0, sep);
+  const value = btn.dataset.chip.slice(sep + 1);
+  if (kindVal === "venue") {
+    const first = courses.find((x) => x.venue === value);
+    if (first) sim.courseRow = first.sourceRow;
+  } else if (kindVal === "course") {
+    sim.courseRow = Number(value);
+  } else if (kindVal === "season") sim.season = value;
+  else if (kindVal === "track") sim.trackCondition = value;
+  else if (kindVal === "weather") sim.weather = value;
+  else if (kindVal === "g1") sim.g1 = value === "on";
+  else if (kindVal === "format") {
+    sim.format = value;
+    renderSlots();
+  } else if (kindVal === "trials") {
+    if (value === "set") {
+      const v = Number($("trialsCustom")?.value);
+      if (Number.isFinite(v) && v >= 1) sim.trials = Math.min(2000, Math.round(v));
+    } else sim.trials = Number(value);
+  }
+  renderTiles();
+  renderTilePicker();
+});
+
+// ---------------------------------------------------------------------------
+// タブ1: 出走スロット
+// ---------------------------------------------------------------------------
+const FORMAT_RULES = {
+  champions: { fieldSize: 9, maxTeams: 3, teamSize: 3 },
+  loh: { fieldSize: 12, maxTeams: 2, teamSize: 3, mobs: true },
+  free: { fieldSize: Infinity, maxTeams: 3, teamSize: Infinity },
+};
+
+function teamOfSlot(i) {
+  return ["A", "B", "C"][Math.floor(i / 3)];
 }
 
-function refreshFormat() {
-  const kind = $("formatSel").value;
-  $("mobSettings").style.display = kind === "loh" ? "" : "none";
-  $("formatNote").textContent =
-    kind === "loh"
-      ? "LoH: 選択したメンバー（最大6人・2グループまで）の残り枠はモブが自動で入ります。モブの脚質は下で選べます（ランダムは試行ごとに抽選）。"
-      : kind === "champions"
-        ? "チャンミ: 出走は最大9頭、チームは3人×3グループまでです。"
-        : "自由: 頭数制限はありません（チームはA〜Cの3グループまで）。";
-  // 形式で使えるチーム数が変わるため、メンバー行のコントロールを描き直す
-  // （LoH で使えなくなるチーム C はチームなしへ戻す）
-  document.querySelectorAll(".memberOpts").forEach((wrap) => {
-    const o = memberOpt(wrap.dataset.key);
-    if (kind === "loh" && o.team === "C") o.team = "";
-    wrap.innerHTML = `${teamOptionsHtml(o.team)} ${gateOptionsHtml(o.gate)}`;
+function slotInfo(s) {
+  if (!s) return { main: "（未選択）", sub: "タップして選択", empty: true };
+  if (s.kind === "preset") {
+    const p = presets.find((x) => x.presetName === s.name);
+    return { main: s.name, sub: p ? `${p.umaName} / ${p.style}` : "", empty: false };
+  }
+  const c = customs.find((x) => x.id === s.id);
+  if (!c) return { main: "（削除された個体）", sub: "タップして選び直してください", empty: true };
+  return { main: c.presetName, sub: `${c.umaName ?? ""} / ${c.style ?? ""}（カスタム）`, empty: false };
+}
+
+function slotHtml(i) {
+  const info = slotInfo(sim.slots[i]);
+  const gate = sim.gates[i];
+  const gateOpts = [
+    ["random", "枠番: ランダム"],
+    ["inner", "枠番: 内枠"],
+    ["outer", "枠番: 外枠"],
+  ]
+    .map(([v, l]) => `<option value="${v}" ${gate === v ? "selected" : ""}>${l}</option>`)
+    .join("");
+  return (
+    `<div class="slot"><span class="num-badge">${i + 1}</span>` +
+    `<button class="slot-main ${info.empty ? "empty" : ""}" data-slot="${i}">${escapeHtml(info.main)}</button>` +
+    `<div class="slot-sub">${escapeHtml(info.sub)}</div>` +
+    `<select class="slot-gate" data-gate="${i}">${gateOpts}</select></div>`
+  );
+}
+
+function countSelected() {
+  return sim.slots.filter((s, i) => s && (sim.format !== "loh" || i < 6)).length;
+}
+
+function renderSlots() {
+  const grid = $("slotGrid");
+  const isLoh = sim.format === "loh";
+  grid.className = isLoh ? "loh" : "";
+  const teams = isLoh ? ["A", "B"] : ["A", "B", "C"];
+  let html = "";
+  teams.forEach((t, ti) => {
+    html += `<div class="team-block"><div class="team-band">TEAM ${t}</div>`;
+    for (let k = 0; k < 3; k++) html += slotHtml(ti * 3 + k);
+    html += `</div>`;
   });
+  if (isLoh) {
+    const mobCount = Math.max(0, 12 - countSelected());
+    html += `<div class="team-block"><div class="team-band" style="background:#666">モブ</div>`;
+    for (let m = 0; m < mobCount; m++) {
+      html += `<div class="mob-slot"><span class="num-badge">${7 + m}</span>モブ${m + 1}（脚質: ${escapeHtml($("mobStyleSel").value)}）</div>`;
+    }
+    html += `</div>`;
+  }
+  grid.innerHTML = html;
+  $("mobSettings").style.display = isLoh ? "" : "none";
 }
 
+$("slotGrid").addEventListener("click", (ev) => {
+  const btn = ev.target.closest("button[data-slot]");
+  if (btn) openSlotModal(Number(btn.dataset.slot));
+});
+$("slotGrid").addEventListener("change", (ev) => {
+  const sel = ev.target.closest("select[data-gate]");
+  if (sel) sim.gates[Number(sel.dataset.gate)] = sel.value;
+});
+$("mobStyleSel").addEventListener("change", renderSlots);
+
+// ---- プリセット選択窓 ----
+let modalSlot = null;
+function openSlotModal(i) {
+  modalSlot = i;
+  $("slotModalTitle").textContent = `出走ウマ娘を選択（${i + 1}番の枠）`;
+  const cur = sim.slots[i];
+  const row = (data, label, sub, selected) =>
+    `<button class="pick-row ${selected ? "selected" : ""}" data-pick="${escapeHtml(data)}">${escapeHtml(label)}${sub ? `<br><span class="note">${escapeHtml(sub)}</span>` : ""}</button>`;
+  let html = row("clear", "（空にする）", "", !cur);
+  html += `<h3>プリセット</h3>`;
+  html += presets
+    .map((p) => row(`preset:${p.presetName}`, p.presetName, `${p.umaName} / ${p.style}`, cur?.kind === "preset" && cur.name === p.presetName))
+    .join("");
+  html += `<h3>カスタム登録個体</h3>`;
+  html += customs.length
+    ? customs
+        .map((c) => row(`custom:${c.id}`, c.presetName, `${c.umaName ?? ""} / ${c.style ?? ""}`, cur?.kind === "custom" && cur.id === c.id))
+        .join("")
+    : `<div class="note">保存済みのカスタム個体はありません。下のボタンから管理・登録できます。</div>`;
+  $("slotModalList").innerHTML = html;
+  $("slotModal").style.display = "";
+}
+function closeSlotModal() {
+  modalSlot = null;
+  $("slotModal").style.display = "none";
+}
+$("slotModalList").addEventListener("click", (ev) => {
+  const btn = ev.target.closest("button[data-pick]");
+  if (!btn || modalSlot == null) return;
+  const data = btn.dataset.pick;
+  if (data === "clear") sim.slots[modalSlot] = null;
+  else if (data.startsWith("preset:")) sim.slots[modalSlot] = { kind: "preset", name: data.slice(7) };
+  else if (data.startsWith("custom:")) sim.slots[modalSlot] = { kind: "custom", id: data.slice(7) };
+  closeSlotModal();
+  renderSlots();
+});
+$("slotModalClose").addEventListener("click", closeSlotModal);
+$("slotModal").addEventListener("click", (ev) => {
+  if (ev.target === $("slotModal")) closeSlotModal();
+});
+$("slotModalManage").addEventListener("click", () => {
+  closeSlotModal();
+  showView("preset");
+});
+
+// ---------------------------------------------------------------------------
+// タブ1: 実行と結果
+// ---------------------------------------------------------------------------
 function currentSettings() {
   return {
-    trackCondition: $("trackConditionSel").value,
-    season: $("seasonSel").value,
-    weather: $("weatherSel").value,
-    trials: Math.max(1, Number($("trialsInput").value) || 1),
+    trackCondition: sim.trackCondition,
+    season: sim.season,
+    weather: sim.weather,
+    trials: Math.max(1, sim.trials || 1),
     seed: Number($("seedInput").value) || 0,
-    g1: $("g1Check").checked,
+    g1: sim.g1,
   };
 }
 
 function selectedMembers() {
   const members = [];
-  for (const el of document.querySelectorAll("#presetList input[type=checkbox]:checked")) {
-    const o = memberOpt(`preset:${el.value}`);
-    members.push({ preset: el.value, team: o.team || null, gate: o.gate });
-  }
-  for (const el of document.querySelectorAll("#customMemberList input[type=checkbox]:checked")) {
-    const c = customs.find((x) => x.id === el.value);
-    if (!c) continue;
-    const o = memberOpt(`custom:${c.id}`);
-    members.push({ custom: toPresetForm(c), team: o.team || null, gate: o.gate });
-  }
+  sim.slots.forEach((s, i) => {
+    if (!s) return;
+    if (sim.format === "loh" && i >= 6) return;
+    const team = teamOfSlot(i);
+    if (s.kind === "preset") {
+      members.push({ preset: s.name, team, gate: sim.gates[i] });
+    } else {
+      const c = customs.find((x) => x.id === s.id);
+      if (c) members.push({ custom: toPresetForm(c), team, gate: sim.gates[i] });
+    }
+  });
   return members;
 }
 
-// 形式の制約（頭数・チーム数・チーム人数）を画面側でも検証する
 function validateFormat(members) {
-  const rules = FORMAT_RULES[$("formatSel").value] ?? FORMAT_RULES.free;
+  const rules = FORMAT_RULES[sim.format] ?? FORMAT_RULES.free;
   if (members.length > rules.fieldSize) {
     return `このレース形式では出走は最大 ${rules.fieldSize} 頭までです（現在 ${members.length} 頭選択中）`;
   }
-  if (rules.mobs) {
-    // LoH はモブが残り枠を埋めるため、選択メンバーは 12 - モブ分。
-    // 実質の上限は teamSize × maxTeams
-    const maxSelected = rules.teamSize * rules.maxTeams;
-    if (members.length > maxSelected) {
-      return `LoH では選択できるメンバーは最大 ${maxSelected} 人までです（残りはモブが入ります）`;
-    }
+  if (rules.mobs && members.length > rules.teamSize * rules.maxTeams) {
+    return `LoH では選択できるメンバーは最大 ${rules.teamSize * rules.maxTeams} 人までです`;
   }
   const counts = new Map();
   for (const m of members) if (m.team) counts.set(m.team, (counts.get(m.team) ?? 0) + 1);
@@ -186,27 +387,598 @@ function validateFormat(members) {
   return null;
 }
 
-function refreshCourses() {
-  const venue = $("venueSel").value;
-  const list = courses.filter((c) => c.venue === venue);
-  $("courseSel").innerHTML = list
-    .map(
-      (c) =>
-        `<option value="${c.sourceRow}">${c.surface}${c.distanceM}m${c.variant ? `（${c.variant}）` : ""}</option>`,
-    )
-    .join("");
-  refreshRotation();
+// ---------------------------------------------------------------------------
+// 結果表示（新デザイン: チーム別カード＋番号ボタンでスキル発動表）
+// ---------------------------------------------------------------------------
+// スキルの表示順: カテゴリ順（本体固有 → 継承進化固有 → 継承固有 →
+// 一般＋進化）× カテゴリ内はID順
+const SKILL_CAT_ORDER = {
+  mainUnique: 0,
+  inheritedEvolvedUnique: 1,
+  inheritedUnique: 2,
+  general: 3,
+  scenarioEvolution: 3,
+  umaEvolution: 3,
+};
+function skillOrderKey(s) {
+  const cat = SKILL_CAT_ORDER[s.kind] ?? 3;
+  const id = Number(String(s.key ?? "").split(":")[1]) || 0;
+  return [cat, id];
+}
+function sortSkillsForDisplay(skills) {
+  return skills
+    .map((s, idx) => ({ s, idx }))
+    .sort((x, y) => {
+      const [xc, xi] = skillOrderKey(x.s);
+      const [yc, yi] = skillOrderKey(y.s);
+      return xc - yc || xi - yi || x.idx - y.idx;
+    })
+    .map(({ s }) => s);
 }
 
-function refreshRotation() {
-  const c = courses.find((x) => x.sourceRow === Number($("courseSel").value));
-  $("rotationLabel").textContent = c
-    ? `回り方向: ${ROTATION_JP[c.rotation] ?? "未指定"}（コースDBから自動）`
-    : "";
+// 不発率（着順区分別）: 分母はそのスキルの不発総数（賢さ不発＋条件不発）
+function failRatePct(s, count) {
+  const total = (s.wisdomFail ?? 0) + (s.conditionFail ?? 0);
+  if (!total) return "—";
+  return ((count / total) * 100).toFixed(1) + "%";
+}
+
+// 着分布セルの背景色: 行の最大値を最も濃い赤、0は白、中間は比例
+function rankCellColorRed(count, rowMax) {
+  if (!count || !rowMax) return "#ffffff";
+  const t = count / rowMax;
+  const r = Math.round(255 - (255 - 184) * t);
+  const g = Math.round(255 - (255 - 39) * t);
+  const b = Math.round(255 - (255 - 32) * t);
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+// スキル名の表示: 10文字目から「…」で省略し、[general] 等の [] つき
+// 内部情報は落とす
+function skillDisplayName(s) {
+  const name = String(s.name ?? "").replace(/\[[^\]]*\]/g, "").trim();
+  return name.length > 9 ? `${name.slice(0, 9)}…` : name;
+}
+
+// スキルパネル（グラフ＋発動表）の状態: runner index -> {mode, center, skillKey}
+const panelState = new Map();
+
+function renderResult(result) {
+  lastResult = result;
+  const area = $("resultArea");
+  const rankCols = result.runners.length;
+  // 表示順: TEAM A → B → C → チームなし（モブ等）。同グループ内は出走順
+  const teamRank = (t) => (t === "A" ? 0 : t === "B" ? 1 : t === "C" ? 2 : 3);
+  const ordered = result.runners
+    .map((r, idx) => ({ r, idx }))
+    .sort((a, b) => teamRank(a.r.team) - teamRank(b.r.team) || a.idx - b.idx);
+  numByIndex = new Map(ordered.map((x, i) => [x.idx, i + 1]));
+
+  let html = `<h2>発走結果（番号を押すとスキル発動表が表示されます）</h2>`;
+  html += `<div class="note">結果（${result.trials}試行 / シード ${result.seed}）　未評価・未適用として記録された項目: ${result.unevaluated.length ? escapeHtml(result.unevaluated.join(", ")) : "なし"}</div>`;
+  let lastTeam = undefined;
+  for (const { r, idx } of ordered) {
+    const teamKey = r.team ?? "";
+    if (teamKey !== lastTeam) {
+      lastTeam = teamKey;
+      const heading = r.team ? `TEAM ${r.team}` : sim.format === "loh" ? "モブ" : "出走メンバー";
+      html += `<div class="team-band" ${r.team ? "" : 'style="background:#666"'}>${heading}</div>`;
+    }
+    const num = numByIndex.get(idx);
+    const rowMax = Math.max(0, ...r.rankCounts);
+    const cells = Array.from({ length: rankCols }, (_, i) => {
+      const n = r.rankCounts[i] ?? 0;
+      return `<div class="rc-cell" style="background:${rankCellColorRed(n, rowMax)}">${n}</div>`;
+    }).join("");
+    const st = r.staminaStats;
+    html +=
+      `<div class="runner-card"><div class="rc-flex">` +
+      `<button class="rc-num" data-rcnum="${idx}" title="スキル発動表を開く">${num}</button>` +
+      `<div class="rc-lines">` +
+      `<div><b>${escapeHtml(r.name)}</b></div>` +
+      `<div>勝率：${(r.winRate * 100).toFixed(2)}% ｜ 平均タイム：${r.avgFinishTimeSec != null ? r.avgFinishTimeSec.toFixed(2) + "S" : "-"}</div>` +
+      `<div>温存率：${st ? (st.staminaKeepRate * 100).toFixed(2) + "%" : "-"} ｜ 必要回復量：${st ? st.staminaKeepRecoveryPct.toFixed(2) + "%" : "-"}</div>` +
+      `<div class="rc-rank-label">${escapeHtml(r.name)}の着分布（1〜${rankCols}位）</div>` +
+      `<div class="rankband" style="grid-template-columns: repeat(${rankCols}, 1fr)">${cells}</div>` +
+      `</div></div>` +
+      `<div class="skill-panel" id="spanel-${idx}" style="display:none"></div></div>`;
+  }
+  area.innerHTML = html;
+
+  // リプレイの試行選択肢（四角番号表記）
+  const keycap = (n) => String(n).split("").map((d) => `${d}⃣`).join("");
+  $("replayTrialSel").innerHTML = result.trialRanks
+    .map((ranks, t) => {
+      const order = ranks.map((rank, idx) => ({ rank, idx })).sort((a, b) => a.rank - b.rank);
+      const top = order.slice(0, 3).map((x) => keycap(numByIndex.get(x.idx)));
+      return `<option value="${t}">第${t + 1}試行（1着：${top[0] ?? "-"} 2着：${top[1] ?? "-"} 3着：${top[2] ?? "-"}）</option>`;
+    })
+    .join("");
+  $("replayField").style.display = "";
+}
+
+$("resultArea").addEventListener("click", (ev) => {
+  const btn = ev.target.closest("button[data-rcnum]");
+  if (btn) {
+    const idx = Number(btn.dataset.rcnum);
+    const panel = $(`spanel-${idx}`);
+    const open = panel.style.display !== "none";
+    // 他のパネルは閉じて、押したものだけを開く
+    document.querySelectorAll(".skill-panel").forEach((p) => (p.style.display = "none"));
+    document.querySelectorAll(".rc-num").forEach((b) => b.classList.remove("open"));
+    if (!open) {
+      panel.style.display = "";
+      btn.classList.add("open");
+      renderSkillPanel(idx);
+    }
+    return;
+  }
+  const row = ev.target.closest("tr[data-skillkey]");
+  if (row) {
+    const idx = Number(row.dataset.runner);
+    const st = panelState.get(idx);
+    if (st) {
+      st.skillKey = st.skillKey === row.dataset.skillkey ? null : row.dataset.skillkey;
+      renderSkillPanel(idx);
+    }
+  }
+});
+
+$("resultArea").addEventListener("input", (ev) => {
+  const slider = ev.target.closest("input[data-graph-slider]");
+  if (!slider) return;
+  const idx = Number(slider.dataset.graphSlider);
+  const st = panelState.get(idx);
+  if (!st) return;
+  st.center = Number(slider.value);
+  drawPanelGraph(idx);
+});
+
+$("resultArea").addEventListener("click", (ev) => {
+  const modeBtn = ev.target.closest("button[data-graph-mode]");
+  if (modeBtn) {
+    const idx = Number(modeBtn.dataset.graphMode.split(":")[0]);
+    const st = panelState.get(idx);
+    if (st) {
+      st.mode = modeBtn.dataset.graphMode.split(":")[1];
+      renderSkillPanel(idx);
+    }
+    return;
+  }
+  const canvas = ev.target.closest("canvas[data-graph-canvas]");
+  if (canvas) {
+    const idx = Number(canvas.dataset.graphCanvas);
+    const st = panelState.get(idx);
+    if (!st) return;
+    const rect = canvas.getBoundingClientRect();
+    const padL = 34;
+    const plotW = rect.width - padL - 8;
+    const m = ((ev.clientX - rect.left - padL) / plotW) * lastDistanceM;
+    st.center = Math.max(0, Math.min(lastDistanceM, Math.round(m / 10) * 10));
+    const slider = document.querySelector(`input[data-graph-slider="${idx}"]`);
+    if (slider) slider.value = st.center;
+    drawPanelGraph(idx);
+  }
+});
+
+function panelRevenue(idx, st) {
+  const r = lastResult.runners[idx];
+  if (!st.skillKey) return totalRevenue(r.skills);
+  const s = r.skills.find((x) => x.key === st.skillKey);
+  return s?.revenue ?? null;
+}
+
+function renderSkillPanel(idx) {
+  const panel = $(`spanel-${idx}`);
+  const r = lastResult.runners[idx];
+  if (!panelState.has(idx)) {
+    panelState.set(idx, { mode: "window", center: Math.floor(lastDistanceM / 20) * 10, skillKey: null });
+  }
+  const st = panelState.get(idx);
+  const skills = sortSkillsForDisplay(r.skills);
+  const revenue = panelRevenue(idx, st);
+  const selSkill = st.skillKey ? r.skills.find((x) => x.key === st.skillKey) : null;
+
+  let html = "";
+  // ---- バ身収益グラフ ----
+  html += `<h3 style="margin-top:2px">バ身収益${selSkill ? `（${escapeHtml(selSkill.name)}）` : "（全スキル合計）"}</h3>`;
+  if (revenue) {
+    const legend = REV_CLASSES.map(
+      (c) => `<span><span class="sw" style="background:${c.color}"></span>${c.label}（n=${revenue.counts[c.key] ?? 0}）</span>`,
+    ).join("");
+    html +=
+      `<div class="graph-legend">${legend}</div>` +
+      `<div class="graph-wrap"><canvas data-graph-canvas="${idx}"></canvas></div>` +
+      `<input type="range" data-graph-slider="${idx}" min="0" max="${lastDistanceM}" step="10" value="${st.center}" style="width:100%">` +
+      `<div style="display:flex;gap:6px;margin:4px 0">` +
+      `<button class="small" data-graph-mode="${idx}:window" ${st.mode === "window" ? "disabled" : ""}>区間（バ身/50m）</button>` +
+      `<button class="small" data-graph-mode="${idx}:cumulative" ${st.mode === "cumulative" ? "disabled" : ""}>累積（バ身）</button>` +
+      (selSkill ? `<span class="note">スキル行をもう一度押すと全スキル合計へ戻ります</span>` : `<span class="note">スキル行を押すとそのスキルだけのグラフになります</span>`) +
+      `</div>` +
+      `<div class="graph-info" id="ginfo-${idx}"></div>` +
+      `<div class="note">速度系スキルの収益のみ（回復・デバフは含みません）。ブロック等で実際には進めなかった分も含む積分型の値です。着順別の線は勝敗との相関を示すもので、因果ではありません。</div>`;
+  } else if (selSkill) {
+    html += `<div class="note">${escapeHtml(selSkill.contribution?.label ?? "対象外")}のため、このスキルにはバ身収益グラフがありません。</div>`;
+  } else {
+    html += `<div class="note">積分型の対象スキルがありません。</div>`;
+  }
+
+  // ---- スキル発動表 ----
+  const lines = skills
+    .map((s) =>
+      s.disabled === lastResult.trials
+        ? `<tr><td class="name">${escapeHtml(skillDisplayName(s))}</td><td colspan="6">無効 ${s.disabled}回</td></tr>`
+        : `<tr class="skill-row ${st.skillKey === s.key ? "selected" : ""}" data-skillkey="${escapeHtml(s.key)}" data-runner="${idx}">` +
+          `<td class="name">${escapeHtml(skillDisplayName(s))}</td>` +
+          `<td>${s.activated + (s.forceActivated ?? 0)}</td>` +
+          `<td>${s.wisdomFail}</td><td>${s.conditionFail}</td>` +
+          `<td>${failRatePct(s, s.failRank1 ?? 0)}</td><td>${failRatePct(s, s.failRank23 ?? 0)}</td><td>${failRatePct(s, s.failRank4Plus ?? 0)}</td></tr>`,
+    )
+    .join("");
+  html +=
+    `<table><tr><th class="name">スキル名</th><th>発動</th>` +
+    `<th colspan="2">スキル不発数</th><th colspan="3">スキル不発率</th></tr>` +
+    `<tr><th></th><th></th><th>賢さ</th><th>条件</th><th>1着勝利</th><th>2〜3着</th><th>4着以下</th></tr>${lines}</table>` +
+    `<div class="note">不発率は、そのスキルの不発総数（賢さ不発＋条件不発）を分母とした着順区分別の割合です（3区分の合計が100%になります）。</div>`;
+  panel.innerHTML = html;
+  drawPanelGraph(idx);
+}
+
+function drawPanelGraph(idx) {
+  const panel = $(`spanel-${idx}`);
+  if (!panel || !lastResult) return;
+  const st = panelState.get(idx);
+  const canvas = panel.querySelector(`canvas[data-graph-canvas="${idx}"]`);
+  const info = $(`ginfo-${idx}`);
+  if (!st || !canvas) return;
+  const r = lastResult.runners[idx];
+  const revenue = panelRevenue(idx, st);
+  if (!revenue) return;
+  const data = buildSeries(revenue, lastDistanceM, st.mode);
+  drawGraph(canvas, data, { distanceM: lastDistanceM, cursor: st.center, mode: st.mode });
+  if (info) {
+    const ci = data.centers.indexOf(st.center);
+    const vals = REV_CLASSES.map((c) => {
+      const v = ci >= 0 ? data.series[c.key][ci] : null;
+      return `${c.label}: ${v == null ? "—" : v.toFixed(2)}`;
+    }).join(" ｜ ");
+    let extra = "";
+    if (!st.skillKey) {
+      const tops = contributorsAt(r.skills, st.center, 5);
+      if (tops.length) {
+        extra = `<br>寄与スキル上位（全体）: ${tops.map((t) => `${escapeHtml(t.name)} ${t.bodies.toFixed(2)}`).join(" / ")}`;
+      }
+    }
+    info.innerHTML =
+      st.mode === "cumulative"
+        ? `中心 ${st.center}m（0〜${Math.min(lastDistanceM, st.center + 25)}m の累積）<br>${vals}${extra}`
+        : `中心 ${st.center}m（${Math.max(0, st.center - 25)}〜${Math.min(lastDistanceM, st.center + 25)}m の窓）<br>${vals}${extra}`;
+  }
 }
 
 // ---------------------------------------------------------------------------
-// カスタム個体の一覧・メンバー表示
+// worker とのやり取り
+// ---------------------------------------------------------------------------
+worker.onmessage = (ev) => {
+  const msg = ev.data;
+  if (msg.type === "ready") {
+    $("simVersion").textContent = msg.simVersion;
+    courses = msg.courses;
+    presets = msg.presets;
+    catalog = msg.catalog;
+    candidatesCache = null;
+    // 既定値: 東京・芝2400m、全プリセットを順にスロットへ
+    const tokyo2400 = courses.find((c) => c.venue === "東京" && c.surface === "芝" && c.distanceM === 2400);
+    sim.courseRow = (tokyo2400 ?? courses[0])?.sourceRow ?? null;
+    presets.forEach((p, i) => {
+      if (i < 9) sim.slots[i] = { kind: "preset", name: p.presetName };
+    });
+    $("edBaseUma").innerHTML = catalog.umas
+      .map((u) => `<option value="${u.id}">${escapeHtml(u.umaName)}</option>`)
+      .join("");
+    renderTiles();
+    renderTilePicker();
+    renderSlots();
+    renderCustoms();
+    initTab2({
+      courses,
+      isActive: () => currentView === "tab2",
+      onRegisterSim: (custom) => {
+        custom.presetName = uniqueCustomName(custom.presetName);
+        const saved = { id: newId(), ...custom };
+        customs.push(saved);
+        saveCustoms();
+        renderCustoms();
+        // 最初の空き枠へセットする（LoH では6枠目まで）
+        const limit = sim.format === "loh" ? 6 : 9;
+        const free = sim.slots.findIndex((s, i) => !s && i < limit);
+        if (free >= 0) sim.slots[free] = { kind: "custom", id: saved.id };
+        renderSlots();
+        return saved.presetName;
+      },
+      onFactorRegistered: () => renderFactorList(),
+    });
+    $("runBtn").disabled = false;
+    $("status").textContent = "";
+    applyPendingSave();
+    return;
+  }
+  if (msg.type === "progress") {
+    $("runBtnLabel").textContent = `出走中…… ${msg.pct}%`;
+    return;
+  }
+  if (msg.type === "result") {
+    $("runBtn").disabled = false;
+    $("runBtnLabel").textContent = "この設定で発走！";
+    $("status").textContent = "完了";
+    panelState.clear();
+    renderResult(msg.result);
+    return;
+  }
+  if (msg.type === "trace") {
+    try {
+      sessionStorage.setItem("raceSiteTraceData", JSON.stringify(msg.data));
+    } catch (e) {
+      $("status").innerHTML = `<span class="error">リプレイ用データの保存に失敗しました: ${e.message}</span>`;
+      return;
+    }
+    $("status").textContent = "リプレイを開きます";
+    window.open("replay.html", "_blank");
+    return;
+  }
+  if (msg.type === "error") {
+    $("runBtn").disabled = false;
+    $("runBtnLabel").textContent = "この設定で発走！";
+    $("replayBtn").disabled = false;
+    $("status").innerHTML = `<span class="error">エラー: ${escapeHtml(msg.message)}</span>`;
+  }
+};
+
+$("runBtn").addEventListener("click", () => {
+  const members = selectedMembers();
+  if (members.length === 0) {
+    $("status").innerHTML = `<span class="error">出走メンバーを1人以上選択してください</span>`;
+    return;
+  }
+  const names = members.map((m) => m.preset ?? m.custom.presetName);
+  const dup = names.find((n, i) => names.indexOf(n) !== i);
+  if (dup) {
+    $("status").innerHTML = `<span class="error">同名の個体は同時に出走できません: ${escapeHtml(dup)}</span>`;
+    return;
+  }
+  const formatError = validateFormat(members);
+  if (formatError) {
+    $("status").innerHTML = `<span class="error">${escapeHtml(formatError)}</span>`;
+    return;
+  }
+  const settings = currentSettings();
+  lastRun = {
+    settings,
+    courseSourceRow: sim.courseRow,
+    members,
+    format: { kind: sim.format, mobStyle: $("mobStyleSel").value },
+  };
+  lastDistanceM = curCourse()?.distanceM ?? 2400;
+  $("runBtn").disabled = true;
+  $("runBtnLabel").textContent = "出走中…… 0%";
+  $("status").textContent = "";
+  $("resultArea").innerHTML = "";
+  $("replayField").style.display = "none";
+  worker.postMessage({ type: "run", ...lastRun });
+});
+
+$("replayBtn").addEventListener("click", () => {
+  if (!lastRun) return;
+  $("replayBtn").disabled = true;
+  $("status").textContent = "リプレイ用に再実行中…";
+  worker.postMessage({
+    type: "replay",
+    ...lastRun,
+    trial: Number($("replayTrialSel").value),
+  });
+  setTimeout(() => {
+    $("replayBtn").disabled = false;
+  }, 3000);
+});
+
+// ---------------------------------------------------------------------------
+// ビュー切り替え（4タブ＋プリセット登録ビュー）
+// ---------------------------------------------------------------------------
+const VIEW_TITLES = {
+  sim: "レース／シミュ",
+  tab2: "育成設計／サポート",
+  tab3: "因子設計／サマリ",
+  tab4: "",
+  preset: "ウマ娘プリセット登録",
+};
+let currentView = "sim";
+let tab2Activated = false;
+
+function showView(v) {
+  currentView = v;
+  $("viewSim").style.display = v === "sim" ? "" : "none";
+  $("viewTab2").style.display = v === "tab2" ? "" : "none";
+  $("viewTab3").style.display = v === "tab3" ? "" : "none";
+  $("viewTab4").style.display = v === "tab4" ? "" : "none";
+  $("viewPreset").style.display = v === "preset" ? "" : "none";
+  document.querySelectorAll("#tabFooter button").forEach((b) => {
+    b.classList.toggle("active", b.dataset.tab === v);
+  });
+  $("headerTabName").textContent = VIEW_TITLES[v] ?? "";
+  if (v === "tab2") {
+    if (!tab2Activated) {
+      tab2Activated = true;
+      activateTab2().catch((e) => {
+        $("t2Root").innerHTML = `<span class="error">タブ2用データの読み込みに失敗しました: ${escapeHtml(e.message)}</span>`;
+      });
+    }
+    refreshTab2Bar();
+  } else {
+    $("t2SpBar").style.display = "none";
+  }
+  if (v === "tab3") renderFactorList();
+  window.scrollTo({ top: 0 });
+}
+
+document.querySelectorAll("#tabFooter button").forEach((b) => {
+  b.addEventListener("click", () => showView(b.dataset.tab));
+});
+$("backToSimBtn").addEventListener("click", () => showView("sim"));
+
+// タブ3: 因子設計に登録された設計の一覧（タブ3本体は準備中）
+function renderFactorList() {
+  const box = $("factorList");
+  if (!box) return;
+  let arr = [];
+  try {
+    arr = JSON.parse(localStorage.getItem("vamosmeFactorDesignsV1") ?? "[]");
+    if (!Array.isArray(arr)) arr = [];
+  } catch {
+    arr = [];
+  }
+  if (!arr.length) {
+    box.innerHTML = `<div class="note">登録された設計はまだありません。</div>`;
+    return;
+  }
+  box.innerHTML = arr
+    .map(
+      (d, i) =>
+        `<div class="customRow"><strong>${escapeHtml(d.name)}</strong>（${escapeHtml(d.umaName)} / ${escapeHtml(d.style)} / スキル${(d.skills ?? []).length}件） ` +
+        `<button class="small" data-factor-del="${i}">削除</button></div>`,
+    )
+    .join("");
+}
+$("factorList")?.addEventListener("click", (ev) => {
+  const btn = ev.target.closest("button[data-factor-del]");
+  if (!btn) return;
+  let arr = [];
+  try {
+    arr = JSON.parse(localStorage.getItem("vamosmeFactorDesignsV1") ?? "[]");
+  } catch {
+    arr = [];
+  }
+  arr.splice(Number(btn.dataset.factorDel), 1);
+  localStorage.setItem("vamosmeFactorDesignsV1", JSON.stringify(arr));
+  renderFactorList();
+});
+
+// ---------------------------------------------------------------------------
+// セーブ（URL化）: 今開いているタブだけを1本のURLにまとめる
+// ---------------------------------------------------------------------------
+function simSaveData() {
+  return {
+    v: 1,
+    tab: "sim",
+    state: {
+      courseRow: sim.courseRow,
+      trackCondition: sim.trackCondition,
+      season: sim.season,
+      weather: sim.weather,
+      g1: sim.g1,
+      format: sim.format,
+      trials: sim.trials,
+      seed: Number($("seedInput").value) || 0,
+      mobStyle: $("mobStyleSel").value,
+      gates: sim.gates,
+      slots: sim.slots.map((s) => {
+        if (!s) return null;
+        if (s.kind === "preset") return { k: "p", name: s.name };
+        const c = customs.find((x) => x.id === s.id);
+        return c ? { k: "c", custom: toPresetForm(c) } : null;
+      }),
+    },
+  };
+}
+
+function applySimSaveData(data) {
+  const st = data?.state ?? {};
+  sim.courseRow = st.courseRow ?? sim.courseRow;
+  sim.trackCondition = st.trackCondition ?? sim.trackCondition;
+  sim.season = st.season ?? sim.season;
+  sim.weather = st.weather ?? sim.weather;
+  sim.g1 = !!st.g1;
+  sim.format = st.format ?? sim.format;
+  sim.trials = st.trials ?? sim.trials;
+  if (st.seed != null) $("seedInput").value = st.seed;
+  if (st.mobStyle) $("mobStyleSel").value = st.mobStyle;
+  if (Array.isArray(st.gates)) sim.gates = st.gates.slice(0, 9);
+  if (Array.isArray(st.slots)) {
+    sim.slots = st.slots.slice(0, 9).map((s) => {
+      if (!s) return null;
+      if (s.k === "p") return { kind: "preset", name: s.name };
+      if (s.k === "c" && s.custom) {
+        // 同名のカスタムがあれば再利用し、無ければ取り込む
+        const ex = customs.find((x) => x.presetName === s.custom.presetName);
+        if (ex) return { kind: "custom", id: ex.id };
+        const c = { id: newId(), ...normalizeImported(s.custom) };
+        c.presetName = uniqueCustomName(c.presetName);
+        customs.push(c);
+        return { kind: "custom", id: c.id };
+      }
+      return null;
+    });
+    while (sim.slots.length < 9) sim.slots.push(null);
+    saveCustoms();
+    renderCustoms();
+  }
+  renderTiles();
+  renderTilePicker();
+  renderSlots();
+}
+
+let pendingSave = null;
+async function applyPendingSave() {
+  const raw = saveUrlFromHash();
+  if (!raw) return;
+  try {
+    pendingSave = await decodeSave(raw);
+  } catch {
+    pendingSave = null;
+  }
+  if (!pendingSave) return;
+  const data = pendingSave;
+  pendingSave = null;
+  if (data.tab === "sim") {
+    applySimSaveData(data);
+    showView("sim");
+  } else if (data.tab === "tab2") {
+    showView("tab2");
+    await applyTab2SaveData(data);
+  } else if (data.tab === "preset" && Array.isArray(data.customs)) {
+    for (const c of data.customs) {
+      const norm = normalizeImported(c);
+      if (!customs.some((x) => x.presetName === norm.presetName)) {
+        customs.push({ id: newId(), ...norm });
+      }
+    }
+    saveCustoms();
+    renderCustoms();
+    showView("preset");
+  }
+  $("saveStatus").textContent = "セーブURLの内容を読み込みました";
+}
+
+$("saveBtn").addEventListener("click", async () => {
+  let payload = null;
+  if (currentView === "sim") payload = simSaveData();
+  else if (currentView === "tab2") payload = getTab2SaveData();
+  else if (currentView === "preset") {
+    payload = { v: 1, tab: "preset", customs: customs.map((c) => toPresetForm(c)) };
+  }
+  if (!payload) {
+    $("saveStatus").textContent = "このタブにはセーブする内容がまだありません";
+    return;
+  }
+  const url = await buildSaveUrl(payload);
+  history.replaceState(null, "", url);
+  const ok = await copyTextToClipboard(url);
+  $("saveStatus").textContent = ok
+    ? `セーブURLをコピーしました（${url.length}文字）。このURLを開くと、今のタブの内容が復元されます`
+    : `セーブURLをアドレスバーに反映しました（${url.length}文字）。アドレスバーのURLをコピーしてください`;
+});
+
+// ---------------------------------------------------------------------------
+// カスタム個体の一覧（プリセット登録ビュー）
 // ---------------------------------------------------------------------------
 function renderCustoms() {
   const list = $("customList");
@@ -231,27 +1003,6 @@ function renderCustoms() {
       })
       .join("");
   }
-  const mem = $("customMemberList");
-  if (customs.length === 0) {
-    mem.innerHTML = `<span class="note">保存済みのカスタム個体がここに並びます</span>`;
-  } else {
-    mem.innerHTML = customs
-      .map(
-        (c) =>
-          `<label style="display:inline-block;margin:2px 10px 2px 0">` +
-          `<input type="checkbox" value="${c.id}"> ${escapeHtml(c.presetName)}（${escapeHtml(c.umaName ?? "")} / ${escapeHtml(c.style ?? "")}）</label>` +
-          memberControlsHtml(`custom:${c.id}`),
-      )
-      .join("");
-  }
-}
-
-function escapeHtml(s) {
-  return String(s ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
 }
 
 // ---------------------------------------------------------------------------
@@ -357,7 +1108,6 @@ const CAT_LABEL = {
   scenarioEvolution: "シナリオ進化",
 };
 
-// 検索候補を { cat, key, name, meta, add } の形にそろえる
 function skillCandidates() {
   if (!catalog) return [];
   const out = [];
@@ -431,7 +1181,6 @@ function renderSkillResults() {
       );
     })
     .join("");
-  // 表示中の候補をボタンから引けるように保持する
   box._shown = matched.slice(0, 80);
 }
 
@@ -549,231 +1298,6 @@ function normalizeImported(c) {
 }
 
 // ---------------------------------------------------------------------------
-// 結果表示（第1段階から継続、第3段階で着順9列化・スタミナ列・
-// スキル並び替え・不発の着順別内訳を追加）
-// ---------------------------------------------------------------------------
-// スキルの表示順: カテゴリ順（本体固有 → 継承進化固有 → 継承固有 →
-// 一般＋進化）× カテゴリ内はID順。IDはスキルキーの2要素目
-// （unique:<育成ウマ娘ID>:... / <source>:<utoolsId>）から取る
-const SKILL_CAT_ORDER = {
-  mainUnique: 0,
-  inheritedEvolvedUnique: 1,
-  inheritedUnique: 2,
-  general: 3,
-  scenarioEvolution: 3,
-  umaEvolution: 3,
-};
-function skillOrderKey(s) {
-  const cat = SKILL_CAT_ORDER[s.kind] ?? 3;
-  const id = Number(String(s.key ?? "").split(":")[1]) || 0;
-  return [cat, id];
-}
-function sortSkillsForDisplay(skills) {
-  return skills
-    .map((s, idx) => ({ s, idx }))
-    .sort((x, y) => {
-      const [xc, xi] = skillOrderKey(x.s);
-      const [yc, yi] = skillOrderKey(y.s);
-      return xc - yc || xi - yi || x.idx - y.idx;
-    })
-    .map(({ s }) => s);
-}
-
-// 不発率（着順区分別）: 分母はそのスキルの不発総数（賢さ不発＋条件不発）。
-// 不発総数が0のスキルは「—」と表示する
-function failRatePct(s, count) {
-  const total = (s.wisdomFail ?? 0) + (s.conditionFail ?? 0);
-  if (!total) return "—";
-  return ((count / total) * 100).toFixed(1) + "%";
-}
-
-// 着順セルの背景色: その行の最大値を最も濃い黄色、0は白、中間は比例
-function rankCellColor(count, rowMax) {
-  if (!count || !rowMax) return "#ffffff";
-  const t = count / rowMax; // 0 < t <= 1
-  // 白 (255,255,255) → 濃い黄色 (255,193,7) を線形補間
-  const g = Math.round(255 - (255 - 193) * t);
-  const b = Math.round(255 - (255 - 7) * t);
-  return `rgb(255, ${g}, ${b})`;
-}
-
-function renderResult(result) {
-  const area = $("resultArea");
-  // 着順列は最低9列（1位〜9位）。出走数が9を超える場合はその数まで
-  const rankCols = Math.max(9, ...result.runners.map((r) => r.rankCounts.length));
-  const rankHead = Array.from({ length: rankCols }, (_, i) => `<th>${i + 1}位</th>`).join("");
-  const rows = result.runners
-    .map((r) => {
-      const rowMax = Math.max(0, ...r.rankCounts);
-      const cells = Array.from({ length: rankCols }, (_, i) => {
-        const n = r.rankCounts[i] ?? 0;
-        return `<td style="background:${rankCellColor(n, rowMax)}">${n}</td>`;
-      }).join("");
-      const st = r.staminaStats;
-      return (
-        `<tr><td class="name">${escapeHtml(r.name)}${r.team ? `（チーム ${escapeHtml(r.team)}）` : ""}</td>` +
-        `<td>${(r.winRate * 100).toFixed(1)}%（${r.wins}勝）</td>` +
-        `<td>${r.avgRank.toFixed(2)}</td>` +
-        `<td>${r.avgFinishTimeSec != null ? r.avgFinishTimeSec.toFixed(2) + "s" : "-"}</td>` +
-        cells +
-        `<td>${st ? st.avgConsumptionPct.toFixed(1) + "%" : "-"}</td>` +
-        `<td>${st ? (st.staminaKeepRate * 100).toFixed(1) + "%" : "-"}</td>` +
-        `<td>${st ? (st.hpDepletedRate * 100).toFixed(1) + "%" : "-"}</td>` +
-        `<td>${st ? st.staminaKeepRecoveryPct.toFixed(1) + "%" : "-"}</td></tr>`
-      );
-    })
-    .join("");
-  const skillSections = result.runners
-    .map((r) => {
-      const lines = sortSkillsForDisplay(r.skills)
-        .map((s) =>
-          s.disabled === result.trials
-            ? `<tr><td class="name">${escapeHtml(s.name)}</td><td colspan="8">無効 ${s.disabled}回</td></tr>`
-            : `<tr><td class="name">${escapeHtml(s.name)} [${escapeHtml(s.kind)}]</td>` +
-              `<td>${s.activated}</td><td>${s.wisdomFail}</td><td>${s.conditionFail}</td>` +
-              `<td>${failRatePct(s, s.failRank1 ?? 0)}</td><td>${failRatePct(s, s.failRank23 ?? 0)}</td><td>${failRatePct(s, s.failRank4Plus ?? 0)}</td>` +
-              `<td>${s.forceActivated}</td><td>${s.totalActivations}</td></tr>`,
-        )
-        .join("");
-      return (
-        `<h3>${escapeHtml(r.name)}</h3><table><tr><th class="name">スキル</th><th>発動</th>` +
-        `<th>賢さ不発</th><th>条件不発</th><th>1着勝利：不発率</th><th>2〜3着：不発率</th><th>4着以下：不発率</th><th>強制発動</th><th>総発動回数</th></tr>${lines}</table>`
-      );
-    })
-    .join("");
-  area.innerHTML =
-    `<h2>結果（${result.trials}試行 / シード ${result.seed}）</h2>` +
-    `<table><tr><th class="name">個体</th><th>勝率</th><th>平均着順</th><th>平均タイム</th>${rankHead}<th>平均スタミナ消費</th><th>持久力温存突入率</th><th>HP切れ率</th><th>必要回復量</th></tr>${rows}</table>` +
-    `<div class="note">平均スタミナ消費: 試行ごとに (初期HP − ゴール時HP) ÷ 初期HP を計算し平均した正味の消費割合（回復スキルで回復した分は差し引かれます）。持久力温存突入率: 中盤（セクション11〜15）で持久力温存に1回以上突入した試行の割合です。温存は、残りHPが「中盤の残り＋終盤をフルスパートで走り切るのに必要な量 ×1.035〜1.04」を下回ると判定され、温存中は位置取り調整（中盤の加速イベント）が止まります（RACE-005、umasim ベースの推定仕様）。HP切れ率: ゴール時のHPが0だった試行の割合です。必要回復量: 温存に突入した試行について、初回突入時点で不足していたHP量を初期HP比（%）で表し、全試行の最大値を取ったものです。その量の回復が突入判定時点までにあれば、全試行で温存を回避できた計算になります（温存が一度も発生しなかった個体は 0%）。回復スキルの効果量も初期HP比（%）なので、そのまま比べられます。着順列の背景色は行ごとの最大値を最も濃い黄色としたグラデーションです。</div>` +
-    `<div class="note">未評価・未適用として記録された項目: ${result.unevaluated.length ? escapeHtml(result.unevaluated.join(", ")) : "なし"}</div>` +
-    `<h2>スキル発動集計</h2>${skillSections}`;
-  $("replayTrialSel").innerHTML = Array.from({ length: result.trials }, (_, i) =>
-    `<option value="${i}">試行 ${i + 1}</option>`,
-  ).join("");
-  $("replayField").style.display = "";
-}
-
-// ---------------------------------------------------------------------------
-// worker とのやり取り
-// ---------------------------------------------------------------------------
-worker.onmessage = (ev) => {
-  const msg = ev.data;
-  if (msg.type === "ready") {
-    $("simVersion").textContent = msg.simVersion;
-    courses = msg.courses;
-    catalog = msg.catalog;
-    candidatesCache = null;
-    const venues = [...new Set(courses.map((c) => c.venue))];
-    $("venueSel").innerHTML = venues.map((v) => `<option>${escapeHtml(v)}</option>`).join("");
-    $("venueSel").value = venues.includes("東京") ? "東京" : venues[0];
-    refreshCourses();
-    const tokyo2400 = courses.find(
-      (c) => c.venue === "東京" && c.surface === "芝" && c.distanceM === 2400,
-    );
-    if (tokyo2400) $("courseSel").value = String(tokyo2400.sourceRow);
-    refreshRotation();
-    $("presetList").innerHTML = msg.presets
-      .map(
-        (p) =>
-          `<label><input type="checkbox" value="${escapeHtml(p.presetName)}" checked> ${escapeHtml(p.presetName)}（${escapeHtml(p.umaName)} / ${escapeHtml(p.style)}）</label>` +
-          memberControlsHtml(`preset:${p.presetName}`),
-      )
-      .join("");
-    $("edBaseUma").innerHTML = catalog.umas
-      .map((u) => `<option value="${u.id}">${escapeHtml(u.umaName)}</option>`)
-      .join("");
-    renderCustoms();
-    refreshFormat();
-    $("runBtn").disabled = false;
-    $("status").textContent = "";
-    return;
-  }
-  if (msg.type === "result") {
-    $("runBtn").disabled = false;
-    $("status").textContent = "完了";
-    renderResult(msg.result);
-    return;
-  }
-  if (msg.type === "trace") {
-    try {
-      sessionStorage.setItem("raceSiteTraceData", JSON.stringify(msg.data));
-    } catch (e) {
-      $("status").innerHTML = `<span class="error">リプレイ用データの保存に失敗しました: ${e.message}</span>`;
-      return;
-    }
-    $("status").textContent = "リプレイを開きます";
-    window.open("replay.html", "_blank");
-    return;
-  }
-  if (msg.type === "error") {
-    $("runBtn").disabled = false;
-    $("replayBtn").disabled = false;
-    $("status").innerHTML = `<span class="error">エラー: ${escapeHtml(msg.message)}</span>`;
-  }
-};
-
-// ---------------------------------------------------------------------------
-// タブ切り替え（シミュレーション / ウマ娘プリセット登録）
-// ---------------------------------------------------------------------------
-function showTab(which) {
-  const sim = which === "sim";
-  $("tabSim").style.display = sim ? "" : "none";
-  $("tabPreset").style.display = sim ? "none" : "";
-  $("tabBtnSim").classList.toggle("active", sim);
-  $("tabBtnPreset").classList.toggle("active", !sim);
-}
-$("tabBtnSim").addEventListener("click", () => showTab("sim"));
-$("tabBtnPreset").addEventListener("click", () => showTab("preset"));
-
-$("venueSel").addEventListener("change", refreshCourses);
-$("courseSel").addEventListener("change", refreshRotation);
-
-$("formatSel").addEventListener("change", refreshFormat);
-
-$("runBtn").addEventListener("click", () => {
-  const members = selectedMembers();
-  if (members.length === 0) {
-    $("status").innerHTML = `<span class="error">出走メンバーを1人以上選択してください</span>`;
-    return;
-  }
-  const names = members.map((m) => m.preset ?? m.custom.presetName);
-  const dup = names.find((n, i) => names.indexOf(n) !== i);
-  if (dup) {
-    $("status").innerHTML = `<span class="error">同名の個体は同時に出走できません: ${escapeHtml(dup)}</span>`;
-    return;
-  }
-  const formatError = validateFormat(members);
-  if (formatError) {
-    $("status").innerHTML = `<span class="error">${escapeHtml(formatError)}</span>`;
-    return;
-  }
-  const settings = currentSettings();
-  lastRun = {
-    settings,
-    courseSourceRow: Number($("courseSel").value),
-    members,
-    format: currentFormat(),
-  };
-  $("runBtn").disabled = true;
-  $("status").textContent = `実行中…（${settings.trials}試行）`;
-  $("resultArea").innerHTML = "";
-  $("replayField").style.display = "none";
-  worker.postMessage({ type: "run", ...lastRun });
-});
-
-$("replayBtn").addEventListener("click", () => {
-  if (!lastRun) return;
-  $("replayBtn").disabled = true;
-  $("status").textContent = "リプレイ用に再実行中…";
-  worker.postMessage({
-    type: "replay",
-    ...lastRun,
-    trial: Number($("replayTrialSel").value),
-  });
-  setTimeout(() => { $("replayBtn").disabled = false; }, 3000);
-});
-
-// ---------------------------------------------------------------------------
 // カスタム個体の管理イベント
 // ---------------------------------------------------------------------------
 $("newCustomBtn").addEventListener("click", () => openEditor(null));
@@ -792,6 +1316,7 @@ $("customList").addEventListener("click", (ev) => {
     customs.push(copy);
     saveCustoms();
     renderCustoms();
+    renderSlots();
   }
   if (act === "export") {
     $("ioText").value = exportText(c);
@@ -803,6 +1328,7 @@ $("customList").addEventListener("click", (ev) => {
     if (editingId === c.id) closeEditor();
     saveCustoms();
     renderCustoms();
+    renderSlots();
   }
 });
 
@@ -828,7 +1354,6 @@ $("saveCustomBtn").addEventListener("click", () => {
     if (editingId) {
       const idx = customs.findIndex((c) => c.id === editingId);
       if (idx < 0) throw new Error("編集対象の個体が見つかりません");
-      // 他の個体と名前が重なる場合は連番を付ける
       const clash = customs.some((c) => c.id !== editingId && c.presetName === data.presetName);
       if (clash) data.presetName = uniqueCustomName(data.presetName);
       customs[idx] = { id: editingId, ...data };
@@ -838,8 +1363,8 @@ $("saveCustomBtn").addEventListener("click", () => {
     }
     saveCustoms();
     renderCustoms();
+    renderSlots();
     closeEditor();
-    $("status").textContent = `カスタム個体「${data.presetName}」を保存しました`;
     $("customStatus").textContent = `「${data.presetName}」を保存しました`;
   } catch (e) {
     $("editorError").textContent = e.message;
@@ -866,6 +1391,7 @@ $("importBtn").addEventListener("click", () => {
     }
     saveCustoms();
     renderCustoms();
+    renderSlots();
     $("ioStatus").textContent = `${arr.length}件のカスタム個体を読み込みました`;
   } catch (e) {
     $("ioStatus").innerHTML = `<span class="error">読み込みに失敗しました: ${escapeHtml(e.message)}</span>`;
@@ -873,7 +1399,7 @@ $("importBtn").addEventListener("click", () => {
 });
 
 // ---------------------------------------------------------------------------
-// スキル一括登録（ウマ娘プリセット登録タブ）
+// スキル一括登録（プリセット登録ビュー）
 // ---------------------------------------------------------------------------
 let bulkEntries = [];
 let bulkDuplicates = 0;
@@ -884,7 +1410,6 @@ const BULK_KIND_LABEL = {
 };
 
 function bulkRecompute() {
-  // 整理済みをいったん採用へ戻してから再計算する（「戻す」指定は保持）
   for (const e of bulkEntries) {
     if (e.status === "organized") {
       e.status = "adopted";
@@ -963,7 +1488,6 @@ function renderBulkPreview() {
   area.innerHTML = html;
 }
 
-// 要確認行の手動割り当て用: 名前の一部で候補を探す
 function bulkSearchOptions(query) {
   if (!catalog || !query) return [];
   const out = [];
@@ -1092,6 +1616,7 @@ $("bulkRegisterBtn").addEventListener("click", () => {
   customs.push(custom);
   saveCustoms();
   renderCustoms();
+  renderSlots();
   const unresolvedCount = bulkEntries.filter((e) => e.status === "unresolved").length;
   $("bulkStatus").textContent =
     `カスタム個体「${name}」を作成しました（スキル${adoptedCount}件）` +
@@ -1099,6 +1624,8 @@ $("bulkRegisterBtn").addEventListener("click", () => {
   openEditor(custom);
 });
 
+// ---------------------------------------------------------------------------
+// 初期化
+// ---------------------------------------------------------------------------
 renderCustoms();
-$("status").textContent = "データを読み込み中…";
 worker.postMessage({ type: "init" });

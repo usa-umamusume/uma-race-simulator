@@ -315,9 +315,21 @@ self.onmessage = async (ev) => {
     await init();
     if (msg.type === "run") {
       const { course, setup, runners } = buildConfig(msg);
+      let lastPct = -1;
       const result = runTrials(
         { course, setup, runners },
-        { trials: msg.settings.trials, seed: msg.settings.seed },
+        {
+          trials: msg.settings.trials,
+          seed: msg.settings.seed,
+          // 進捗は発走ボタンの表示用。5% 刻みで通知する
+          onProgress: (done, total) => {
+            const pct = Math.floor((done / total) * 100);
+            if (pct >= lastPct + 5 || done === total) {
+              lastPct = pct;
+              self.postMessage({ type: "progress", pct });
+            }
+          },
+        },
       );
       self.postMessage({ type: "result", result });
       return;

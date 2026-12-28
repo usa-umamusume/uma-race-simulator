@@ -3,42 +3,172 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>レースシミュレーター（HTMLサイト・第6段階）</title>
+<title>Vamos-me!（バモスメ）</title>
 <style>
-  body { font-family: sans-serif; margin: 16px; color: #222; }
-  h1 { font-size: 20px; margin: 0 0 4px; }
+  * { box-sizing: border-box; }
+  body { font-family: sans-serif; margin: 0; color: #222; background: #F6F6F6; }
+  main { padding: 60px 10px 84px; max-width: 780px; margin: 0 auto; }
+  h2 { font-size: 16px; margin: 16px 0 8px; }
   h3 { margin: 14px 0 6px; font-size: 15px; }
-  .sub { color: #666; font-size: 13px; margin-bottom: 12px; }
-  .tabbar { display: flex; gap: 6px; border-bottom: 2px solid #ccc; margin-bottom: 14px; }
-  .tabbar button { font-size: 15px; padding: 7px 18px; border: 1px solid #ccc; border-bottom: none; border-radius: 8px 8px 0 0; background: #f0f0f0; color: #555; }
-  .tabbar button.active { background: #fff; color: #222; font-weight: bold; border-color: #ccc; box-shadow: 0 2px 0 #fff; }
-  fieldset { margin-bottom: 14px; border: 1px solid #ccc; border-radius: 6px; }
-  legend { font-weight: bold; padding: 0 6px; }
-  label { margin-right: 12px; font-size: 14px; }
-  select, input[type="number"], input[type="text"] { font-size: 14px; padding: 2px 4px; }
-  .presets label { display: inline-block; margin: 2px 10px 2px 0; }
   button { font-size: 14px; padding: 5px 14px; cursor: pointer; }
-  button.big { font-size: 15px; padding: 6px 18px; }
   button:disabled { opacity: .5; cursor: default; }
   button.small { font-size: 12px; padding: 2px 8px; }
-  #status { margin: 10px 0; font-size: 14px; color: #555; }
-  table { border-collapse: collapse; margin: 8px 0 16px; }
-  th, td { border: 1px solid #bbb; padding: 3px 8px; font-size: 13px; text-align: right; }
-  th { background: #f0f0f0; }
-  td.name, th.name { text-align: left; }
+  select, input[type="number"], input[type="text"] { font-size: 14px; padding: 3px 5px; }
+  .note { font-size: 12px; color: #666; line-height: 1.5; }
   .error { color: #b91c1c; white-space: pre-wrap; }
-  .note { font-size: 12px; color: #666; }
+
+  /* ヘッダー（固定・赤地） */
+  #appHeader { position: fixed; top: 0; left: 0; right: 0; height: 50px; z-index: 60;
+    background: #B82720; color: #fff; display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+  #appHeader .h-title { font-size: 21px; font-weight: bold; white-space: nowrap; }
+  #appHeader .h-tabname { flex: 1; text-align: center; font-size: 13px; opacity: .95; }
+  #saveBtn { background: transparent; color: #fff; border: 1.5px solid #fff; border-radius: 6px;
+    font-size: 13px; padding: 5px 12px; white-space: nowrap; }
+
+  /* フッター（固定・4タブ） */
+  #tabFooter { position: fixed; bottom: 0; left: 0; right: 0; height: 58px; z-index: 60;
+    background: #fff; border-top: 1px solid #ccc; display: flex; }
+  #tabFooter button { flex: 1; background: none; border: none; border-top: 3px solid transparent;
+    color: #666; font-size: 13px; padding: 4px 2px; line-height: 1.25; }
+  #tabFooter button span { display: block; }
+  #tabFooter button.active { color: #B82720; border-top-color: #B82720; font-weight: bold; }
+
+  .panel { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+  .panel h2 { margin-top: 2px; }
+
+  /* 基本設定タイル（平行四辺形 3×3） */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .tile { background: #EAF6EE; border: 1.5px solid #28A959; border-radius: 4px;
+    transform: skewX(-8deg); padding: 7px 6px; min-height: 54px; color: #14532d; }
+  .tile > * { display: block; transform: skewX(8deg); }
+  .tile .t-label { font-size: 11px; color: #3f7d55; }
+  .tile .t-value { font-size: 14px; font-weight: bold; margin-top: 2px; line-height: 1.3; }
+  .tile.open { background: #cdeeda; }
+  .tile-picker { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tile-picker .chip { border: 1.5px solid #28A959; background: #fff; color: #14532d;
+    border-radius: 999px; padding: 5px 12px; font-size: 13px; }
+  .tile-picker .chip.selected { background: #28A959; color: #fff; font-weight: bold; }
+  .tile-picker .tp-label { font-size: 12px; color: #666; width: 100%; }
+
+  /* 出走スロット */
+  .team-band { background: #1E7D3A; color: #fff; font-weight: bold; padding: 4px 10px;
+    border-radius: 4px; margin: 10px 0 6px; font-size: 14px; }
+  .slot { position: relative; background: #fff; border: 1px solid #ccc; border-radius: 6px;
+    padding: 8px 8px 8px 46px; margin-bottom: 6px; min-height: 58px; }
+  .num-badge { position: absolute; left: 8px; top: 50%; transform: translateY(-50%);
+    background: #fff; border: 2px solid #B82720; color: #B82720; font-weight: bold;
+    font-size: 16px; min-width: 30px; text-align: center; padding: 3px 0; border-radius: 3px; }
+  .slot-main { display: block; width: 100%; text-align: left; background: none; border: none;
+    font-size: 15px; font-weight: bold; padding: 2px 0; color: #222; }
+  .slot-main.empty { color: #999; font-weight: normal; }
+  .slot-sub { font-size: 12px; color: #666; }
+  .slot-gate { margin-top: 4px; font-size: 12px; }
+  .mob-slot { position: relative; background: #f0f0f0; border: 1px dashed #aaa; border-radius: 6px;
+    padding: 8px 8px 8px 46px; margin-bottom: 6px; min-height: 44px; color: #555; font-size: 14px; }
+  .mob-slot .num-badge { border-color: #888; color: #666; }
+
+  /* 発走まわり */
+  .run-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 12px 0; }
+  .start-btn { background: #B82720; color: #fff; border: none; font-size: 17px; font-weight: bold;
+    padding: 14px 52px 14px 22px;
+    clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 0 100%); }
+  .start-btn:disabled { opacity: .6; }
+  #status { margin: 8px 0; font-size: 14px; color: #555; }
+
+  /* 発走結果カード */
+  .runner-card { background: #EDF6EF; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+  .runner-card .rc-flex { display: flex; gap: 10px; align-items: stretch; }
+  .rc-num { align-self: center; background: #fff; border: 2px solid #B82720; color: #B82720;
+    font-weight: bold; font-size: 18px; min-width: 44px; height: 44px; border-radius: 4px; }
+  .rc-num.open { background: #B82720; color: #fff; }
+  .rc-lines { flex: 1; font-size: 14px; line-height: 1.55; min-width: 0; }
+  .rc-rank-label { font-size: 12px; color: #555; margin-top: 4px; }
+  .rankband { display: grid; gap: 1px; margin-top: 2px; }
+  .rankband .rc-cell { text-align: center; font-size: 11px; padding: 2px 0; border-radius: 2px;
+    border: 1px solid #e3e3e3; }
+  .skill-panel { margin-top: 10px; background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 8px; }
+  .skill-panel table { border-collapse: collapse; margin: 6px 0; width: 100%; }
+  .skill-panel th, .skill-panel td { border: 1px solid #bbb; padding: 3px 5px; font-size: 12px; text-align: right; }
+  .skill-panel th { background: #f0f0f0; text-align: center; }
+  .skill-panel td.name, .skill-panel th.name { text-align: left; }
+  .skill-panel tr.skill-row { cursor: pointer; }
+  .skill-panel tr.skill-row.selected { background: #fdecea; }
+  .graph-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; margin: 4px 0; }
+  .graph-legend .sw { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 4px; }
+  .graph-info { font-size: 12px; background: #F6F6F6; border-radius: 4px; padding: 6px 8px; line-height: 1.6; }
+  .graph-wrap canvas { width: 100%; display: block; }
+  .replay-btn { background: #B82720; color: #fff; border: none; border-radius: 6px;
+    font-size: 15px; font-weight: bold; padding: 9px 20px; }
+
+  /* モーダル（プリセット選択窓） */
+  .modal-back { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 80;
+    display: flex; align-items: flex-start; justify-content: center; }
+  .modal-sheet { background: #fff; width: min(560px, 94vw); max-height: 82vh; overflow-y: auto;
+    margin-top: 6vh; border-radius: 10px; padding: 14px; }
+  .modal-sheet h3 { margin-top: 4px; }
+  .pick-row { display: block; width: 100%; text-align: left; background: #fff; border: 1px solid #ccc;
+    border-radius: 6px; padding: 8px 10px; margin-bottom: 6px; font-size: 14px; }
+  .pick-row.selected { border-color: #B82720; background: #fdf1f0; font-weight: bold; }
+
+  /* タブ2（育成設計） */
+  .t2-form label { display: block; font-size: 13px; color: #444; margin-bottom: 8px; }
+  .t2-form label > select, .t2-form label > input { width: 100%; margin-top: 2px; }
+  .t2-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .t2-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 10px; }
+  .t2-grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 8px; }
+  .policy-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .policy-row label { border: 1.5px solid #28A959; border-radius: 999px; padding: 6px 14px;
+    font-size: 14px; background: #fff; cursor: pointer; }
+  .policy-row label.on { background: #28A959; color: #fff; font-weight: bold; }
+  .policy-row input { display: none; }
+  .gold-picks { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 8px; }
+  .gold-picks button { font-size: 12px; border: 1px solid #c9a227; background: #fffbe8;
+    border-radius: 999px; padding: 3px 10px; }
+  .gold-picks button.selected { background: #f3d34a; font-weight: bold; }
+  .gold-picks button:disabled { opacity: .45; }
+  .listup-btn { background: #1E7D3A; color: #fff; border: none; border-radius: 6px;
+    font-size: 16px; font-weight: bold; padding: 12px 22px; width: 100%; }
+  .evo-row { font-size: 13px; margin-bottom: 8px; line-height: 2; }
+  .evo-row button { font-size: 12px; border: 1.5px solid #d63384; background: #fff;
+    color: #a01257; border-radius: 999px; padding: 3px 10px; margin-right: 4px; }
+  .evo-row button.selected { background: #f8d7e8; font-weight: bold; }
+  .t2-skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .t2-card { position: relative; border: 1.5px solid #bbb; border-radius: 6px; padding: 5px 6px 6px;
+    background: #fff; cursor: pointer; min-height: 86px; }
+  .t2-card .c-label { font-size: 10px; color: #555; }
+  .t2-card .c-sp { position: absolute; top: 4px; right: 5px; font-size: 10px; font-weight: bold;
+    background: #eee; border-radius: 3px; padding: 1px 5px; }
+  .t2-card .c-name { font-size: 12.5px; font-weight: bold; margin: 12px 0 3px; line-height: 1.3; }
+  .t2-card .c-eff { font-size: 10.5px; color: #555; line-height: 1.35; }
+  .t2-card.thick { border: 3px solid #1E7D3A; }
+  .t2-card.off { background: #dcdcdc; color: #777; }
+  .t2-card.off .c-name { color: #777; }
+  .t2-card.inh-parent { background: #e2f3e5; }
+  .t2-card.inh-gfather { background: #e3ecfa; }
+  .t2-card.inh-gmother { background: #fae3e3; }
+  .t2-card.evo { background: #fbe9f3; }
+  .t2-card.gold { background: #fff6d8; }
+  .t2-card.off.inh-parent, .t2-card.off.inh-gfather, .t2-card.off.inh-gmother,
+  .t2-card.off.evo, .t2-card.off.gold { background: #dcdcdc; }
+  #t2SpBar { position: fixed; left: 0; right: 0; bottom: 58px; z-index: 55;
+    background: #1E7D3A; color: #fff; text-align: center; font-size: 14px;
+    padding: 8px 6px; display: none; }
+  #t2SpBar b { font-size: 16px; }
+
+  /* プリセット登録ビュー（従来機能） */
+  fieldset { margin-bottom: 14px; border: 1px solid #ccc; border-radius: 6px; background: #fff; }
+  legend { font-weight: bold; padding: 0 6px; }
   .customRow { margin: 4px 0; font-size: 14px; }
   .formGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px 16px; margin: 8px 0; }
-  .formGrid label { display: block; margin: 0; }
-  .formGrid select, .formGrid input { width: 100%; box-sizing: border-box; margin-top: 2px; }
+  .formGrid label { display: block; margin: 0; font-size: 14px; }
+  .formGrid select, .formGrid input { width: 100%; margin-top: 2px; }
   #skillResults { max-height: 260px; overflow-y: auto; border: 1px solid #ddd; padding: 6px; margin-top: 6px; }
   #skillResults .row { display: flex; align-items: center; gap: 8px; padding: 2px 0; font-size: 13px; border-bottom: 1px dotted #eee; }
   #skillResults .row .meta { color: #666; font-size: 12px; }
   #skillResults .row button { margin-left: auto; }
   .selSkill { display: inline-block; margin: 2px 6px 2px 0; padding: 2px 4px 2px 8px; background: #eef4ff; border: 1px solid #b9cdf5; border-radius: 10px; font-size: 13px; }
   .selSkill button { border: none; background: none; font-size: 13px; padding: 0 4px; color: #b91c1c; }
-  textarea { width: 100%; box-sizing: border-box; font-size: 12px; font-family: monospace; }
+  textarea { width: 100%; font-size: 12px; font-family: monospace; }
   .bulkRow { padding: 3px 6px; font-size: 13px; border-bottom: 1px dotted #eee; }
   .bulkRow .kind { color: #666; font-size: 12px; margin-right: 6px; }
   .bulkRow.organized { color: #999; background: #f7f7f7; }
@@ -51,100 +181,100 @@
   .bulkSearchResults button { font-size: 12px; padding: 1px 8px; margin: 2px 4px 2px 0; }
   footer.site-note { margin-top: 28px; padding-top: 8px; border-top: 1px solid #ddd; font-size: 11px; color: #888; line-height: 1.6; }
   footer.site-note .note-title { font-weight: bold; }
+
+  /* PC向けレスポンシブ（暫定）: 横幅を活かして部品を横に展開する */
+  @media (min-width: 1000px) {
+    main { max-width: 1180px; }
+    #slotGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 14px; align-items: start; }
+    #slotGrid.loh { grid-template-columns: repeat(2, 1fr); }
+    .result-teams { display: grid; grid-template-columns: 1fr; gap: 0; }
+    .t2-skill-grid { grid-template-columns: repeat(6, 1fr); }
+    .graph-wrap canvas { max-width: 640px; }
+  }
 </style>
 </head>
 <body>
-<h1>レースシミュレーター</h1>
-<div class="sub">sim <span id="simVersion">読み込み中…</span> / ブラウザ内でエンジンを実行します（第6段階: レース形式・チーム編成・枠番希望・中盤温存の正式定義）</div>
+<header id="appHeader">
+  <div class="h-title">Vamos-me!</div>
+  <div class="h-tabname" id="headerTabName">レース／シミュ</div>
+  <button id="saveBtn">セーブ</button>
+</header>
 
-<div class="tabbar">
-  <button id="tabBtnSim" class="active">シミュレーション</button>
-  <button id="tabBtnPreset">ウマ娘プリセット登録</button>
-</div>
+<main>
+<div id="saveStatus" class="note" style="min-height:1em"></div>
 
-<div id="tabSim">
-<fieldset>
-  <legend>レース設定</legend>
-  <label>レース場
-    <select id="venueSel"></select>
-  </label>
-  <label>コース
-    <select id="courseSel"></select>
-  </label>
-  <span id="rotationLabel" style="font-size:14px;"></span>
-  <br><br>
-  <label>馬場状態
-    <select id="trackConditionSel">
-      <option value="firm">良</option>
-      <option value="good">稍重</option>
-      <option value="soft">重</option>
-      <option value="heavy">不良</option>
-    </select>
-  </label>
-  <label>季節
-    <select id="seasonSel">
-      <option>春</option><option>夏</option><option>秋</option><option selected>冬</option>
-    </select>
-  </label>
-  <label>天候
-    <select id="weatherSel">
-      <option selected>晴れ</option><option>曇り</option><option>雨</option><option>雪</option>
-    </select>
-  </label>
-  <label>試行回数
-    <input type="number" id="trialsInput" value="80" min="1" max="2000" style="width:80px">
-  </label>
-  <label>シード
-    <input type="number" id="seedInput" value="20261223" style="width:120px">
-  </label>
-  <label><input type="checkbox" id="g1Check"> G1レース</label>
-  <br><br>
-  <label>レース形式
-    <select id="formatSel">
-      <option value="champions" selected>チャンミ（9頭立て）</option>
-      <option value="loh">LoH（12頭立て）</option>
-      <option value="free">自由（頭数制限なし）</option>
-    </select>
-  </label>
-  <span id="mobSettings" style="display:none">
-    <label>モブの脚質
-      <select id="mobStyleSel">
-        <option value="ランダム" selected>ランダム（試行ごとに抽選）</option>
-        <option value="逃げ">逃げ</option>
-        <option value="先行">先行</option>
-        <option value="差し">差し</option>
-        <option value="追込">追込</option>
-      </select>
+<!-- ================= タブ1: レース／シミュ ================= -->
+<div id="viewSim">
+  <div class="sub note">sim <span id="simVersion">読み込み中…</span> / ブラウザ内でエンジンを実行します</div>
+
+  <section class="panel">
+    <h2>基本設定</h2>
+    <div class="tiles" id="tiles"></div>
+    <div class="tile-picker" id="tilePicker" style="display:none"></div>
+  </section>
+
+  <section class="panel">
+    <h2>出走ウマ娘</h2>
+    <div id="slotGrid"></div>
+    <div id="mobSettings" style="display:none">
+      <label style="font-size:14px">モブの脚質
+        <select id="mobStyleSel">
+          <option value="ランダム" selected>ランダム（試行ごとに抽選）</option>
+          <option value="逃げ">逃げ</option>
+          <option value="先行">先行</option>
+          <option value="差し">差し</option>
+          <option value="追込">追込</option>
+        </select>
+      </label>
+    </div>
+    <div class="note">枠をタップすると、プリセット／カスタム登録個体から選べます。チームは行（TEAM A／B／C）で決まります。デバフは同じチームの味方には当たらず、チーム対象スキルは同じチームにだけ届きます。枠番希望が競合した場合は希望者の中でランダムに割り当てます（内枠は1〜3番、外枠はチャンミ7〜9番・LoH 7〜12番の範囲から）。</div>
+  </section>
+
+  <div class="run-row">
+    <label style="font-size:14px">シード値
+      <input type="number" id="seedInput" value="20261223" style="width:130px">
     </label>
-  </span>
-  <div class="note" id="formatNote"></div>
-</fieldset>
+    <button id="runBtn" class="start-btn" disabled><span id="runBtnLabel">この設定で発走！</span></button>
+  </div>
+  <div id="status">データを読み込み中…</div>
 
-<fieldset class="presets">
-  <legend>出走メンバー</legend>
-  <h3>プリセット</h3>
-  <div id="presetList">読み込み中…</div>
-  <h3>カスタム個体</h3>
-  <div id="customMemberList"><span class="note">保存済みのカスタム個体がここに並びます</span></div>
-  <div class="note">プリセットとカスタム個体は混ぜて編成できます。同名の個体は同時に出走できません。カスタム個体の作成・編集は「ウマ娘プリセット登録」タブで行います。各メンバーの横でチーム（A／B／C、LoH は A／B まで）と枠番希望（ランダム／内枠／外枠）を指定できます。デバフは同じチームの味方には当たらず、チーム対象スキルは同じチームにだけ届きます。枠番希望が競合した場合は希望者の中でランダムに割り当てます（内枠は1〜3番、外枠はチャンミ7〜9番・LoH 7〜12番の範囲から）。</div>
-</fieldset>
+  <div id="resultArea"></div>
 
-<button id="runBtn" class="big" disabled>実行</button>
-<span id="status"></span>
-
-<div id="resultArea"></div>
-
-<fieldset id="replayField" style="display:none">
-  <legend>リプレイ</legend>
-  <label>試行
-    <select id="replayTrialSel"></select>
-  </label>
-  <button id="replayBtn">この試行をリプレイ表示</button>
-  <div class="note">同じ設定・シードでその試行だけを再実行し、既存の展開図ビューアで開きます。</div>
-</fieldset>
+  <section id="replayField" class="panel" style="display:none">
+    <h2>リプレイ</h2>
+    <label style="font-size:14px">試行選択
+      <select id="replayTrialSel"></select>
+    </label>
+    <button id="replayBtn" class="replay-btn">リプレイを見る</button>
+    <div class="note">同じ設定・シードでその試行だけを再実行し、展開図ビューアを別ページで開きます。</div>
+  </section>
 </div>
 
-<div id="tabPreset" style="display:none">
+<!-- ================= タブ2: 育成設計／サポート ================= -->
+<div id="viewTab2" style="display:none">
+  <div id="t2Root"><span class="note">データを読み込み中…</span></div>
+</div>
+
+<!-- ================= タブ3: 因子設計／サマリ ================= -->
+<div id="viewTab3" style="display:none">
+  <section class="panel">
+    <h2>因子設計／サマリ</h2>
+    <p class="note">このタブは準備中です。タブ2（育成設計）で「因子設計に登録」した設計はブラウザ内に保存され、タブ3の設計が固まり次第ここへ展開できるようにしてあります。</p>
+    <div id="factorList"></div>
+  </section>
+</div>
+
+<!-- ================= タブ4: 空白 ================= -->
+<div id="viewTab4" style="display:none">
+  <section class="panel">
+    <h2>準備中</h2>
+    <p class="note">このタブはまだ使用していません。</p>
+  </section>
+</div>
+
+<!-- ================= プリセット登録（従来機能の置き場所） ================= -->
+<div id="viewPreset" style="display:none">
+  <p><button id="backToSimBtn" class="small">← レース／シミュへ戻る</button></p>
 <fieldset>
   <legend>カスタム個体の管理</legend>
   <div id="customList"><span class="note">読み込み中…</span></div>
@@ -240,6 +370,27 @@
   <div>本サイトはウマ娘 プリティーダービーの非公式ファンサイトです。Cygamesおよび関連各社による提供・監修・公認を受けていません。ゲーム内の名称・画像などの権利は各権利者に帰属します。</div>
   <div>各種情報は最新でない可能性があります</div>
 </footer>
+</main>
+
+<div id="t2SpBar"></div>
+
+<footer id="tabFooter">
+  <button data-tab="sim" class="active"><span>レース</span><span>シミュ</span></button>
+  <button data-tab="tab2"><span>育成設計</span><span>サポート</span></button>
+  <button data-tab="tab3"><span>因子設計</span><span>サマリ</span></button>
+  <button data-tab="tab4"><span>　</span><span>　</span></button>
+</footer>
+
+<div id="slotModal" class="modal-back" style="display:none">
+  <div class="modal-sheet">
+    <h3 id="slotModalTitle">出走ウマ娘を選択</h3>
+    <div id="slotModalList"></div>
+    <p>
+      <button id="slotModalManage">カスタム個体を管理・新規登録</button>
+      <button id="slotModalClose">閉じる</button>
+    </p>
+  </div>
+</div>
 
 <script type="module" src="app.mjs"></script>
 </body>
