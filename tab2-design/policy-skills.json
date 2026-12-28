@@ -1,0 +1,1746 @@
+{
+ "description": "育成方針ごとの追加スキル。ace=チャンミ・LoH（エース相当）, collaborator=協力者, skillTest=技能試験。",
+ "source": "育成方針db（2026-12-28取得）",
+ "counts": {
+  "ace": 53,
+  "collaborator": 60,
+  "skillTest": 134
+ },
+ "data": {
+  "ace": [
+   {
+    "name": "アオハル点火・速",
+    "ref": {
+     "source": "general",
+     "utoolsId": "210012"
+    }
+   },
+   {
+    "name": "前だけ見据えて",
+    "ref": {
+     "source": "general",
+     "utoolsId": "210082"
+    }
+   },
+   {
+    "name": "レースの真髄・速",
+    "ref": {
+     "source": "general",
+     "utoolsId": "210091"
+    }
+   },
+   {
+    "name": "レースの真髄・体",
+    "ref": {
+     "source": "general",
+     "utoolsId": "210101"
+    }
+   },
+   {
+    "name": "レースの真髄・力",
+    "ref": {
+     "source": "general",
+     "utoolsId": "210111"
+    }
+   },
+   {
+    "name": "レースの真髄・賢",
+    "ref": {
+     "source": "general",
+     "utoolsId": "210131"
+    }
+   },
+   {
+    "name": "陽の加護",
+    "ref": {
+     "source": "general",
+     "utoolsId": "210262"
+    }
+   },
+   {
+    "name": "地の加護",
+    "ref": {
+     "source": "general",
+     "utoolsId": "210282"
+    }
+   },
+   {
+    "name": "想いを背負って",
+    "ref": {
+     "source": "general",
+     "utoolsId": "210292"
+    }
+   },
+   {
+    "name": "時代を変える者",
+    "ref": {
+     "source": "general",
+     "utoolsId": "210352"
+    }
+   },
+   {
+    "name": "本気で休んで、もう一度",
+    "ref": {
+     "source": "general",
+     "utoolsId": "210372"
+    }
+   },
+   {
+    "name": "アメリカンドリーム",
+    "ref": {
+     "source": "general",
+     "utoolsId": "210382"
+    }
+   },
+   {
+    "name": "恩返し、召し上がれ",
+    "ref": {
+     "source": "general",
+     "utoolsId": "210392"
+    }
+   },
+   {
+    "name": "彼方の呼び声",
+    "ref": {
+     "source": "general",
+     "utoolsId": "210402"
+    }
+   },
+   {
+    "name": "外枠得意○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200262"
+    }
+   },
+   {
+    "name": "おひとり様○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200272"
+    }
+   },
+   {
+    "name": "伏兵○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200302"
+    }
+   },
+   {
+    "name": "コーナー巧者○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200332"
+    }
+   },
+   {
+    "name": "コーナー回復○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200352"
+    }
+   },
+   {
+    "name": "直線巧者",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200362"
+    }
+   },
+   {
+    "name": "直線回復",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200382"
+    }
+   },
+   {
+    "name": "ポジションセンス",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200452"
+    }
+   },
+   {
+    "name": "ペースアップ",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200462"
+    }
+   },
+   {
+    "name": "垂れウマ回避",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200492"
+    }
+   },
+   {
+    "name": "末脚",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200512"
+    }
+   },
+   {
+    "name": "逃げためらい",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200851"
+    }
+   },
+   {
+    "name": "先行ためらい",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200881"
+    }
+   },
+   {
+    "name": "差しためらい",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200911"
+    }
+   },
+   {
+    "name": "追込ためらい",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200941"
+    }
+   },
+   {
+    "name": "登山家",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201581"
+    }
+   },
+   {
+    "name": "ウマ好み",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201591"
+    }
+   },
+   {
+    "name": "地固め",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201601"
+    }
+   },
+   {
+    "name": "尻尾上がり",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201611"
+    }
+   },
+   {
+    "name": "シンパシー",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201631"
+    }
+   },
+   {
+    "name": "一匹狼",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201641"
+    }
+   },
+   {
+    "name": "スリップストリーム",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201651"
+    }
+   },
+   {
+    "name": "遊びはおしまいっ！",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201661"
+    }
+   },
+   {
+    "name": "あやしげな作戦",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202032"
+    }
+   },
+   {
+    "name": "下り坂巧者",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202172"
+    }
+   },
+   {
+    "name": "快速",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202552"
+    }
+   },
+   {
+    "name": "中盤巧者",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202792"
+    }
+   },
+   {
+    "name": "序盤巧者",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202802"
+    }
+   },
+   {
+    "name": "素直な一歩",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203032"
+    }
+   },
+   {
+    "name": "端緒",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203242"
+    }
+   },
+   {
+    "name": "一歩ずつ前へ",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203362"
+    }
+   },
+   {
+    "name": "比類なき",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203502"
+    }
+   },
+   {
+    "name": "心惹かれて",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203852"
+    }
+   },
+   {
+    "name": "気持ちを乗せて",
+    "ref": {
+     "source": "general",
+     "utoolsId": "204072"
+    }
+   },
+   {
+    "name": "勝負を懸けて",
+    "ref": {
+     "source": "general",
+     "utoolsId": "204122"
+    }
+   },
+   {
+    "name": "巨歩",
+    "ref": {
+     "source": "general",
+     "utoolsId": "204182"
+    }
+   },
+   {
+    "name": "連綿",
+    "ref": {
+     "source": "general",
+     "utoolsId": "204622"
+    }
+   },
+   {
+    "name": "主導権",
+    "ref": {
+     "source": "general",
+     "utoolsId": "204752"
+    }
+   },
+   {
+    "name": "弧を描いて",
+    "ref": {
+     "source": "general",
+     "utoolsId": "204812"
+    }
+   }
+  ],
+  "collaborator": [
+   {
+    "name": "束縛",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201152"
+    }
+   },
+   {
+    "name": "独占力",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201151"
+    }
+   },
+   {
+    "name": "ささやき",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201162"
+    }
+   },
+   {
+    "name": "魅惑のささやき",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201161"
+    }
+   },
+   {
+    "name": "展開窺い",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200692"
+    }
+   },
+   {
+    "name": "慧眼",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200691"
+    }
+   },
+   {
+    "name": "威風堂々",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202541"
+    }
+   },
+   {
+    "name": "プレッシャー",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202542"
+    }
+   },
+   {
+    "name": "スタミナイーター",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201222"
+    }
+   },
+   {
+    "name": "スタミナグリード",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201221"
+    }
+   },
+   {
+    "name": "逃げためらい",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200851"
+    }
+   },
+   {
+    "name": "先行ためらい",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200881"
+    }
+   },
+   {
+    "name": "差しためらい",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200911"
+    }
+   },
+   {
+    "name": "追込ためらい",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200941"
+    }
+   },
+   {
+    "name": "逃げけん制",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200831"
+    }
+   },
+   {
+    "name": "先行けん制",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200861"
+    }
+   },
+   {
+    "name": "差しけん制",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200891"
+    }
+   },
+   {
+    "name": "追込けん制",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200921"
+    }
+   },
+   {
+    "name": "逃げ焦り",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200841"
+    }
+   },
+   {
+    "name": "先行焦り",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200871"
+    }
+   },
+   {
+    "name": "差し焦り",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200901"
+    }
+   },
+   {
+    "name": "追込焦り",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200931"
+    }
+   },
+   {
+    "name": "逃げ駆け引き",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200791"
+    }
+   },
+   {
+    "name": "先行駆け引き",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200801"
+    }
+   },
+   {
+    "name": "差し駆け引き",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200811"
+    }
+   },
+   {
+    "name": "追込駆け引き",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200821"
+    }
+   },
+   {
+    "name": "トリック（前）",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200771"
+    }
+   },
+   {
+    "name": "トリック（後）",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200781"
+    }
+   },
+   {
+    "name": "鋭い眼光",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201442"
+    }
+   },
+   {
+    "name": "リスタート",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201302"
+    }
+   },
+   {
+    "name": "まなざし",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201512"
+    }
+   },
+   {
+    "name": "スピードイーター",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201082"
+    }
+   },
+   {
+    "name": "切り崩し",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202912"
+    }
+   },
+   {
+    "name": "鬼気迫って",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202942"
+    }
+   },
+   {
+    "name": "伏兵○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200302"
+    }
+   },
+   {
+    "name": "ポジションセンス",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200452"
+    }
+   },
+   {
+    "name": "先駆け",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200532"
+    }
+   },
+   {
+    "name": "逃げのコツ○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201522"
+    }
+   },
+   {
+    "name": "先行のコツ○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201532"
+    }
+   },
+   {
+    "name": "差しのコツ○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201542"
+    }
+   },
+   {
+    "name": "追込のコツ○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201552"
+    }
+   },
+   {
+    "name": "地固め",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201601"
+    }
+   },
+   {
+    "name": "シンパシー",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201631"
+    }
+   },
+   {
+    "name": "一匹狼",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201641"
+    }
+   },
+   {
+    "name": "ナイター○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202232"
+    }
+   },
+   {
+    "name": "小回り○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202242"
+    }
+   },
+   {
+    "name": "交流重賞○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202252"
+    }
+   },
+   {
+    "name": "踏み込み上手",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202332"
+    }
+   },
+   {
+    "name": "泥遊び○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202343"
+    }
+   },
+   {
+    "name": "一番乗り",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202692"
+    }
+   },
+   {
+    "name": "探求心",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202702"
+    }
+   },
+   {
+    "name": "精神力",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203812"
+    }
+   },
+   {
+    "name": "勝負勘",
+    "ref": {
+     "source": "general",
+     "utoolsId": "204562"
+    }
+   },
+   {
+    "name": "自制心",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202161"
+    }
+   },
+   {
+    "name": "自信家",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202652"
+    }
+   },
+   {
+    "name": "天才肌",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203952"
+    }
+   },
+   {
+    "name": "あふれる活力",
+    "ref": {
+     "source": "general",
+     "utoolsId": "204142"
+    }
+   },
+   {
+    "name": "戦略家",
+    "ref": {
+     "source": "general",
+     "utoolsId": "204202"
+    }
+   },
+   {
+    "name": "遊び心",
+    "ref": {
+     "source": "general",
+     "utoolsId": "204792"
+    }
+   },
+   {
+    "name": "レースの真髄・心",
+    "ref": {
+     "source": "general",
+     "utoolsId": "210141"
+    }
+   }
+  ],
+  "skillTest": [
+   {
+    "name": "右回り○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200012"
+    }
+   },
+   {
+    "name": "左回り○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200022"
+    }
+   },
+   {
+    "name": "東京レース場○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200032"
+    }
+   },
+   {
+    "name": "中山レース場○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200042"
+    }
+   },
+   {
+    "name": "阪神レース場○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200052"
+    }
+   },
+   {
+    "name": "京都レース場○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200062"
+    }
+   },
+   {
+    "name": "中京レース場○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200072"
+    }
+   },
+   {
+    "name": "札幌レース場○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200082"
+    }
+   },
+   {
+    "name": "函館レース場○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200092"
+    }
+   },
+   {
+    "name": "福島レース場○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200102"
+    }
+   },
+   {
+    "name": "新潟レース場○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200112"
+    }
+   },
+   {
+    "name": "小倉レース場○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200122"
+    }
+   },
+   {
+    "name": "根幹距離○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200132"
+    }
+   },
+   {
+    "name": "非根幹距離○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200142"
+    }
+   },
+   {
+    "name": "良バ場○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200152"
+    }
+   },
+   {
+    "name": "道悪○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200162"
+    }
+   },
+   {
+    "name": "春ウマ娘○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200172"
+    }
+   },
+   {
+    "name": "夏ウマ娘○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200182"
+    }
+   },
+   {
+    "name": "秋ウマ娘○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200192"
+    }
+   },
+   {
+    "name": "冬ウマ娘○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200202"
+    }
+   },
+   {
+    "name": "晴れの日○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200212"
+    }
+   },
+   {
+    "name": "曇りの日○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200222"
+    }
+   },
+   {
+    "name": "雨の日○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200232"
+    }
+   },
+   {
+    "name": "雪の日○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200242"
+    }
+   },
+   {
+    "name": "内枠得意○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200252"
+    }
+   },
+   {
+    "name": "外枠得意○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200262"
+    }
+   },
+   {
+    "name": "おひとり様○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200272"
+    }
+   },
+   {
+    "name": "対抗意識○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200282"
+    }
+   },
+   {
+    "name": "徹底マーク○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200292"
+    }
+   },
+   {
+    "name": "伏兵○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200302"
+    }
+   },
+   {
+    "name": "ポジションセンス",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200452"
+    }
+   },
+   {
+    "name": "臨機応変",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200502"
+    }
+   },
+   {
+    "name": "先駆け",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200532"
+    }
+   },
+   {
+    "name": "トリック（前）",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200771"
+    }
+   },
+   {
+    "name": "トリック（後）",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200781"
+    }
+   },
+   {
+    "name": "逃げ駆け引き",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200791"
+    }
+   },
+   {
+    "name": "先行駆け引き",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200801"
+    }
+   },
+   {
+    "name": "差し駆け引き",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200811"
+    }
+   },
+   {
+    "name": "追込駆け引き",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200821"
+    }
+   },
+   {
+    "name": "逃げけん制",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200831"
+    }
+   },
+   {
+    "name": "逃げ焦り",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200841"
+    }
+   },
+   {
+    "name": "逃げためらい",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200851"
+    }
+   },
+   {
+    "name": "先行けん制",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200861"
+    }
+   },
+   {
+    "name": "先行焦り",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200871"
+    }
+   },
+   {
+    "name": "先行ためらい",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200881"
+    }
+   },
+   {
+    "name": "差しけん制",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200891"
+    }
+   },
+   {
+    "name": "差し焦り",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200901"
+    }
+   },
+   {
+    "name": "差しためらい",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200911"
+    }
+   },
+   {
+    "name": "追込けん制",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200921"
+    }
+   },
+   {
+    "name": "追込焦り",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200931"
+    }
+   },
+   {
+    "name": "追込ためらい",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200941"
+    }
+   },
+   {
+    "name": "大井レース場○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200952"
+    }
+   },
+   {
+    "name": "短距離直線○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200962"
+    }
+   },
+   {
+    "name": "短距離コーナー○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200972"
+    }
+   },
+   {
+    "name": "仕掛け準備",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201002"
+    }
+   },
+   {
+    "name": "マイル直線○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201032"
+    }
+   },
+   {
+    "name": "マイルコーナー○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201042"
+    }
+   },
+   {
+    "name": "負けん気",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201072"
+    }
+   },
+   {
+    "name": "中距離直線○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201102"
+    }
+   },
+   {
+    "name": "中距離コーナー○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201112"
+    }
+   },
+   {
+    "name": "ホークアイ",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201122"
+    }
+   },
+   {
+    "name": "イナズマステップ",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201132"
+    }
+   },
+   {
+    "name": "長距離直線○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201172"
+    }
+   },
+   {
+    "name": "長距離コーナー○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201182"
+    }
+   },
+   {
+    "name": "目くらまし",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201232"
+    }
+   },
+   {
+    "name": "逃げ直線○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201242"
+    }
+   },
+   {
+    "name": "逃げコーナー○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201252"
+    }
+   },
+   {
+    "name": "危険回避",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201262"
+    }
+   },
+   {
+    "name": "リスタート",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201302"
+    }
+   },
+   {
+    "name": "先行直線○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201312"
+    }
+   },
+   {
+    "name": "先行コーナー○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201322"
+    }
+   },
+   {
+    "name": "巧みなステップ",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201332"
+    }
+   },
+   {
+    "name": "直滑降",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201342"
+    }
+   },
+   {
+    "name": "まき直し",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201362"
+    }
+   },
+   {
+    "name": "かく乱",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201372"
+    }
+   },
+   {
+    "name": "差し直線○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201382"
+    }
+   },
+   {
+    "name": "差しコーナー○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201392"
+    }
+   },
+   {
+    "name": "がんばり屋",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201402"
+    }
+   },
+   {
+    "name": "十万バリキ",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201412"
+    }
+   },
+   {
+    "name": "読解力",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201432"
+    }
+   },
+   {
+    "name": "追込直線○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201452"
+    }
+   },
+   {
+    "name": "追込コーナー○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201462"
+    }
+   },
+   {
+    "name": "お見通し",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201472"
+    }
+   },
+   {
+    "name": "策士",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201502"
+    }
+   },
+   {
+    "name": "逃げのコツ○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201522"
+    }
+   },
+   {
+    "name": "先行のコツ○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201532"
+    }
+   },
+   {
+    "name": "差しのコツ○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201542"
+    }
+   },
+   {
+    "name": "追込のコツ○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201552"
+    }
+   },
+   {
+    "name": "ラッキーセブン",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201562"
+    }
+   },
+   {
+    "name": "地固め",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201601"
+    }
+   },
+   {
+    "name": "尻尾上がり",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201611"
+    }
+   },
+   {
+    "name": "ふり絞り",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201621"
+    }
+   },
+   {
+    "name": "シンパシー",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201631"
+    }
+   },
+   {
+    "name": "一匹狼",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201641"
+    }
+   },
+   {
+    "name": "前列狙い",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201682"
+    }
+   },
+   {
+    "name": "あやしげな作戦",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202032"
+    }
+   },
+   {
+    "name": "川崎レース場○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202202"
+    }
+   },
+   {
+    "name": "船橋レース場○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202212"
+    }
+   },
+   {
+    "name": "盛岡レース場○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202222"
+    }
+   },
+   {
+    "name": "ナイター○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202232"
+    }
+   },
+   {
+    "name": "小回り○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202242"
+    }
+   },
+   {
+    "name": "交流重賞○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202252"
+    }
+   },
+   {
+    "name": "踏み込み上手",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202332"
+    }
+   },
+   {
+    "name": "泥遊び○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202343"
+    }
+   },
+   {
+    "name": "土煙",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202352"
+    }
+   },
+   {
+    "name": "一番乗り",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202692"
+    }
+   },
+   {
+    "name": "探求心",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202702"
+    }
+   },
+   {
+    "name": "ロンシャンレース場○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202732"
+    }
+   },
+   {
+    "name": "急発進",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202862"
+    }
+   },
+   {
+    "name": "直線コース○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "202992"
+    }
+   },
+   {
+    "name": "瞬発力",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203012"
+    }
+   },
+   {
+    "name": "風切り",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203022"
+    }
+   },
+   {
+    "name": "無二",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203061"
+    }
+   },
+   {
+    "name": "無三",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203071"
+    }
+   },
+   {
+    "name": "ダート直線○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203093"
+    }
+   },
+   {
+    "name": "ダートコーナー○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203103"
+    }
+   },
+   {
+    "name": "熱狂的",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203302"
+    }
+   },
+   {
+    "name": "光差す方へ",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203312"
+    }
+   },
+   {
+    "name": "駆け降り",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203322"
+    }
+   },
+   {
+    "name": "登竜門",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203532"
+    }
+   },
+   {
+    "name": "影を追って",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203752"
+    }
+   },
+   {
+    "name": "精神力",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203812"
+    }
+   },
+   {
+    "name": "弾ける足取り",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203872"
+    }
+   },
+   {
+    "name": "急降下",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203902"
+    }
+   },
+   {
+    "name": "華麗な足取り",
+    "ref": {
+     "source": "general",
+     "utoolsId": "204042"
+    }
+   },
+   {
+    "name": "余勢を駆って",
+    "ref": {
+     "source": "general",
+     "utoolsId": "204082"
+    }
+   },
+   {
+    "name": "サンタアニタパークレース場○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "204233"
+    }
+   },
+   {
+    "name": "デルマーレース場○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "204243"
+    }
+   },
+   {
+    "name": "実直な走り",
+    "ref": {
+     "source": "general",
+     "utoolsId": "204332"
+    }
+   },
+   {
+    "name": "ポイントマン",
+    "ref": {
+     "source": "general",
+     "utoolsId": "204492"
+    }
+   },
+   {
+    "name": "勝負勘",
+    "ref": {
+     "source": "general",
+     "utoolsId": "204562"
+    }
+   },
+   {
+    "name": "閃脚気鋭・序",
+    "ref": {
+     "source": "general",
+     "utoolsId": "204943"
+    }
+   },
+   {
+    "name": "芝直線○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "209907"
+    }
+   },
+   {
+    "name": "芝コーナー○",
+    "ref": {
+     "source": "general",
+     "utoolsId": "209909"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,889 @@
+{
+ "description": "コンディション条件（季節｜天候｜バ場状態）ごとのパッシブスキル6件。",
+ "source": "コンディションDB（2026-12-28取得）",
+ "count": 18,
+ "data": {
+  "春｜晴｜良": {
+   "season": "春",
+   "weather": "晴",
+   "ground": "良",
+   "skills": [
+    {
+     "name": "春ウマ娘○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200172"
+     }
+    },
+    {
+     "name": "春ウマ娘◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200171"
+     }
+    },
+    {
+     "name": "晴れの日○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200212"
+     }
+    },
+    {
+     "name": "晴れの日◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200211"
+     }
+    },
+    {
+     "name": "良バ場○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200152"
+     }
+    },
+    {
+     "name": "良バ場◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200151"
+     }
+    }
+   ]
+  },
+  "夏｜晴｜良": {
+   "season": "夏",
+   "weather": "晴",
+   "ground": "良",
+   "skills": [
+    {
+     "name": "夏ウマ娘○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200182"
+     }
+    },
+    {
+     "name": "夏ウマ娘◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200181"
+     }
+    },
+    {
+     "name": "晴れの日○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200212"
+     }
+    },
+    {
+     "name": "晴れの日◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200211"
+     }
+    },
+    {
+     "name": "良バ場○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200152"
+     }
+    },
+    {
+     "name": "良バ場◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200151"
+     }
+    }
+   ]
+  },
+  "秋｜晴｜良": {
+   "season": "秋",
+   "weather": "晴",
+   "ground": "良",
+   "skills": [
+    {
+     "name": "秋ウマ娘○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200192"
+     }
+    },
+    {
+     "name": "秋ウマ娘◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200191"
+     }
+    },
+    {
+     "name": "晴れの日○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200212"
+     }
+    },
+    {
+     "name": "晴れの日◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200211"
+     }
+    },
+    {
+     "name": "良バ場○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200152"
+     }
+    },
+    {
+     "name": "良バ場◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200151"
+     }
+    }
+   ]
+  },
+  "冬｜晴｜良": {
+   "season": "冬",
+   "weather": "晴",
+   "ground": "良",
+   "skills": [
+    {
+     "name": "冬ウマ娘○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200202"
+     }
+    },
+    {
+     "name": "冬ウマ娘◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200201"
+     }
+    },
+    {
+     "name": "晴れの日○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200212"
+     }
+    },
+    {
+     "name": "晴れの日◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200211"
+     }
+    },
+    {
+     "name": "良バ場○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200152"
+     }
+    },
+    {
+     "name": "良バ場◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200151"
+     }
+    }
+   ]
+  },
+  "秋｜晴｜重": {
+   "season": "秋",
+   "weather": "晴",
+   "ground": "重",
+   "skills": [
+    {
+     "name": "秋ウマ娘○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200192"
+     }
+    },
+    {
+     "name": "秋ウマ娘◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200191"
+     }
+    },
+    {
+     "name": "晴れの日○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200212"
+     }
+    },
+    {
+     "name": "晴れの日◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200211"
+     }
+    },
+    {
+     "name": "道悪○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200162"
+     }
+    },
+    {
+     "name": "道悪◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200161"
+     }
+    }
+   ]
+  },
+  "春｜曇｜良": {
+   "season": "春",
+   "weather": "曇",
+   "ground": "良",
+   "skills": [
+    {
+     "name": "春ウマ娘○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200172"
+     }
+    },
+    {
+     "name": "春ウマ娘◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200171"
+     }
+    },
+    {
+     "name": "曇りの日○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200222"
+     }
+    },
+    {
+     "name": "曇りの日◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200221"
+     }
+    },
+    {
+     "name": "良バ場○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200152"
+     }
+    },
+    {
+     "name": "良バ場◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200151"
+     }
+    }
+   ]
+  },
+  "夏｜曇｜良": {
+   "season": "夏",
+   "weather": "曇",
+   "ground": "良",
+   "skills": [
+    {
+     "name": "夏ウマ娘○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200182"
+     }
+    },
+    {
+     "name": "夏ウマ娘◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200181"
+     }
+    },
+    {
+     "name": "曇りの日○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200222"
+     }
+    },
+    {
+     "name": "曇りの日◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200221"
+     }
+    },
+    {
+     "name": "良バ場○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200152"
+     }
+    },
+    {
+     "name": "良バ場◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200151"
+     }
+    }
+   ]
+  },
+  "秋｜曇｜良": {
+   "season": "秋",
+   "weather": "曇",
+   "ground": "良",
+   "skills": [
+    {
+     "name": "秋ウマ娘○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200192"
+     }
+    },
+    {
+     "name": "秋ウマ娘◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200191"
+     }
+    },
+    {
+     "name": "曇りの日○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200222"
+     }
+    },
+    {
+     "name": "曇りの日◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200221"
+     }
+    },
+    {
+     "name": "良バ場○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200152"
+     }
+    },
+    {
+     "name": "良バ場◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200151"
+     }
+    }
+   ]
+  },
+  "冬｜曇｜良": {
+   "season": "冬",
+   "weather": "曇",
+   "ground": "良",
+   "skills": [
+    {
+     "name": "冬ウマ娘○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200202"
+     }
+    },
+    {
+     "name": "冬ウマ娘◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200201"
+     }
+    },
+    {
+     "name": "曇りの日○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200222"
+     }
+    },
+    {
+     "name": "曇りの日◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200221"
+     }
+    },
+    {
+     "name": "良バ場○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200152"
+     }
+    },
+    {
+     "name": "良バ場◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200151"
+     }
+    }
+   ]
+  },
+  "春｜曇｜悪": {
+   "season": "春",
+   "weather": "曇",
+   "ground": "悪",
+   "skills": [
+    {
+     "name": "春ウマ娘○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200172"
+     }
+    },
+    {
+     "name": "春ウマ娘◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200171"
+     }
+    },
+    {
+     "name": "曇りの日○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200222"
+     }
+    },
+    {
+     "name": "曇りの日◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200221"
+     }
+    },
+    {
+     "name": "道悪○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200162"
+     }
+    },
+    {
+     "name": "道悪◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200161"
+     }
+    }
+   ]
+  },
+  "夏｜曇｜悪": {
+   "season": "夏",
+   "weather": "曇",
+   "ground": "悪",
+   "skills": [
+    {
+     "name": "夏ウマ娘○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200182"
+     }
+    },
+    {
+     "name": "夏ウマ娘◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200181"
+     }
+    },
+    {
+     "name": "曇りの日○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200222"
+     }
+    },
+    {
+     "name": "曇りの日◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200221"
+     }
+    },
+    {
+     "name": "道悪○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200162"
+     }
+    },
+    {
+     "name": "道悪◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200161"
+     }
+    }
+   ]
+  },
+  "秋｜曇｜悪": {
+   "season": "秋",
+   "weather": "曇",
+   "ground": "悪",
+   "skills": [
+    {
+     "name": "秋ウマ娘○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200192"
+     }
+    },
+    {
+     "name": "秋ウマ娘◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200191"
+     }
+    },
+    {
+     "name": "曇りの日○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200222"
+     }
+    },
+    {
+     "name": "曇りの日◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200221"
+     }
+    },
+    {
+     "name": "道悪○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200162"
+     }
+    },
+    {
+     "name": "道悪◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200161"
+     }
+    }
+   ]
+  },
+  "冬｜曇｜悪": {
+   "season": "冬",
+   "weather": "曇",
+   "ground": "悪",
+   "skills": [
+    {
+     "name": "冬ウマ娘○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200202"
+     }
+    },
+    {
+     "name": "冬ウマ娘◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200201"
+     }
+    },
+    {
+     "name": "曇りの日○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200222"
+     }
+    },
+    {
+     "name": "曇りの日◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200221"
+     }
+    },
+    {
+     "name": "道悪○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200162"
+     }
+    },
+    {
+     "name": "道悪◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200161"
+     }
+    }
+   ]
+  },
+  "春｜雨｜悪": {
+   "season": "春",
+   "weather": "雨",
+   "ground": "悪",
+   "skills": [
+    {
+     "name": "春ウマ娘○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200172"
+     }
+    },
+    {
+     "name": "春ウマ娘◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200171"
+     }
+    },
+    {
+     "name": "雨の日○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200232"
+     }
+    },
+    {
+     "name": "雨の日◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200231"
+     }
+    },
+    {
+     "name": "道悪○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200162"
+     }
+    },
+    {
+     "name": "道悪◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200161"
+     }
+    }
+   ]
+  },
+  "夏｜雨｜悪": {
+   "season": "夏",
+   "weather": "雨",
+   "ground": "悪",
+   "skills": [
+    {
+     "name": "夏ウマ娘○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200182"
+     }
+    },
+    {
+     "name": "夏ウマ娘◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200181"
+     }
+    },
+    {
+     "name": "雨の日○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200232"
+     }
+    },
+    {
+     "name": "雨の日◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200231"
+     }
+    },
+    {
+     "name": "道悪○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200162"
+     }
+    },
+    {
+     "name": "道悪◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200161"
+     }
+    }
+   ]
+  },
+  "秋｜雨｜悪": {
+   "season": "秋",
+   "weather": "雨",
+   "ground": "悪",
+   "skills": [
+    {
+     "name": "秋ウマ娘○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200192"
+     }
+    },
+    {
+     "name": "秋ウマ娘◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200191"
+     }
+    },
+    {
+     "name": "雨の日○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200232"
+     }
+    },
+    {
+     "name": "雨の日◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200231"
+     }
+    },
+    {
+     "name": "道悪○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200162"
+     }
+    },
+    {
+     "name": "道悪◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200161"
+     }
+    }
+   ]
+  },
+  "冬｜雨｜悪": {
+   "season": "冬",
+   "weather": "雨",
+   "ground": "悪",
+   "skills": [
+    {
+     "name": "冬ウマ娘○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200202"
+     }
+    },
+    {
+     "name": "冬ウマ娘◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200201"
+     }
+    },
+    {
+     "name": "雨の日○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200232"
+     }
+    },
+    {
+     "name": "雨の日◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200231"
+     }
+    },
+    {
+     "name": "道悪○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200162"
+     }
+    },
+    {
+     "name": "道悪◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200161"
+     }
+    }
+   ]
+  },
+  "冬｜雪｜悪": {
+   "season": "冬",
+   "weather": "雪",
+   "ground": "悪",
+   "skills": [
+    {
+     "name": "冬ウマ娘○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200202"
+     }
+    },
+    {
+     "name": "冬ウマ娘◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200201"
+     }
+    },
+    {
+     "name": "雪の日○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200242"
+     }
+    },
+    {
+     "name": "雪の日◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200241"
+     }
+    },
+    {
+     "name": "道悪○",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200162"
+     }
+    },
+    {
+     "name": "道悪◎",
+     "ref": {
+      "source": "general",
+      "utoolsId": "200161"
+     }
+    }
+   ]
+  }
+ }
+}

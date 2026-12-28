@@ -1,0 +1,50 @@
+{
+ "description": "シナリオごとの選択可能な金スキル。現行は駿大祭のみ（現行シナリオのみ対応、シナリオ更新のたびに追加）。",
+ "source": "シナリオ金db（2026-12-28取得）",
+ "data": {
+  "駿大祭": [
+   {
+    "name": "先手必勝",
+    "ref": {
+     "source": "general",
+     "utoolsId": "200531"
+    }
+   },
+   {
+    "name": "順風満帆",
+    "ref": {
+     "source": "general",
+     "utoolsId": "204071"
+    }
+   },
+   {
+    "name": "燃ゆる魂",
+    "ref": {
+     "source": "general",
+     "utoolsId": "204051"
+    }
+   },
+   {
+    "name": "刹那の勝機",
+    "ref": {
+     "source": "general",
+     "utoolsId": "203741"
+    }
+   },
+   {
+    "name": "ウママニア",
+    "ref": {
+     "source": "general",
+     "utoolsId": "201592"
+    }
+   },
+   {
+    "name": "螺旋のエキスパート",
+    "ref": {
+     "source": "general",
+     "utoolsId": "204811"
+    }
+   }
+  ]
+ }
+}
