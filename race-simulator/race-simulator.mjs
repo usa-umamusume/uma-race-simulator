@@ -5941,7 +5941,7 @@ function processSkills(runners, ctx, time, leaderPos, lastPos) {
 //   pos   = コース上の距離 [m]（小数2桁）
 //   lane  = レーン距離 [ウマ幅 = m]（小数2桁）
 //   speed = 現在速度 [m/s]（小数2桁）
-//   flags = ビット和: 1=掛かり中, 2=スパート中, 4=前ブロックされている
+//   flags = ビット和: 1=掛かり中, 2=スパート中, 4=前ブロックされている, 8=追い比べ中
 //   pk    = ポジションキープのモードコード（TRACE_PK_CODES、0=なし）
 // 順位は pos から復元できるため記録しない（ビューア側で算出する）。
 // ---------------------------------------------------------------------------
@@ -5952,7 +5952,7 @@ export const TRACE_PK_CODES = {
   speedUp: 4,
   overtake: 5,
 };
-export const TRACE_FLAG_BITS = { kakari: 1, spurt: 2, blocked: 4 };
+export const TRACE_FLAG_BITS = { kakari: 1, spurt: 2, blocked: 4, chase: 8 };
 
 export function runRace(config, trial = 0, seed = 1) {
   const { course, setup } = config;
@@ -6399,7 +6399,8 @@ export function runRace(config, trial = 0, seed = 1) {
           r2(r.speed ?? 0),
           (r.kakariActive ? TRACE_FLAG_BITS.kakari : 0) |
             (r.inSpurt ? TRACE_FLAG_BITS.spurt : 0) |
-            (r.blocked ? TRACE_FLAG_BITS.blocked : 0),
+            (r.blocked ? TRACE_FLAG_BITS.blocked : 0) |
+            (r.chaseActive ? TRACE_FLAG_BITS.chase : 0),
           TRACE_PK_CODES[r.pkMode] ?? 0,
         ]),
       });
@@ -6576,6 +6577,15 @@ export function runTrials(config, options = {}) {
         failRank1: 0,
         failRank23: 0,
         failRank4Plus: 0,
+        // 不発の着順区分×原因の6カウンタ（サイトのスキル発動表3段化用、
+        // 観測専用）。賢さ側3つの合計 = wisdomFail、条件側3つの合計 =
+        // conditionFail、区分ごとの合計 = failRank* と一致する
+        failRank1Wisdom: 0,
+        failRank1Condition: 0,
+        failRank23Wisdom: 0,
+        failRank23Condition: 0,
+        failRank4PlusWisdom: 0,
+        failRank4PlusCondition: 0,
         contributionClass: classifySkillContribution(def),
         intSum: 0,
         intActCount: 0,
@@ -6690,9 +6700,17 @@ export function runTrials(config, options = {}) {
         else if (s.outcome === "disabled") a.disabled++;
         else if (s.outcome === "forceActivated") a.forceActivated++;
         if (s.outcome === "wisdomFail" || s.outcome === "conditionFail") {
-          if (rr.rank === 1) a.failRank1++;
-          else if (rr.rank <= 3) a.failRank23++;
-          else a.failRank4Plus++;
+          const wis = s.outcome === "wisdomFail";
+          if (rr.rank === 1) {
+            a.failRank1++;
+            if (wis) a.failRank1Wisdom++; else a.failRank1Condition++;
+          } else if (rr.rank <= 3) {
+            a.failRank23++;
+            if (wis) a.failRank23Wisdom++; else a.failRank23Condition++;
+          } else {
+            a.failRank4Plus++;
+            if (wis) a.failRank4PlusWisdom++; else a.failRank4PlusCondition++;
+          }
         }
         a.totalActivations += s.activations;
         // 積分型の集計: 最大/最小/発動あたり平均は「発動した試行」を母集団にする
@@ -6800,6 +6818,12 @@ export function runTrials(config, options = {}) {
         failRank1: a.failRank1,
         failRank23: a.failRank23,
         failRank4Plus: a.failRank4Plus,
+        failRank1Wisdom: a.failRank1Wisdom,
+        failRank1Condition: a.failRank1Condition,
+        failRank23Wisdom: a.failRank23Wisdom,
+        failRank23Condition: a.failRank23Condition,
+        failRank4PlusWisdom: a.failRank4PlusWisdom,
+        failRank4PlusCondition: a.failRank4PlusCondition,
         activationRateAll: trials ? (a.activated + a.forceActivated) / trials : 0,
         activationRateExcludingWisdomFail:
           trials - a.wisdomFail > 0
