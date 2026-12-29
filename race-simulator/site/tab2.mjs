@@ -4,8 +4,10 @@
 //
 // 進め方: 画面1（基本設定・育成方針・継承・サポカ・シナリオ金）→
 // 「取得スキルをリストアップ！」で画面2（進化選択＋取得スキル一覧）へ。
-// SP計算: スキルごとに区分別（白／継承／金・進化）の倍率を掛けて
-// 小数点以下を切り捨ててから合算する。倍率はヒントLv換算込み。
+// SP計算（2026-12-29 要件Pで変更）: カードのSP表示は単体SP（金の合算
+// 表示はしない。進化は元の金の単体SP）。合算は ON のカードごとに
+// 単体SP×区分倍率（白／継承／金・進化）を掛けて小数点以下を切り捨てて
+// から合計する。倍率はヒントLv換算込み。
 
 const DATA_BASE = "../../";
 const INHERITED_PT = 200; // 継承固有の基礎SPは200で統一（本人回答）
@@ -26,6 +28,28 @@ const EFF_JP = {
   stretch: "伸び",
 };
 const STAT_JP = { speed: "スピ", stamina: "スタ", power: "パワ", guts: "根性", wisdom: "賢さ" };
+// 登録名の固定リスト（要件A、18件）
+const MEMBER_NAMES = [
+  "へろへろ", "おに子", "雨湯月蓮", "りとを", "キズキ", "マル", "のぉす", "きゅむ",
+  "ハシルトブ", "むふり", "たこ", "ゆまる", "カネル", "ぎあす", "たき", "わかたけ", "KD", "※サ外",
+];
+// コンディションDBのキー（晴／曇）へ寄せるための天候表記変換（要件R）
+const WEATHER_KEY = { "晴れ": "晴", "曇り": "曇", "雨": "雨", "雪": "雪" };
+// サポカのデフォルト選択（要件M）: 1枠目は脚質連動、6枠目は友人・吾妻で全共通。
+// 名前は新命名規則（種別＋ウマ娘名＋[レアリティ]＋（正式名称））で持つ
+const STYLE_DEFAULT_CARD = {
+  "逃げ": "スピタップダンスシチー[SSR]（[刀光散らしてClash！] タップダンスシチー）",
+  "先行": "スピエフフォーリア[SSR]（[As if Guided] エフフォーリア）",
+  "差し": "スピマチカネタンホイザ[SSR]（[行き先はあたたかな場所] マチカネタンホイザ）",
+  "追込": "スピミスターシービー[SSR]（[時に交わる海と空] ミスターシービー）",
+};
+const FRIEND_DEFAULT_CARD = "友人吾妻[SSR]（[いとどめでたき、まつりかな] 吾妻）";
+function defaultSupports(style) {
+  const arr = Array.from({ length: 6 }, () => ({ name: null, golds: [] }));
+  arr[0] = { name: STYLE_DEFAULT_CARD[style] ?? null, golds: [] };
+  arr[5] = { name: FRIEND_DEFAULT_CARD, golds: [] };
+  return arr;
+}
 
 let D = null; // 読み込んだデータと索引
 let deps = null;
@@ -39,17 +63,19 @@ function freshState() {
     season: "冬",
     weather: "晴れ",
     track: "firm",
-    stats: { "スピード": 1200, "スタミナ": 1200, "パワー": 1200, "根性": 1200, "賢さ": 1200 },
+    stats: { "スピード": 2100, "スタミナ": 1800, "パワー": 1800, "根性": 1200, "賢さ": 1600 },
     apt: { surface: "A", distance: "A", style: "A" },
     policies: new Set(),
     inherit: [null, null, null, null, null, null],
-    supports: Array.from({ length: 6 }, () => ({ name: null, golds: [] })),
+    supports: defaultSupports("先行"),
     scenario: null,
     scenarioGold: null,
     listed: false,
     entries: [],
     evoSelected: new Set(),
     registerName: "",
+    memberName: "※サ外",
+    freeNote: "",
   };
 }
 S = freshState();
@@ -62,7 +88,7 @@ async function loadJson(rel) {
 
 async function loadData() {
   if (D) return D;
-  const [unique, general, umaEvo, scenEvo, awakening, racePassives, condPassives, policy, supports, scenarioGold, linkage] =
+  const [unique, general, umaEvo, scenEvo, awakening, racePassives, condPassives, policy, supports, scenarioGold, linkage, aptitudes] =
     await Promise.all([
       loadJson(`${DATA_BASE}skill-db/unique-skills.json`),
       loadJson(`${DATA_BASE}skill-db/general-skills.json`),
@@ -75,6 +101,7 @@ async function loadData() {
       loadJson(`${DATA_BASE}tab2-design/support-cards.json`),
       loadJson(`${DATA_BASE}tab2-design/scenario-gold.json`),
       loadJson(`${DATA_BASE}tab2-design/skill-linkage.json`),
+      loadJson(`${DATA_BASE}tab2-design/uma-aptitudes.json`),
     ]);
   const generalById = new Map(general.records.map((r) => [String(r.utoolsId), r]));
   const uniqueById = new Map(unique.records.map((r) => [r.id, r]));
@@ -92,6 +119,19 @@ async function loadData() {
       }
     }
   }
+  // 紐づけの系: 一般スキルの utoolsId -> { series, tier }（tier: ○0/◎1/金2）
+  const linkageByMember = new Map();
+  linkage.data.forEach((e, i) => {
+    if (e.lower) linkageByMember.set(String(e.lower.utoolsId), { series: i, tier: 0 });
+    if (e.upper) linkageByMember.set(String(e.upper.utoolsId), { series: i, tier: 1 });
+    if (e.gold) linkageByMember.set(String(e.gold.utoolsId), { series: i, tier: 2 });
+  });
+  // サポカ名の旧表記→新表記の読み替え（要件L。保存済み設計・セーブURL用）
+  const supportNameMigration = new Map();
+  for (const c of supports.data) {
+    const m = String(c.name).match(/^(スピ|スタ|パワ|根性|賢さ|友人|グル)(.+?)\[(SSR|SR|R)\](（.*）)$/);
+    if (m) supportNameMigration.set(`${m[1]}${m[3]}${m[2]}${m[4]}`, c.name);
+  }
   D = {
     generalById,
     uniqueById,
@@ -99,12 +139,15 @@ async function loadData() {
     evoByKey,
     linkageByGold,
     linkageByEvo,
+    linkageByMember,
+    supportNameMigration,
     awakening: awakening.data,
     racePassives: racePassives.data,
     condPassives: condPassives.data,
     policy: policy.data,
     supports: supports.data,
     scenarioGold: scenarioGold.data,
+    aptitudes: aptitudes.data,
   };
   return D;
 }
@@ -113,40 +156,61 @@ async function loadData() {
 // SP（基礎SP）の内訳: [{pt, cls}]。cls は white / inherited / gold
 // ---------------------------------------------------------------------------
 function partsForGeneral(rec) {
-  const id = String(rec.utoolsId);
+  // 要件P: SPは単体表示・単体計算（金の合算はしない）
   const isGold = rec.rarity === "SR" || rec.rarity === "UR";
-  if (!isGold) {
-    return { parts: [{ pt: rec.pt ?? 0, cls: "white" }], display: rec.pt, known: rec.pt != null };
-  }
-  const parts = [{ pt: rec.pt ?? 0, cls: "gold" }];
-  let display = rec.pt ?? 0;
-  const link = D.linkageByGold.get(id);
-  if (link) {
-    if (link.lower) {
-      parts.push({ pt: link.lower.pt ?? 0, cls: "white" });
-      display += link.lower.pt ?? 0;
-    }
-    if (link.upper) {
-      parts.push({ pt: link.upper.pt ?? 0, cls: "white" });
-      display += link.upper.pt ?? 0;
-    }
-  }
-  return { parts, display, known: rec.pt != null };
+  return {
+    parts: [{ pt: rec.pt ?? 0, cls: isGold ? "gold" : "white" }],
+    display: rec.pt,
+    known: rec.pt != null,
+  };
 }
 
 function computeSp(entries) {
+  // ON のカードごとに単体SP×区分倍率→切り捨て→合算（要件Pの確定解釈）
   let kire = 0;
   let benkyou = 0;
-  let count = 0;
   for (const e of entries) {
     if (!e.on) continue;
-    count++;
     for (const p of e.parts) {
       kire += Math.floor(p.pt * RATES.kire[p.cls]);
       benkyou += Math.floor(p.pt * RATES.benkyou[p.cls]);
     }
   }
-  return { kire, benkyou, count };
+  return { kire, benkyou };
+}
+
+// 系（紐づけDB）の最上位だけを残すフィルタ（要件P）:
+// 進化（差し替え済み）＞金＞◎＞○。系に属さないスキルと継承固有はそのまま。
+// 並び順は元のエントリ順を保ち、上位が下位の位置へ入るのではなく、
+// 下位を落として上位の元の位置に残す。
+function seriesInfoOf(e) {
+  if (e.cat !== "general") return null;
+  if (e.isEvolution) {
+    const info = D.linkageByMember.get(e.goldId ?? "");
+    return info ? { series: info.series, tier: 3 } : null;
+  }
+  if (e.ref?.source !== "general") return null;
+  return D.linkageByMember.get(String(e.ref.utoolsId)) ?? null;
+}
+function topmostEntries(entries) {
+  const best = new Map(); // series -> { tier, pos }
+  const out = [];
+  for (const e of entries) {
+    const info = seriesInfoOf(e);
+    if (!info) {
+      out.push(e);
+      continue;
+    }
+    const cur = best.get(info.series);
+    if (!cur) {
+      best.set(info.series, { tier: info.tier, pos: out.length });
+      out.push(e);
+    } else if (info.tier > cur.tier) {
+      out[cur.pos] = e;
+      best.set(info.series, { tier: info.tier, pos: cur.pos });
+    }
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------------------
@@ -308,63 +372,181 @@ function buildEntries() {
         for (const s of group) addGeneral(s.ref.utoolsId, false);
       }
     }
-    // コンディション条件パッシブ
-    const key = `${S.season}｜${S.weather}｜${GROUND_KEY[S.track]}`;
+    // コンディション条件パッシブ（DBキーは 晴／曇 表記。要件R: 選択肢の
+    // 晴れ／曇り を正規化してから照合する）
+    const key = `${S.season}｜${WEATHER_KEY[S.weather] ?? S.weather}｜${GROUND_KEY[S.track]}`;
     for (const s of D.condPassives[key]?.skills ?? []) addGeneral(s.ref.utoolsId, false);
   }
 
   const base = [...map.values()];
-  // 進化スキル（選択済みのものをエントリ化）
-  const evoEntries = [];
+  // 進化スキル（要件P）: 別エントリとして追加せず、元の金のエントリを
+  // その場で差し替える。キー・ON/OFF は金のエントリのまま引き継がれ、
+  // SP は元の金の単体SP、選択を外せば金の表示に戻る。
+  const evoSwaps = [];
   for (const key of S.evoSelected) {
     const info = D.evoByKey.get(key.slice(4));
     if (!info) continue;
     const link = D.linkageByEvo.get(key.slice(4));
-    const goldRec = link?.gold ? D.generalById.get(String(link.gold.utoolsId)) : null;
-    const { parts, display, known } = goldRec
-      ? partsForGeneral(goldRec)
-      : { parts: [{ pt: 0, cls: "gold" }], display: null, known: false };
-    evoEntries.push({
-      key,
-      cat: "evolution",
-      name: info.rec.name,
-      label: "",
-      colorCls: "evo",
-      parts,
-      spDisplay: known ? display : null,
-      thick: false,
-      on: matchesConditions(info.rec.blocks, env),
-      eff: effectSummary(info.rec.blocks),
-      sortId: Number(String(info.rec.utoolsId).replace(/\D/g, "")) || 0,
-      ref: { kind: "pool", source: info.source, utoolsId: String(info.rec.utoolsId), name: info.rec.name },
-      evoUmaName: info.rec.umaName ?? null,
-    });
+    const goldEntry = link?.gold ? map.get(`g:${link.gold.utoolsId}`) : null;
+    if (!goldEntry || goldEntry.isEvolution) continue;
+    evoSwaps.push({ goldEntry, info });
   }
-  // 進化ラベル（育成ウマ娘進化N／進化N／シナリオ進化N）を表示順に振る
-  evoEntries.sort((a, b) => a.sortId - b.sortId);
+  evoSwaps.sort(
+    (a, b) =>
+      (Number(String(a.info.rec.utoolsId).replace(/\D/g, "")) || 0) -
+      (Number(String(b.info.rec.utoolsId).replace(/\D/g, "")) || 0),
+  );
   const counters = { uma: 0, other: 0, scen: 0 };
-  for (const e of evoEntries) {
-    if (e.ref.source === "scenarioEvolution") e.label = `シナリオ進化${++counters.scen}`;
-    else if (e.evoUmaName && e.evoUmaName === S.umaName) e.label = `育成ウマ娘進化${++counters.uma}`;
-    else e.label = `進化${++counters.other}`;
+  for (const { goldEntry, info } of evoSwaps) {
+    const goldPt = goldEntry.spDisplay;
+    goldEntry.isEvolution = true;
+    goldEntry.name = info.rec.name;
+    goldEntry.colorCls = "evo";
+    goldEntry.parts = [{ pt: goldPt ?? 0, cls: "gold" }];
+    goldEntry.spDisplay = goldPt;
+    goldEntry.eff = effectSummary(info.rec.blocks);
+    goldEntry.ref = {
+      kind: "pool",
+      source: info.source,
+      utoolsId: String(info.rec.utoolsId),
+      name: info.rec.name,
+    };
+    goldEntry.label =
+      info.source === "scenarioEvolution"
+        ? `シナリオ進化${++counters.scen}`
+        : info.rec.umaName && info.rec.umaName === S.umaName
+          ? `育成ウマ娘進化${++counters.uma}`
+          : `進化${++counters.other}`;
   }
 
   const inherited = base.filter((e) => e.cat === "inherited").sort((a, b) => a.sortId - b.sortId);
   const general = base.filter((e) => e.cat === "general").sort((a, b) => a.sortId - b.sortId);
-  return [...inherited, ...evoEntries, ...general];
+  return [...inherited, ...general];
 }
 
 // 進化の選択肢（リストアップされた金スキルに紐づく進化先）
+// 要件O: 育成進化は選択中の育成ウマ娘に紐づくものだけ、シナリオ進化は
+// 選択中のシナリオに紐づくものだけに絞る
 function evolutionChoices() {
   const out = [];
   for (const e of S.entries) {
     if (e.cat !== "general" || !e.goldId) continue;
     const link = D.linkageByGold.get(e.goldId);
     if (!link) continue;
-    const evos = (link.gold.evolutions ?? []).filter((ev) => ev.matched);
-    if (evos.length) out.push({ goldName: e.name, evos });
+    const evos = (link.gold.evolutions ?? []).filter((ev) => {
+      if (!ev.matched) return false;
+      const rec = D.evoByKey.get(`${ev.matched.source}:${ev.matched.utoolsId}`)?.rec;
+      if (!rec) return false;
+      if (ev.matched.source === "scenarioEvolution") return rec.scenario === S.scenario;
+      return rec.umaName === S.umaName;
+    });
+    if (evos.length) out.push({ goldName: link.gold.name, evos });
   }
   return out;
+}
+
+// ---------------------------------------------------------------------------
+// 検索つきドロップダウン（要件I）: iOS の datalist は候補が最大2件しか
+// 出ないため自前実装にする。入力で絞り込み、▼ボタンで全候補を開ける。
+// 候補はスクロール可能なパネルに全件出す（3着目以降も選択可能）。
+// ---------------------------------------------------------------------------
+function comboHtml(kind, value) {
+  return (
+    `<div class="combo" data-combo="${esc(kind)}">` +
+    `<input type="text" data-combo-input="${esc(kind)}" value="${esc(value ?? "")}" placeholder="名前で検索" autocomplete="off">` +
+    `<button type="button" class="combo-btn" data-combo-toggle="${esc(kind)}" tabindex="-1" title="候補を開く">▼</button>` +
+    `<div class="combo-list" data-combo-list="${esc(kind)}" style="display:none"></div></div>`
+  );
+}
+function comboOptions(kind) {
+  if (kind === "uma" || kind.startsWith("inherit:")) {
+    return [...D.uniqueByName.keys()].map((n) => ({ value: n, label: n }));
+  }
+  if (kind.startsWith("support:")) {
+    // ★付きを上位に並べる（要件M）。検索は★なしの名前でも当たる
+    const cards = [...D.supports].sort((a, b) => (b.star ? 1 : 0) - (a.star ? 1 : 0));
+    return cards.map((c) => ({ value: c.name, label: (c.star ? "★" : "") + c.name }));
+  }
+  return [];
+}
+function comboListEl(kind) {
+  return document.getElementById("t2Root")?.querySelector(`[data-combo-list="${CSS.escape(kind)}"]`);
+}
+function comboInputEl(kind) {
+  return document.getElementById("t2Root")?.querySelector(`[data-combo-input="${CSS.escape(kind)}"]`);
+}
+function openComboList(kind) {
+  const list = comboListEl(kind);
+  const input = comboInputEl(kind);
+  if (!list || !input) return;
+  const filter = input.value.trim().replace(/^★/, "");
+  const opts = comboOptions(kind).filter(
+    (o) => !filter || o.value.includes(filter) || o.label.includes(filter),
+  );
+  list.innerHTML = opts.length
+    ? opts
+        .map(
+          (o) =>
+            `<button type="button" class="combo-item" data-combo-item="${esc(kind)}" data-value="${esc(o.value)}">${esc(o.label)}</button>`,
+        )
+        .join("")
+    : `<div class="combo-empty">候補がありません</div>`;
+  list.style.display = "";
+}
+function closeComboLists() {
+  document
+    .getElementById("t2Root")
+    ?.querySelectorAll(".combo-list")
+    .forEach((el) => (el.style.display = "none"));
+}
+function applyComboValue(kind, rawValue) {
+  const value = (rawValue ?? "").trim().replace(/^★/, "");
+  if (kind === "uma") {
+    S.umaName = value;
+    return;
+  }
+  if (kind.startsWith("inherit:")) {
+    S.inherit[Number(kind.slice(8))] = value || null;
+    return;
+  }
+  if (kind.startsWith("support:")) {
+    const i = Number(kind.slice(8));
+    // 旧表記の名前が保存・入力されていたら新表記へ読み替える（要件L）
+    const name = value ? (D.supportNameMigration.get(value) ?? value) : null;
+    if (S.supports[i].name !== name) {
+      S.supports[i] = { name, golds: [] };
+      render();
+    }
+  }
+}
+function wireCombos(root) {
+  root.querySelectorAll("[data-combo-input]").forEach((input) => {
+    const kind = input.dataset.comboInput;
+    input.addEventListener("input", () => openComboList(kind));
+    input.addEventListener("change", () => applyComboValue(kind, input.value));
+  });
+  root.querySelectorAll("[data-combo-toggle]").forEach((btn) => {
+    const kind = btn.dataset.comboToggle;
+    btn.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      const list = comboListEl(kind);
+      if (!list) return;
+      const opening = list.style.display === "none";
+      closeComboLists();
+      if (opening) openComboList(kind);
+    });
+  });
+  root.querySelectorAll("[data-combo-list]").forEach((list) => {
+    list.addEventListener("click", (ev) => {
+      const item = ev.target.closest("[data-combo-item]");
+      if (!item) return;
+      const kind = item.dataset.comboItem;
+      const input = comboInputEl(kind);
+      if (input) input.value = item.dataset.value;
+      closeComboLists();
+      applyComboValue(kind, item.dataset.value);
+    });
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -379,8 +561,6 @@ function render() {
   const venues = [...new Set(deps.courses.map((c) => c.venue))];
   const course = currentCourse();
   const courseList = deps.courses.filter((c) => c.venue === (course?.venue ?? venues[0]));
-  const umaNames = [...D.uniqueByName.keys()];
-  const cardNames = D.supports.map((c) => c.name);
   const scenarioNames = Object.keys(D.scenarioGold);
   S.scenario ??= scenarioNames[0] ?? null;
   const scenarioGolds = S.scenario ? (D.scenarioGold[S.scenario] ?? []) : [];
@@ -393,8 +573,7 @@ function render() {
   html += `<section class="panel t2-form"><h2>基本設定</h2>
   <div class="t2-grid2">
     <label>育成ウマ娘
-      <input type="text" id="t2Uma" list="t2UmaList" value="${esc(S.umaName)}" placeholder="名前で検索">
-      <datalist id="t2UmaList">${umaNames.map((n) => `<option value="${esc(n)}">`).join("")}</datalist>
+      ${comboHtml("uma", S.umaName)}
     </label>
     <label>脚質
       <select id="t2Style">${["逃げ", "先行", "差し", "追込"].map((s) => opt(s, S.style)).join("")}</select>
@@ -455,20 +634,22 @@ function render() {
   </section>`;
 
   // ---- 継承 ----
+  // 要件K: 4行構成（親1／祖父1・祖母1／親2／祖父2・祖母2）
+  const inheritField = (i) =>
+    `<label>${SLOT_LABELS[i]}${comboHtml(`inherit:${i}`, S.inherit[i] ?? "")}</label>`;
   html += `<section class="panel t2-form"><h2>継承ウマ娘</h2>
-  <div class="t2-grid2">
-    ${SLOT_LABELS.map(
-      (l, i) => `<label>${l}<input type="text" data-t2-inherit="${i}" list="t2UmaList" value="${esc(S.inherit[i] ?? "")}" placeholder="名前で検索"></label>`,
-    ).join("")}
-  </div>
+  <div class="t2-grid1">${inheritField(0)}</div>
+  <div class="t2-grid2">${inheritField(2)}${inheritField(3)}</div>
+  <div class="t2-grid1">${inheritField(1)}</div>
+  <div class="t2-grid2">${inheritField(4)}${inheritField(5)}</div>
   <div class="note">継承進化固有を持つウマ娘（エピファネイア、ステイゴールド、ラインクラフト(白)）は、親では進化版、祖父母では通常版で自動登録されます。</div>
   </section>`;
 
   // ---- サポカ ----
   html += `<section class="panel t2-form"><h2>サポートカード（6枠）</h2>
-  <datalist id="t2CardList">${cardNames.map((n) => `<option value="${esc(n)}">`).join("")}</datalist>`;
+  <div class="note">★は使用頻度の高いカードです（候補では上位に表示されます）。1枠目は脚質に連動した初期選択で、脚質を変えると常に差し替わります。6枠目は友人・吾妻が初期選択です。</div>`;
   S.supports.forEach((sup, i) => {
-    html += `<label>サポカ${i + 1}<input type="text" data-t2-support="${i}" list="t2CardList" value="${esc(sup.name ?? "")}" placeholder="名前で検索"></label>`;
+    html += `<label>サポカ${i + 1}${comboHtml(`support:${i}`, sup.name ?? "")}</label>`;
     if (sup.name) {
       const card = D.supports.find((c) => c.name === sup.name);
       const golds = (card?.skills ?? [])
@@ -538,9 +719,15 @@ function render() {
       )
       .join("")}
     </div>
-    <div class="note">太枠は育成ウマ娘・サポカ・シナリオ金で選択したスキルから取得可能なもの。カードのSPは基礎SP（金は下位白と合算、進化は元の金＋下位白と合算、◎を含む金は○・◎・金すべての合算）です。</div>
+    <div class="note">太枠は育成ウマ娘・サポカ・シナリオ金で選択したスキルから取得可能なもの。カードのSPは基礎SPの単体表示です（進化は元の金と同じSP）。シミュ個体・因子設計への登録では、上位スキルがある系列は最上位だけが登録されます。</div>
     <p>
       <label style="font-size:14px">個体名 <input type="text" id="t2RegisterName" value="${esc(S.registerName)}" placeholder="${esc(S.umaName)}（育成設計）" style="width:220px"></label>
+      <label style="font-size:14px">登録名
+        <select id="t2MemberName">${MEMBER_NAMES.map((n) => opt(n, S.memberName)).join("")}</select>
+      </label>
+    </p>
+    <p>
+      <label style="font-size:14px">自由記述（必須） <input type="text" id="t2FreeNote" value="${esc(S.freeNote)}" placeholder="この個体のメモ（登録時に必須）" style="width:100%"></label>
     </p>
     <p>
       <button id="t2RegisterSimBtn">シミュ個体に登録</button>
@@ -557,14 +744,19 @@ function render() {
 
 function updateSpBar() {
   const bar = document.getElementById("t2SpBar");
+  if (!bar) return;
   const active = deps?.isActive?.() && S.listed;
   if (!active) {
     bar.style.display = "none";
     return;
   }
-  const { kire, benkyou, count } = computeSp(S.entries);
-  bar.innerHTML = `切れ者 <b>${kire}</b> SP ｜ 勉強家 <b>${benkyou}</b> SP ｜ スキル数 <b>${count}</b>`;
-  bar.style.display = "";
+  // 要件Q: 左端に出力ボタン、値は白箱＋カンマ区切り＋pt表記。スキル数は出さない
+  const { kire, benkyou } = computeSp(S.entries);
+  const kireEl = document.getElementById("t2SpKire");
+  const benkyouEl = document.getElementById("t2SpBenkyou");
+  if (kireEl) kireEl.textContent = kire.toLocaleString("ja-JP");
+  if (benkyouEl) benkyouEl.textContent = benkyou.toLocaleString("ja-JP");
+  bar.style.display = "flex";
 }
 
 function setError(msg) {
@@ -579,10 +771,13 @@ function bindEvents() {
   const root = document.getElementById("t2Root");
   const on = (sel, ev, fn) => root.querySelectorAll(sel).forEach((el) => el.addEventListener(ev, fn));
 
-  on("#t2Uma", "change", (e) => {
-    S.umaName = e.target.value.trim();
+  wireCombos(root);
+  on("#t2Style", "change", (e) => {
+    S.style = e.target.value;
+    // 要件M: 脚質を変えたら1枠目は常に脚質デフォルトへ差し替える
+    S.supports[0] = { name: STYLE_DEFAULT_CARD[S.style] ?? null, golds: [] };
+    render();
   });
-  on("#t2Style", "change", (e) => (S.style = e.target.value));
   on("#t2Venue", "change", (e) => {
     const first = deps.courses.find((c) => c.venue === e.target.value);
     if (first) S.courseRow = first.sourceRow;
@@ -602,15 +797,6 @@ function bindEvents() {
     if (e.target.checked) S.policies.add(v);
     else S.policies.delete(v);
     e.target.closest("label")?.classList.toggle("on", e.target.checked);
-  });
-  on("[data-t2-inherit]", "change", (e) => {
-    S.inherit[Number(e.target.dataset.t2Inherit)] = e.target.value.trim() || null;
-  });
-  on("[data-t2-support]", "change", (e) => {
-    const i = Number(e.target.dataset.t2Support);
-    const name = e.target.value.trim() || null;
-    if (S.supports[i].name !== name) S.supports[i] = { name, golds: [] };
-    render();
   });
   on("[data-t2-gold]", "click", (e) => {
     const [i, id] = e.target.dataset.t2Gold.split(":");
@@ -644,7 +830,20 @@ function bindEvents() {
   on("[data-t2-evo]", "click", (e) => {
     const key = e.target.dataset.t2Evo;
     if (S.evoSelected.has(key)) S.evoSelected.delete(key);
-    else S.evoSelected.add(key);
+    else {
+      // 要件P: 進化は金のカードへの差し替えなので、同じ金の進化は1つだけ
+      const link = D.linkageByEvo.get(key.slice(4));
+      if (link?.gold) {
+        for (const k of [...S.evoSelected]) {
+          if (k === key) continue;
+          const l2 = D.linkageByEvo.get(k.slice(4));
+          if (l2?.gold && String(l2.gold.utoolsId) === String(link.gold.utoolsId)) {
+            S.evoSelected.delete(k);
+          }
+        }
+      }
+      S.evoSelected.add(key);
+    }
     // 進化エントリだけ再構築し、既存エントリの ON/OFF は保持する
     const prev = new Map(S.entries.map((x) => [x.key, x.on]));
     S.entries = buildEntries();
@@ -660,6 +859,8 @@ function bindEvents() {
     updateSpBar();
   });
   on("#t2RegisterName", "change", (e) => (S.registerName = e.target.value));
+  on("#t2MemberName", "change", (e) => (S.memberName = e.target.value));
+  on("#t2FreeNote", "change", (e) => (S.freeNote = e.target.value));
   on("#t2RegisterSimBtn", "click", registerSim);
   on("#t2RegisterFactorBtn", "click", registerFactor);
 }
@@ -673,17 +874,19 @@ function registerSim() {
   try {
     const uma = selectedUmaRec();
     if (!uma) throw new Error("育成ウマ娘を選択してください");
+    if (!S.freeNote.trim()) throw new Error("自由記述を入力してください（登録時の必須項目です）");
     const inheritedUniques = [];
     const inheritedEvolvedUniques = [];
     const skills = [];
-    for (const e of S.entries) {
-      if (!e.on) continue;
+    for (const e of topmostEntries(S.entries.filter((x) => x.on))) {
       if (e.ref.kind === "inh") inheritedUniques.push({ name: e.ref.name, uniqueId: e.ref.uniqueId });
       else if (e.ref.kind === "inhEvo") inheritedEvolvedUniques.push({ name: e.ref.name, uniqueId: e.ref.uniqueId });
       else skills.push({ name: e.ref.name, source: e.ref.source, utoolsId: e.ref.utoolsId });
     }
     const custom = {
       presetName: S.registerName.trim() || `${S.umaName}（育成設計）`,
+      registerName: S.memberName,
+      freeNote: S.freeNote.trim(),
       umaName: S.umaName,
       style: S.style,
       stats: { ...S.stats },
@@ -716,11 +919,13 @@ function registerFactor() {
     const name = S.registerName.trim() || `${S.umaName}（育成設計）`;
     arr.push({
       name,
+      registerName: S.memberName,
+      freeNote: S.freeNote.trim(),
       umaName: S.umaName,
       style: S.style,
       stats: { ...S.stats },
       aptitudes: { ...S.apt },
-      skills: S.entries.filter((e) => e.on).map((e) => e.name),
+      skills: topmostEntries(S.entries.filter((e) => e.on)).map((e) => e.name),
       savedAt: new Date().toISOString(),
     });
     localStorage.setItem(key, JSON.stringify(arr));
@@ -756,6 +961,8 @@ export function getTab2SaveData() {
       evoSelected: [...S.evoSelected],
       onMap: Object.fromEntries(S.entries.map((e) => [e.key, e.on])),
       registerName: S.registerName,
+      memberName: S.memberName,
+      freeNote: S.freeNote,
     },
   };
 }
@@ -775,11 +982,17 @@ export async function applyTab2SaveData(data) {
     apt: { ...S.apt, ...(st.apt ?? {}) },
     policies: new Set(st.policies ?? []),
     inherit: Array.isArray(st.inherit) ? st.inherit.slice(0, 6) : S.inherit,
-    supports: Array.isArray(st.supports) ? st.supports.slice(0, 6) : S.supports,
+    supports: (Array.isArray(st.supports) ? st.supports.slice(0, 6) : S.supports).map((sup) => ({
+      // 旧表記で保存されたサポカ名は新表記へ読み替える（要件L）
+      name: sup?.name ? (D.supportNameMigration.get(sup.name) ?? sup.name) : null,
+      golds: sup?.golds ?? [],
+    })),
     scenario: st.scenario ?? null,
     scenarioGold: st.scenarioGold ?? null,
     evoSelected: new Set(st.evoSelected ?? []),
     registerName: st.registerName ?? "",
+    memberName: MEMBER_NAMES.includes(st.memberName) ? st.memberName : "※サ外",
+    freeNote: st.freeNote ?? "",
   });
   while (S.inherit.length < 6) S.inherit.push(null);
   while (S.supports.length < 6) S.supports.push({ name: null, golds: [] });
@@ -793,10 +1006,210 @@ export async function applyTab2SaveData(data) {
 }
 
 // ---------------------------------------------------------------------------
+// スキル一覧出力（要件Q）: SPバーのボタンからモーダルを開き、個体情報を
+// 指定フォーマットで表示する。画像保存は Canvas 直接描画（外部ライブラリ
+// なし）で、プレビューと同じレイアウト・配色を再現する。
+// ---------------------------------------------------------------------------
+function outputSkillList() {
+  const uma = selectedUmaRec();
+  const list = [];
+  if (uma?.mainUnique?.skillName) list.push({ name: uma.mainUnique.skillName, cls: "unique" });
+  for (const e of topmostEntries(S.entries.filter((x) => x.on))) {
+    if (e.cat === "inherited") list.push({ name: e.name, cls: "normal" });
+    else if (e.isEvolution) list.push({ name: e.name, cls: "evo" });
+    else if (e.colorCls === "gold") list.push({ name: e.name, cls: "gold" });
+    else list.push({ name: e.name, cls: "normal" });
+  }
+  return list;
+}
+
+function outputData() {
+  return {
+    umaName: S.umaName,
+    stats: { ...S.stats },
+    apt: D.aptitudes[S.umaName] ?? null,
+    skills: outputSkillList(),
+  };
+}
+
+function renderOutputPreview() {
+  const box = document.getElementById("t2OutputPreview");
+  if (!box) return;
+  const d = outputData();
+  const statHtml = STAT_KEYS.map(
+    (k) => `<div class="out-stat"><span>${esc(k)}</span><b>${esc(d.stats[k])}</b></div>`,
+  ).join("");
+  const aptRow = (label, obj, keys) =>
+    `<div class="out-apt"><span class="out-apt-label">${label}</span>${keys
+      .map(
+        (k) =>
+          `<span class="out-apt-item">${esc(k)} <b class="${obj?.[k] === "S" ? "apt-s" : ""}">${esc(obj?.[k] ?? "-")}</b></span>`,
+      )
+      .join("")}</div>`;
+  box.innerHTML =
+    `<div class="out-card">` +
+    `<div class="out-header"><span class="out-uma">${esc(d.umaName)}</span>` +
+    `<span class="out-credit"><span class="out-credit-small">created by</span><span class="out-credit-name">Vamos-me!</span></span></div>` +
+    `<div class="out-stats">${statHtml}</div>` +
+    aptRow("バ場適性", d.apt?.surface, ["芝", "ダート"]) +
+    aptRow("距離適性", d.apt?.distance, ["短距離", "マイル", "中距離", "長距離"]) +
+    aptRow("脚質適性", d.apt?.style, ["逃げ", "先行", "差し", "追込"]) +
+    `<div class="out-skills">${d.skills
+      .map((sk) => `<div class="out-skill ${sk.cls}">${esc(sk.name)}</div>`)
+      .join("")}</div>` +
+    `</div>`;
+}
+
+function fitText(ctx, text, maxW) {
+  if (ctx.measureText(text).width <= maxW) return text;
+  let t = text;
+  while (t.length > 1 && ctx.measureText(`${t}…`).width > maxW) t = t.slice(0, -1);
+  return `${t}…`;
+}
+
+function saveOutputPng() {
+  const d = outputData();
+  const W = 750;
+  const pad = 20;
+  const headerH = 58;
+  const statsH = 56;
+  const aptH = 30 * 3;
+  const cols = 2;
+  const chipH = 38;
+  const gap = 8;
+  const rows = Math.max(1, Math.ceil(d.skills.length / cols));
+  const H = pad + headerH + 10 + statsH + 8 + aptH + 12 + rows * (chipH + gap) - gap + pad;
+  const scale = 2;
+  const canvas = document.createElement("canvas");
+  canvas.width = W * scale;
+  canvas.height = H * scale;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(scale, scale);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "#ccc";
+  ctx.strokeRect(0.5, 0.5, W - 1, H - 1);
+  let y = pad;
+  // ヘッダー
+  ctx.fillStyle = "#B82720";
+  ctx.fillRect(pad, y, W - pad * 2, headerH);
+  ctx.fillStyle = "#fff";
+  ctx.font = "bold 24px sans-serif";
+  ctx.textBaseline = "middle";
+  ctx.fillText(fitText(ctx, d.umaName, W - pad * 2 - 190), pad + 14, y + headerH / 2);
+  ctx.textAlign = "right";
+  ctx.font = "11px sans-serif";
+  ctx.fillText("created by", W - pad - 14, y + 18);
+  ctx.font = "bold 19px sans-serif";
+  ctx.fillText("Vamos-me!", W - pad - 14, y + 40);
+  ctx.textAlign = "left";
+  y += headerH + 10;
+  // ステータス（数値のみ大きく、項目名は小さく添える）
+  const colW = (W - pad * 2) / STAT_KEYS.length;
+  STAT_KEYS.forEach((k, i) => {
+    const x = pad + i * colW;
+    ctx.fillStyle = "#666";
+    ctx.font = "11px sans-serif";
+    ctx.fillText(k, x + 4, y + 10);
+    ctx.fillStyle = "#222";
+    ctx.font = "bold 23px sans-serif";
+    ctx.fillText(String(d.stats[k] ?? "-"), x + 4, y + 36);
+  });
+  y += statsH + 8;
+  // 適性（Sだけ金色）
+  const aptRows = [
+    ["バ場適性", d.apt?.surface, ["芝", "ダート"]],
+    ["距離適性", d.apt?.distance, ["短距離", "マイル", "中距離", "長距離"]],
+    ["脚質適性", d.apt?.style, ["逃げ", "先行", "差し", "追込"]],
+  ];
+  ctx.font = "14px sans-serif";
+  for (const [label, obj, keys] of aptRows) {
+    ctx.fillStyle = "#666";
+    ctx.fillText(label, pad + 4, y + 15);
+    let x = pad + 92;
+    for (const k of keys) {
+      ctx.fillStyle = "#222";
+      const labelText = `${k} `;
+      ctx.fillText(labelText, x, y + 15);
+      x += ctx.measureText(labelText).width;
+      const v = obj?.[k] ?? "-";
+      ctx.fillStyle = v === "S" ? "#c9a227" : "#222";
+      ctx.font = "bold 15px sans-serif";
+      ctx.fillText(v, x, y + 15);
+      x += ctx.measureText(v).width + 18;
+      ctx.font = "14px sans-serif";
+    }
+    y += 30;
+  }
+  y += 12;
+  // スキル一覧（2列・行方向）
+  const chipW = (W - pad * 2 - gap) / cols;
+  const fills = { evo: "#fbe9f3", gold: "#fff6d8", normal: "#f5f5f5" };
+  d.skills.forEach((sk, i) => {
+    const cx = pad + (i % cols) * (chipW + gap);
+    const cy = y + Math.floor(i / cols) * (chipH + gap);
+    ctx.beginPath();
+    if (sk.cls === "unique") {
+      const g = ctx.createLinearGradient(cx, 0, cx + chipW, 0);
+      g.addColorStop(0, "#fde2e4");
+      g.addColorStop(0.35, "#fff1c9");
+      g.addColorStop(0.6, "#e2f7e2");
+      g.addColorStop(0.82, "#dbeafe");
+      g.addColorStop(1, "#ece2fb");
+      ctx.fillStyle = g;
+    } else {
+      ctx.fillStyle = fills[sk.cls] ?? fills.normal;
+    }
+    ctx.strokeStyle = "#bbb";
+    if (ctx.roundRect) {
+      ctx.beginPath();
+      ctx.roundRect(cx, cy, chipW, chipH, 6);
+      ctx.fill();
+      ctx.stroke();
+    } else {
+      ctx.fillRect(cx, cy, chipW, chipH);
+      ctx.strokeRect(cx, cy, chipW, chipH);
+    }
+    ctx.fillStyle = "#222";
+    ctx.font = "bold 14px sans-serif";
+    ctx.fillText(fitText(ctx, sk.name, chipW - 18), cx + 9, cy + chipH / 2);
+  });
+  canvas.toBlob((blob) => {
+    if (!blob) return;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${d.umaName}_スキル一覧.png`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  });
+}
+
+function openOutputModal() {
+  renderOutputPreview();
+  const m = document.getElementById("t2OutputModal");
+  if (m) m.style.display = "";
+}
+function closeOutputModal() {
+  const m = document.getElementById("t2OutputModal");
+  if (m) m.style.display = "none";
+}
+
+// ---------------------------------------------------------------------------
 // 初期化
 // ---------------------------------------------------------------------------
 export function initTab2(d) {
   deps = d;
+  document.getElementById("t2OutputBtn")?.addEventListener("click", openOutputModal);
+  document.getElementById("t2OutputCloseBtn")?.addEventListener("click", closeOutputModal);
+  document.getElementById("t2OutputSaveBtn")?.addEventListener("click", saveOutputPng);
+  const modal = document.getElementById("t2OutputModal");
+  modal?.addEventListener("click", (ev) => {
+    if (ev.target === modal) closeOutputModal();
+  });
+  // コンボの外側クリックで候補パネルを閉じる
+  document.addEventListener("click", (ev) => {
+    if (!ev.target.closest?.(".combo")) closeComboLists();
+  });
   if (S.courseRow == null && d.courses.length) {
     const tokyo2400 = d.courses.find((c) => c.venue === "東京" && c.surface === "芝" && c.distanceM === 2400);
     S.courseRow = (tokyo2400 ?? d.courses[0]).sourceRow;

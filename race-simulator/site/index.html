@@ -7,7 +7,7 @@
 <style>
   * { box-sizing: border-box; }
   body { font-family: sans-serif; margin: 0; color: #222; background: #F6F6F6; }
-  main { padding: 60px 10px 84px; max-width: 780px; margin: 0 auto; }
+  main { padding: 60px 10px 150px; max-width: 780px; margin: 0 auto; }
   h2 { font-size: 16px; margin: 16px 0 8px; }
   h3 { margin: 14px 0 6px; font-size: 15px; }
   button { font-size: 14px; padding: 5px 14px; cursor: pointer; }
@@ -25,7 +25,7 @@
   #saveBtn { background: transparent; color: #fff; border: 1.5px solid #fff; border-radius: 6px;
     font-size: 13px; padding: 5px 12px; white-space: nowrap; }
 
-  /* フッター（固定・4タブ） */
+  /* フッター（固定・3タブ） */
   #tabFooter { position: fixed; bottom: 0; left: 0; right: 0; height: 58px; z-index: 60;
     background: #fff; border-top: 1px solid #ccc; display: flex; }
   #tabFooter button { flex: 1; background: none; border: none; border-top: 3px solid transparent;
@@ -126,7 +126,7 @@
     border-radius: 999px; padding: 3px 10px; }
   .gold-picks button.selected { background: #f3d34a; font-weight: bold; }
   .gold-picks button:disabled { opacity: .45; }
-  .listup-btn { background: #1E7D3A; color: #fff; border: none; border-radius: 6px;
+  .listup-btn { background: #B82720; color: #fff; border: none; border-radius: 6px;
     font-size: 16px; font-weight: bold; padding: 12px 22px; width: 100%; }
   .evo-row { font-size: 13px; margin-bottom: 8px; line-height: 2; }
   .evo-row button { font-size: 12px; border: 1.5px solid #d63384; background: #fff;
@@ -150,10 +150,71 @@
   .t2-card.gold { background: #fff6d8; }
   .t2-card.off.inh-parent, .t2-card.off.inh-gfather, .t2-card.off.inh-gmother,
   .t2-card.off.evo, .t2-card.off.gold { background: #dcdcdc; }
+  /* SPバー（要件Q）: フッター（58px）の上に重ならないよう固定し、
+     左端に出力ボタン、値は白箱＋カンマ区切り＋pt表記 */
   #t2SpBar { position: fixed; left: 0; right: 0; bottom: 58px; z-index: 55;
-    background: #1E7D3A; color: #fff; text-align: center; font-size: 14px;
-    padding: 8px 6px; display: none; }
-  #t2SpBar b { font-size: 16px; }
+    background: #1E7D3A; color: #fff; font-size: 14px;
+    padding: 7px 10px; display: none; align-items: center; gap: 10px;
+    box-shadow: 0 -2px 6px rgba(0,0,0,.18); }
+  #t2OutputBtn { background: #e8f5e9; color: #14532d; border: none; border-radius: 4px;
+    font-size: 13px; font-weight: bold; padding: 7px 10px; white-space: nowrap; }
+  #t2SpBar .sp-item { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  #t2SpBar .sp-box { background: #fff; color: #B82720; font-weight: bold; font-size: 16px;
+    border-radius: 3px; padding: 2px 8px; min-width: 76px; text-align: right; }
+  #t2SpBar .sp-sep { width: 1px; align-self: stretch; background: rgba(255,255,255,.5); }
+
+  /* 検索つきドロップダウン（要件I） */
+  .combo { position: relative; }
+  .combo > input { width: 100%; padding-right: 34px; }
+  .combo-btn { position: absolute; right: 0; top: 0; bottom: 0; width: 30px;
+    background: #e8e8e8; border: 1px solid #999; border-left: 1px solid #bbb;
+    border-radius: 0 4px 4px 0; font-size: 11px; color: #333; padding: 0; cursor: pointer; }
+  .combo-list { position: absolute; left: 0; right: 0; top: 100%; z-index: 70;
+    background: #fff; border: 1px solid #999; border-radius: 6px; margin-top: 2px;
+    max-height: 250px; overflow-y: auto; box-shadow: 0 6px 16px rgba(0,0,0,.22); }
+  .combo-item { display: block; width: 100%; text-align: left; background: #fff; border: none;
+    border-bottom: 1px solid #eee; font-size: 13.5px; padding: 9px 10px; color: #222; }
+  .combo-item:active, .combo-item:hover { background: #fdf1f0; }
+  .combo-empty { font-size: 12.5px; color: #777; padding: 9px 10px; }
+  .t2-grid1 { display: grid; grid-template-columns: 1fr; gap: 0 12px; }
+
+  /* 通常の select にもボタン状の▼ゾーンを付けて見た目をそろえる（要件I） */
+  select { appearance: none; -webkit-appearance: none; padding-right: 30px !important;
+    background-color: #fff;
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23333'/%3E%3C/svg%3E"), linear-gradient(to left, #e8e8e8 26px, #fff 26px);
+    background-repeat: no-repeat, no-repeat;
+    background-position: right 8px center, right center;
+    border: 1px solid #999; border-radius: 4px; min-height: 28px; }
+
+  /* スキル発動表（要件C/D/E）: 名前セルは2行分の高さ、中カテゴリ列の薄色 */
+  .skill-panel td.name { line-height: 1.35; height: 3.1em; vertical-align: middle; }
+  .skill-panel th.fail-r1, .skill-panel td.fail-r1 { background: #fdeceb; }
+  .skill-panel th.fail-r23, .skill-panel td.fail-r23 { background: #fdf0e0; }
+  .skill-panel th.fail-r4, .skill-panel td.fail-r4 { background: #e9f0fd; }
+  .skill-panel td .fr-num { font-weight: bold; }
+  .skill-panel td .fr-rate { font-size: 11px; color: #555; }
+
+  /* スキル一覧出力（要件Q） */
+  .out-card { border: 1px solid #ccc; border-radius: 8px; overflow: hidden; background: #fff; }
+  .out-header { background: #B82720; color: #fff; display: flex; justify-content: space-between;
+    align-items: center; padding: 10px 14px; gap: 10px; }
+  .out-uma { font-size: 20px; font-weight: bold; word-break: break-all; }
+  .out-credit { text-align: right; line-height: 1.25; white-space: nowrap; }
+  .out-credit-small { display: block; font-size: 10px; }
+  .out-credit-name { display: block; font-size: 16px; font-weight: bold; }
+  .out-stats { display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 10px 4px; }
+  .out-stat span { display: block; font-size: 10.5px; color: #666; }
+  .out-stat b { font-size: 20px; }
+  .out-apt { padding: 3px 14px; font-size: 13.5px; }
+  .out-apt-label { display: inline-block; width: 76px; color: #666; font-size: 12.5px; }
+  .out-apt-item { margin-right: 14px; }
+  .out-apt-item b.apt-s { color: #c9a227; }
+  .out-skills { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; padding: 10px 12px 14px; }
+  .out-skill { border: 1px solid #bbb; border-radius: 6px; padding: 8px 9px; font-size: 13px;
+    font-weight: bold; background: #f5f5f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .out-skill.unique { background: linear-gradient(90deg, #fde2e4, #fff1c9, #e2f7e2, #dbeafe, #ece2fb); }
+  .out-skill.evo { background: #fbe9f3; }
+  .out-skill.gold { background: #fff6d8; }
 
   /* プリセット登録ビュー（従来機能） */
   fieldset { margin-bottom: 14px; border: 1px solid #ccc; border-radius: 6px; background: #fff; }
@@ -264,19 +325,12 @@
   </section>
 </div>
 
-<!-- ================= タブ4: 空白 ================= -->
-<div id="viewTab4" style="display:none">
-  <section class="panel">
-    <h2>準備中</h2>
-    <p class="note">このタブはまだ使用していません。</p>
-  </section>
-</div>
-
 <!-- ================= プリセット登録（従来機能の置き場所） ================= -->
 <div id="viewPreset" style="display:none">
   <p><button id="backToSimBtn" class="small">← レース／シミュへ戻る</button></p>
 <fieldset>
   <legend>カスタム個体の管理</legend>
+  <div id="customFilterArea"></div>
   <div id="customList"><span class="note">読み込み中…</span></div>
   <p><button id="newCustomBtn">＋ 新規作成</button> <span id="customStatus"></span></p>
 
@@ -285,6 +339,12 @@
     <div class="formGrid">
       <label>名前
         <input type="text" id="edName" placeholder="例: わたしの差し１">
+      </label>
+      <label>登録名（必須）
+        <select id="edRegName"></select>
+      </label>
+      <label>自由記述（必須）
+        <input type="text" id="edFreeNote" placeholder="この個体のメモ">
       </label>
       <label>ベースの育成ウマ娘（本体固有の決定用）
         <select id="edBaseUma"></select>
@@ -342,27 +402,6 @@
   </div>
 </fieldset>
 
-<fieldset>
-  <legend>スキル一括登録</legend>
-  <div class="note">所持スキル一覧（1列構成、スキル名と育成ウマ娘名が混在するテキスト）を貼り付けると、1行ずつ自動で判定します。育成ウマ娘名は継承固有に変換され（継承進化がある名前は選択できます）、上位スキル（金・◎）がある場合は下位スキルが自動で整理されます。一致しない行は「要確認」に残るので、検索して手動で割り当ててください。末尾の「★n」は読み飛ばします。</div>
-  <textarea id="bulkText" rows="10" placeholder="スキル名・育成ウマ娘名を1行に1つずつ貼り付け"></textarea>
-  <p><button id="bulkParseBtn">プレビューを作成</button> <span id="bulkSummary" class="note"></span></p>
-  <div id="bulkPreview"></div>
-  <p>
-    <label>個体名 <input type="text" id="bulkName" placeholder="一括登録個体" style="width:220px"></label>
-    <button id="bulkRegisterBtn" disabled>この内容で登録する</button>
-    <span id="bulkStatus"></span>
-  </p>
-  <div class="note">登録するとカスタム個体が新規作成され、そのまま個体編集が開きます。名前・ベースの育成ウマ娘・脚質・ステータス・適性は編集画面で仕上げてください。</div>
-</fieldset>
-
-<fieldset>
-  <legend>カスタム個体の書き出し・読み込み</legend>
-  <div class="note">書き出しは「要約＋JSON（コードブロック）」形式です。読み込みは、そのテキストをそのまま貼り付ければ取り込めます（JSONだけでも可。複数個体の配列も可）。形式はプリセット（samples-9.json）と同一です。</div>
-  <p><button id="exportAllBtn" class="small">保存済みを全て書き出す</button></p>
-  <textarea id="ioText" rows="10" placeholder="ここに書き出し結果が表示されます／読み込みたいテキストを貼り付けます"></textarea>
-  <p><button id="importBtn">読み込む</button> <span id="ioStatus"></span></p>
-</fieldset>
 </div>
 
 <footer class="site-note">
@@ -372,13 +411,29 @@
 </footer>
 </main>
 
-<div id="t2SpBar"></div>
+<div id="t2SpBar">
+  <button id="t2OutputBtn">スキル一覧出力</button>
+  <span class="sp-item">切れ者 <span class="sp-box" id="t2SpKire">0</span> pt</span>
+  <span class="sp-sep"></span>
+  <span class="sp-item">勉強家 <span class="sp-box" id="t2SpBenkyou">0</span> pt</span>
+</div>
+
+<div id="t2OutputModal" class="modal-back" style="display:none">
+  <div class="modal-sheet">
+    <h3>スキル一覧出力</h3>
+    <div id="t2OutputPreview"></div>
+    <p>
+      <button id="t2OutputSaveBtn">画像で保存（PNG）</button>
+      <button id="t2OutputCloseBtn">閉じる</button>
+    </p>
+    <div class="note">スキルは系列の最上位だけを表示しています（進化＞金＞◎＞○）。</div>
+  </div>
+</div>
 
 <footer id="tabFooter">
   <button data-tab="sim" class="active"><span>レース</span><span>シミュ</span></button>
   <button data-tab="tab2"><span>育成設計</span><span>サポート</span></button>
   <button data-tab="tab3"><span>因子設計</span><span>サマリ</span></button>
-  <button data-tab="tab4"><span>　</span><span>　</span></button>
 </footer>
 
 <div id="slotModal" class="modal-back" style="display:none">

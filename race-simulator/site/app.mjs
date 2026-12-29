@@ -1,13 +1,12 @@
 // Vamos-me!（バモスメ）サイトの画面ロジック。
 // 計算は worker.mjs（Web Worker）側でエンジンを回し、画面は固まらない。
-// 構成: 固定ヘッダー（サイト名／タブ名／セーブ）＋ 4タブの固定フッター。
+// 構成: 固定ヘッダー（サイト名／タブ名／セーブ）＋ 3タブの固定フッター。
 //   タブ1 レース／シミュ（新デザイン。スロット選択・五角形の発走ボタン・
 //     結果カード・スキル発動表・バ身収益グラフ・リプレイ導線）
-//   タブ2 育成設計／サポート（tab2.mjs）
+//   タブ2 育成設計／サポート（tab2.mjs。デフォルトで開くタブ）
 //   タブ3 因子設計／サマリ（準備中。タブ2の登録内容の一覧のみ）
-//   タブ4 空白
-//   プリセット登録ビュー（従来のカスタム個体管理・編集・一括登録・
-//     書き出し/読み込み。タブ1の選択窓とタブ2から導線を張っている）
+//   プリセット登録ビュー（カスタム個体の管理・編集のみ。要件Bで
+//     一括登録・書き出し/読み込みのUIは削除し、内部処理だけ残している）
 // カスタム個体はプリセット（samples-9.json）と同一形式で保持し、
 // worker 側でも同じ変換（presetToRunner）を通す。
 
@@ -36,6 +35,11 @@ const ROTATION_JP = { right: "右回り", left: "左回り", straight: "直線" 
 const TRACK_JP = { firm: "良", good: "稍重", soft: "重", heavy: "不良" };
 const FORMAT_JP = { champions: "チャンミ", loh: "LoH", free: "自由" };
 const LS_KEY = "raceSimCustomsV1";
+// 登録名の固定リスト（要件A、18件。tab2.mjs と同じリスト）
+const MEMBER_NAMES = [
+  "へろへろ", "おに子", "雨湯月蓮", "りとを", "キズキ", "マル", "のぉす", "きゅむ",
+  "ハシルトブ", "むふり", "たこ", "ゆまる", "カネル", "ぎあす", "たき", "わかたけ", "KD", "※サ外",
+];
 
 function escapeHtml(s) {
   return String(s ?? "")
@@ -53,7 +57,16 @@ function loadCustoms() {
     const raw = localStorage.getItem(LS_KEY);
     if (!raw) return [];
     const arr = JSON.parse(raw);
-    return Array.isArray(arr) ? arr.filter((c) => c && c.id && c.presetName) : [];
+    if (!Array.isArray(arr)) return [];
+    // 要件A: 既存個体（登録名なし）は ※サ外 へ移行する。自由記述は空の
+    // まま移行し、編集時にあらためて入力を求める（保存時に必須チェック）
+    return arr
+      .filter((c) => c && c.id && c.presetName)
+      .map((c) => ({
+        ...c,
+        registerName: MEMBER_NAMES.includes(c.registerName) ? c.registerName : "※サ外",
+        freeNote: c.freeNote ?? "",
+      }));
   } catch {
     return [];
   }
@@ -66,6 +79,10 @@ function saveCustoms() {
     $("status").innerHTML = `<span class="error">カスタム個体の保存に失敗しました: ${e.message}</span>`;
   }
 }
+
+$("edRegName").innerHTML = MEMBER_NAMES.map(
+  (m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`,
+).join("");
 
 let customs = loadCustoms();
 let idCounter = 0;
@@ -237,7 +254,11 @@ function slotInfo(s) {
   }
   const c = customs.find((x) => x.id === s.id);
   if (!c) return { main: "（削除された個体）", sub: "タップして選び直してください", empty: true };
-  return { main: c.presetName, sub: `${c.umaName ?? ""} / ${c.style ?? ""}（カスタム）`, empty: false };
+  return {
+    main: c.presetName,
+    sub: `${c.umaName ?? ""} / ${c.style ?? ""}（カスタム）${c.freeNote ? ` / ${c.freeNote}` : ""}`,
+    empty: false,
+  };
 }
 
 function slotHtml(i) {
@@ -296,35 +317,75 @@ $("slotGrid").addEventListener("change", (ev) => {
 $("mobStyleSel").addEventListener("change", renderSlots);
 
 // ---- プリセット選択窓 ----
+// 要件A: カスタム登録個体は2階層（メンバー名カード → そのメンバーの個体一覧）
 let modalSlot = null;
+let modalMember = null; // null = メンバー一覧（初期表示）
 function openSlotModal(i) {
   modalSlot = i;
-  $("slotModalTitle").textContent = `出走ウマ娘を選択（${i + 1}番の枠）`;
+  modalMember = null;
+  renderSlotModal();
+  $("slotModal").style.display = "";
+}
+function renderSlotModal() {
+  const i = modalSlot;
   const cur = sim.slots[i];
   const row = (data, label, sub, selected) =>
     `<button class="pick-row ${selected ? "selected" : ""}" data-pick="${escapeHtml(data)}">${escapeHtml(label)}${sub ? `<br><span class="note">${escapeHtml(sub)}</span>` : ""}</button>`;
-  let html = row("clear", "（空にする）", "", !cur);
-  html += `<h3>プリセット</h3>`;
-  html += presets
-    .map((p) => row(`preset:${p.presetName}`, p.presetName, `${p.umaName} / ${p.style}`, cur?.kind === "preset" && cur.name === p.presetName))
-    .join("");
-  html += `<h3>カスタム登録個体</h3>`;
-  html += customs.length
-    ? customs
-        .map((c) => row(`custom:${c.id}`, c.presetName, `${c.umaName ?? ""} / ${c.style ?? ""}`, cur?.kind === "custom" && cur.id === c.id))
-        .join("")
-    : `<div class="note">保存済みのカスタム個体はありません。下のボタンから管理・登録できます。</div>`;
+  let html = "";
+  if (modalMember == null) {
+    $("slotModalTitle").textContent = `出走ウマ娘を選択（${i + 1}番の枠）`;
+    html += row("clear", "（空にする）", "", !cur);
+    html += `<h3>プリセット</h3>`;
+    html += presets
+      .map((p) => row(`preset:${p.presetName}`, p.presetName, `${p.umaName} / ${p.style}`, cur?.kind === "preset" && cur.name === p.presetName))
+      .join("");
+    html += `<h3>カスタム登録個体（メンバー別）</h3>`;
+    if (customs.length) {
+      html += MEMBER_NAMES.map((m) => {
+        const n = customs.filter((c) => c.registerName === m).length;
+        return row(`member:${m}`, m, `登録 ${n}件`, false);
+      }).join("");
+    } else {
+      html += `<div class="note">保存済みのカスタム個体はありません。下のボタンから管理・登録できます。</div>`;
+    }
+  } else {
+    $("slotModalTitle").textContent = `${modalMember} の個体（${i + 1}番の枠）`;
+    html += row("back", "← メンバー一覧へ戻る", "", false);
+    const list = customs.filter((c) => c.registerName === modalMember);
+    html += list.length
+      ? list
+          .map((c) =>
+            row(
+              `custom:${c.id}`,
+              c.presetName,
+              `${c.umaName ?? ""} / ${c.style ?? ""}${c.freeNote ? ` / ${c.freeNote}` : ""}`,
+              cur?.kind === "custom" && cur.id === c.id,
+            ),
+          )
+          .join("")
+      : `<div class="note">このメンバーの登録個体はまだありません。</div>`;
+  }
   $("slotModalList").innerHTML = html;
-  $("slotModal").style.display = "";
 }
 function closeSlotModal() {
   modalSlot = null;
+  modalMember = null;
   $("slotModal").style.display = "none";
 }
 $("slotModalList").addEventListener("click", (ev) => {
   const btn = ev.target.closest("button[data-pick]");
   if (!btn || modalSlot == null) return;
   const data = btn.dataset.pick;
+  if (data === "back") {
+    modalMember = null;
+    renderSlotModal();
+    return;
+  }
+  if (data.startsWith("member:")) {
+    modalMember = data.slice(7);
+    renderSlotModal();
+    return;
+  }
   if (data === "clear") sim.slots[modalSlot] = null;
   else if (data.startsWith("preset:")) sim.slots[modalSlot] = { kind: "preset", name: data.slice(7) };
   else if (data.startsWith("custom:")) sim.slots[modalSlot] = { kind: "custom", id: data.slice(7) };
@@ -416,11 +477,44 @@ function sortSkillsForDisplay(skills) {
     .map(({ s }) => s);
 }
 
-// 不発率（着順区分別）: 分母はそのスキルの不発総数（賢さ不発＋条件不発）
-function failRatePct(s, count) {
-  const total = (s.wisdomFail ?? 0) + (s.conditionFail ?? 0);
+// 不発率（要件D）: 分母は原因ごとの全区分合計（賢さセルは賢さ不発の
+// 合計、条件セルは条件不発の合計）。その原因の不発が0件なら「—」
+function failRatePctByCause(total, count) {
   if (!total) return "—";
   return ((count / total) * 100).toFixed(1) + "%";
+}
+
+// スキル発動表のコピー用TSV（要件F）: 表示中の1個体分。見出しは1行へ
+// 平坦化し、数と率を別列に分ける（全14列）
+const FAIL_RANK_GROUPS = [
+  { label: "1着勝利", wis: "failRank1Wisdom", cond: "failRank1Condition" },
+  { label: "2〜3着", wis: "failRank23Wisdom", cond: "failRank23Condition" },
+  { label: "4着以下", wis: "failRank4PlusWisdom", cond: "failRank4PlusCondition" },
+];
+function skillTableTsv(r, trials) {
+  const header = ["スキル名", "発動"];
+  for (const g of FAIL_RANK_GROUPS) {
+    header.push(`${g.label}・賢さ・数`, `${g.label}・賢さ・率`, `${g.label}・条件・数`, `${g.label}・条件・率`);
+  }
+  const lines = [header.join("\t")];
+  for (const sk of sortSkillsForDisplay(r.skills)) {
+    const name = String(sk.name ?? "").replace(/\[[^\]]*\]/g, "").trim();
+    if (sk.disabled === trials) {
+      lines.push([name, `無効 ${sk.disabled}回`, ...new Array(12).fill("")].join("\t"));
+      continue;
+    }
+    const cells = [name, String(sk.activated + (sk.forceActivated ?? 0))];
+    for (const g of FAIL_RANK_GROUPS) {
+      cells.push(
+        String(sk[g.wis] ?? 0),
+        failRatePctByCause(sk.wisdomFail ?? 0, sk[g.wis] ?? 0),
+        String(sk[g.cond] ?? 0),
+        failRatePctByCause(sk.conditionFail ?? 0, sk[g.cond] ?? 0),
+      );
+    }
+    lines.push(cells.join("\t"));
+  }
+  return lines.join("\n");
 }
 
 // 着分布セルの背景色: 行の最大値を最も濃い赤、0は白、中間は比例
@@ -497,7 +591,18 @@ function renderResult(result) {
   $("replayField").style.display = "";
 }
 
-$("resultArea").addEventListener("click", (ev) => {
+$("resultArea").addEventListener("click", async (ev) => {
+  const copyBtn = ev.target.closest("button[data-copy-table]");
+  if (copyBtn) {
+    const idx = Number(copyBtn.dataset.copyTable);
+    const r = lastResult?.runners[idx];
+    const status = $(`copyStatus-${idx}`);
+    if (r) {
+      const ok = await copyTextToClipboard(skillTableTsv(r, lastResult.trials));
+      if (status) status.textContent = ok ? "コピーしました" : "コピーに失敗しました";
+    }
+    return;
+  }
   const btn = ev.target.closest("button[data-rcnum]");
   if (btn) {
     const idx = Number(btn.dataset.rcnum);
@@ -604,22 +709,34 @@ function renderSkillPanel(idx) {
   }
 
   // ---- スキル発動表 ----
+  // 要件D: 3段カテゴリ（大=スキル不発数／率、中=1着勝利/2〜3着/4着以下、
+  // 小=賢さ/条件）。各セルは上段=不発数・下段=不発率の2行表示。
+  // 要件E: 中カテゴリ列にグラフ線色の薄色を敷く（CSSクラス fail-r*）。
+  const failCell = (cls, total, count) =>
+    `<td class="${cls}"><div class="fr-num">${count}</div><div class="fr-rate">${failRatePctByCause(total, count)}</div></td>`;
   const lines = skills
     .map((s) =>
       s.disabled === lastResult.trials
-        ? `<tr><td class="name">${escapeHtml(skillDisplayName(s))}</td><td colspan="6">無効 ${s.disabled}回</td></tr>`
+        ? `<tr><td class="name">${escapeHtml(skillDisplayName(s))}</td><td colspan="7">無効 ${s.disabled}回</td></tr>`
         : `<tr class="skill-row ${st.skillKey === s.key ? "selected" : ""}" data-skillkey="${escapeHtml(s.key)}" data-runner="${idx}">` +
           `<td class="name">${escapeHtml(skillDisplayName(s))}</td>` +
           `<td>${s.activated + (s.forceActivated ?? 0)}</td>` +
-          `<td>${s.wisdomFail}</td><td>${s.conditionFail}</td>` +
-          `<td>${failRatePct(s, s.failRank1 ?? 0)}</td><td>${failRatePct(s, s.failRank23 ?? 0)}</td><td>${failRatePct(s, s.failRank4Plus ?? 0)}</td></tr>`,
+          failCell("fail-r1", s.wisdomFail ?? 0, s.failRank1Wisdom ?? 0) +
+          failCell("fail-r1", s.conditionFail ?? 0, s.failRank1Condition ?? 0) +
+          failCell("fail-r23", s.wisdomFail ?? 0, s.failRank23Wisdom ?? 0) +
+          failCell("fail-r23", s.conditionFail ?? 0, s.failRank23Condition ?? 0) +
+          failCell("fail-r4", s.wisdomFail ?? 0, s.failRank4PlusWisdom ?? 0) +
+          failCell("fail-r4", s.conditionFail ?? 0, s.failRank4PlusCondition ?? 0) +
+          `</tr>`,
     )
     .join("");
   html +=
-    `<table><tr><th class="name">スキル名</th><th>発動</th>` +
-    `<th colspan="2">スキル不発数</th><th colspan="3">スキル不発率</th></tr>` +
-    `<tr><th></th><th></th><th>賢さ</th><th>条件</th><th>1着勝利</th><th>2〜3着</th><th>4着以下</th></tr>${lines}</table>` +
-    `<div class="note">不発率は、そのスキルの不発総数（賢さ不発＋条件不発）を分母とした着順区分別の割合です（3区分の合計が100%になります）。</div>`;
+    `<p style="margin:6px 0"><button class="small" data-copy-table="${idx}">表をコピー</button> <span class="note" id="copyStatus-${idx}"></span></p>` +
+    `<table><tr><th class="name" rowspan="3">スキル名</th><th rowspan="3">発動</th>` +
+    `<th colspan="6">スキル不発数／率</th></tr>` +
+    `<tr><th class="fail-r1" colspan="2">1着勝利</th><th class="fail-r23" colspan="2">2〜3着</th><th class="fail-r4" colspan="2">4着以下</th></tr>` +
+    `<tr><th class="fail-r1">賢さ</th><th class="fail-r1">条件</th><th class="fail-r23">賢さ</th><th class="fail-r23">条件</th><th class="fail-r4">賢さ</th><th class="fail-r4">条件</th></tr>${lines}</table>` +
+    `<div class="note">各セルは上段が不発数、下段が不発率です。率は原因ごとの不発合計（賢さ不発／条件不発）を分母とするため、原因ごとに3区分の合計が100%になります。その原因の不発が0件の場合は「—」と表示します。「表をコピー」はこの個体の表をタブ区切りテキストでコピーします（スプレッドシートへ貼り付け可能）。</div>`;
   panel.innerHTML = html;
   drawPanelGraph(idx);
 }
@@ -700,7 +817,11 @@ worker.onmessage = (ev) => {
     });
     $("runBtn").disabled = false;
     $("status").textContent = "";
-    applyPendingSave();
+    // 要件H: デフォルトで開くタブはタブ2。セーブURLで開いた場合は
+    // そのタブの復元を優先する
+    applyPendingSave().then((applied) => {
+      if (!applied) showView("tab2");
+    });
     return;
   }
   if (msg.type === "progress") {
@@ -788,7 +909,6 @@ const VIEW_TITLES = {
   sim: "レース／シミュ",
   tab2: "育成設計／サポート",
   tab3: "因子設計／サマリ",
-  tab4: "",
   preset: "ウマ娘プリセット登録",
 };
 let currentView = "sim";
@@ -799,7 +919,6 @@ function showView(v) {
   $("viewSim").style.display = v === "sim" ? "" : "none";
   $("viewTab2").style.display = v === "tab2" ? "" : "none";
   $("viewTab3").style.display = v === "tab3" ? "" : "none";
-  $("viewTab4").style.display = v === "tab4" ? "" : "none";
   $("viewPreset").style.display = v === "preset" ? "" : "none";
   document.querySelectorAll("#tabFooter button").forEach((b) => {
     b.classList.toggle("active", b.dataset.tab === v);
@@ -929,13 +1048,13 @@ function applySimSaveData(data) {
 let pendingSave = null;
 async function applyPendingSave() {
   const raw = saveUrlFromHash();
-  if (!raw) return;
+  if (!raw) return false;
   try {
     pendingSave = await decodeSave(raw);
   } catch {
     pendingSave = null;
   }
-  if (!pendingSave) return;
+  if (!pendingSave) return false;
   const data = pendingSave;
   pendingSave = null;
   if (data.tab === "sim") {
@@ -956,6 +1075,7 @@ async function applyPendingSave() {
     showView("preset");
   }
   $("saveStatus").textContent = "セーブURLの内容を読み込みました";
+  return true;
 }
 
 $("saveBtn").addEventListener("click", async () => {
@@ -980,12 +1100,29 @@ $("saveBtn").addEventListener("click", async () => {
 // ---------------------------------------------------------------------------
 // カスタム個体の一覧（プリセット登録ビュー）
 // ---------------------------------------------------------------------------
+let customMemberFilter = "全て";
 function renderCustoms() {
+  const filterArea = $("customFilterArea");
+  if (filterArea) {
+    filterArea.innerHTML =
+      `<label style="font-size:14px">登録名で絞り込み <select id="customMemberFilter">` +
+      ["全て", ...MEMBER_NAMES]
+        .map((m) => `<option value="${escapeHtml(m)}" ${customMemberFilter === m ? "selected" : ""}>${escapeHtml(m)}</option>`)
+        .join("") +
+      `</select></label>`;
+    $("customMemberFilter").addEventListener("change", (e) => {
+      customMemberFilter = e.target.value;
+      renderCustoms();
+    });
+  }
   const list = $("customList");
+  const shown = customs.filter((c) => customMemberFilter === "全て" || c.registerName === customMemberFilter);
   if (customs.length === 0) {
     list.innerHTML = `<span class="note">保存済みのカスタム個体はありません。「新規作成」から作れます。</span>`;
+  } else if (shown.length === 0) {
+    list.innerHTML = `<span class="note">この登録名の個体はまだありません。</span>`;
   } else {
-    list.innerHTML = customs
+    list.innerHTML = shown
       .map((c) => {
         const nSkills =
           (c.mainUnique ? 1 : 0) +
@@ -994,11 +1131,12 @@ function renderCustoms() {
           (c.skills?.length ?? 0);
         return (
           `<div class="customRow"><strong>${escapeHtml(c.presetName)}</strong>` +
-          `（${escapeHtml(c.umaName ?? "")} / ${escapeHtml(c.style ?? "")} / スキル${nSkills}件） ` +
+          `（${escapeHtml(c.registerName ?? "※サ外")} / ${escapeHtml(c.umaName ?? "")} / ${escapeHtml(c.style ?? "")} / スキル${nSkills}件） ` +
           `<button class="small" data-act="edit" data-id="${c.id}">編集</button> ` +
           `<button class="small" data-act="copy" data-id="${c.id}">複製</button> ` +
-          `<button class="small" data-act="export" data-id="${c.id}">書き出し</button> ` +
-          `<button class="small" data-act="delete" data-id="${c.id}">削除</button></div>`
+          `<button class="small" data-act="delete" data-id="${c.id}">削除</button>` +
+          (c.freeNote ? `<div class="note">${escapeHtml(c.freeNote)}</div>` : "") +
+          `</div>`
         );
       })
       .join("");
@@ -1028,6 +1166,8 @@ function openEditor(custom) {
   $("editorTitle").textContent = custom ? `個体を編集: ${custom.presetName}` : "個体を作成";
   $("editorError").textContent = "";
   $("edName").value = custom?.presetName ?? "";
+  $("edRegName").value = custom?.registerName ?? "※サ外";
+  $("edFreeNote").value = custom?.freeNote ?? "";
   if (custom?.mainUnique?.uniqueId != null) {
     $("edBaseUma").value = String(custom.mainUnique.uniqueId);
   }
@@ -1063,6 +1203,8 @@ function collectEditor() {
   if (!u) throw new Error("ベースの育成ウマ娘を選択してください");
   const name = $("edName").value.trim();
   if (!name) throw new Error("名前を入力してください");
+  const freeNote = $("edFreeNote").value.trim();
+  if (!freeNote) throw new Error("自由記述を入力してください（必須項目です）");
   const num = (id, label) => {
     const v = Number($(id).value);
     if (!Number.isFinite(v) || v <= 0) throw new Error(`${label}には正の数値を入力してください`);
@@ -1070,6 +1212,8 @@ function collectEditor() {
   };
   return {
     presetName: name,
+    registerName: $("edRegName").value,
+    freeNote,
     umaName: u.umaName,
     style: $("edStyle").value,
     stats: {
@@ -1269,6 +1413,8 @@ function normalizeImported(c) {
   const numOr = (v, d) => (Number.isFinite(Number(v)) ? Number(v) : d);
   return {
     presetName: String(c.presetName),
+    registerName: MEMBER_NAMES.includes(c.registerName) ? c.registerName : "※サ外",
+    freeNote: c.freeNote ?? "",
     umaName: c.umaName ?? "",
     style: c.style ?? "差し",
     stats: {
@@ -1317,10 +1463,6 @@ $("customList").addEventListener("click", (ev) => {
     saveCustoms();
     renderCustoms();
     renderSlots();
-  }
-  if (act === "export") {
-    $("ioText").value = exportText(c);
-    $("ioStatus").textContent = `「${c.presetName}」を書き出しました`;
   }
   if (act === "delete") {
     if (!confirm(`カスタム個体「${c.presetName}」を削除しますか？`)) return;
@@ -1372,7 +1514,7 @@ $("saveCustomBtn").addEventListener("click", () => {
 });
 $("cancelEditBtn").addEventListener("click", closeEditor);
 
-$("exportAllBtn").addEventListener("click", () => {
+$("exportAllBtn")?.addEventListener("click", () => {
   if (customs.length === 0) {
     $("ioStatus").textContent = "保存済みのカスタム個体がありません";
     return;
@@ -1381,7 +1523,7 @@ $("exportAllBtn").addEventListener("click", () => {
   $("ioStatus").textContent = `${customs.length}件を書き出しました`;
 });
 
-$("importBtn").addEventListener("click", () => {
+$("importBtn")?.addEventListener("click", () => {
   try {
     const arr = parseImport($("ioText").value);
     if (arr.length === 0) throw new Error("読み込める個体がありませんでした");
@@ -1525,7 +1667,7 @@ function bulkSearchOptions(query) {
     .slice(0, 20);
 }
 
-$("bulkParseBtn").addEventListener("click", () => {
+$("bulkParseBtn")?.addEventListener("click", () => {
   if (!catalog) {
     $("bulkStatus").textContent = "スキルDBの読み込み中です。少し待ってからお試しください";
     return;
@@ -1539,7 +1681,7 @@ $("bulkParseBtn").addEventListener("click", () => {
   $("bulkStatus").textContent = entries.length ? "" : "貼り付けられた行がありませんでした";
 });
 
-$("bulkPreview").addEventListener("click", (ev) => {
+$("bulkPreview")?.addEventListener("click", (ev) => {
   const choiceBtn = ev.target.closest("button[data-bulk-choice]");
   if (choiceBtn) {
     const [idx, oi] = choiceBtn.dataset.bulkChoice.split(":").map(Number);
@@ -1580,7 +1722,7 @@ $("bulkPreview").addEventListener("click", (ev) => {
   }
 });
 
-$("bulkPreview").addEventListener("input", (ev) => {
+$("bulkPreview")?.addEventListener("input", (ev) => {
   const input = ev.target.closest("input[data-bulk-search]");
   if (!input) return;
   const idx = Number(input.dataset.bulkSearch);
@@ -1593,7 +1735,7 @@ $("bulkPreview").addEventListener("input", (ev) => {
     .join("");
 });
 
-$("bulkRegisterBtn").addEventListener("click", () => {
+$("bulkRegisterBtn")?.addEventListener("click", () => {
   const adoptedCount = bulkEntries.filter((e) => e.status === "adopted").length;
   if (adoptedCount === 0) return;
   const refs = toSkillRefs(bulkEntries);
@@ -1602,6 +1744,8 @@ $("bulkRegisterBtn").addEventListener("click", () => {
   const custom = {
     id: newId(),
     presetName: name,
+    registerName: "※サ外",
+    freeNote: "",
     umaName: firstUma.umaName,
     style: "差し",
     stats: { "スピード": 1200, "スタミナ": 1200, "パワー": 1200, "根性": 1200, "賢さ": 1200 },

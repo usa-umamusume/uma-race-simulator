@@ -99,7 +99,7 @@
       <div><span class="ring" style="border:3px solid #ff2222"></span>掛かり中</div>
       <div><span class="ring" style="border:3px solid #eab308"></span>スパート中</div>
       <div><span class="ring" style="border:3px solid #111"></span>前ブロックされている</div>
-      <div>バッジ: <b>PD</b>=ペースダウン / <b>PU</b>=ペースアップ / <b>EX</b>=ペースアップEX / <b>SU</b>=スピードアップ / <b>OT</b>=追い抜き（ポジションキープ）</div>
+      <div>バッジ: <b>PD</b>=ペースダウン / <b>PU</b>=ペースアップ / <b>EX</b>=ペースアップEX / <b>SU</b>=スピードアップ / <b>OT</b>=追い抜き（ポジションキープ） / <b>追比</b>=追い比べ中</div>
     </div>
   </div>
 </div>
@@ -349,15 +349,24 @@ function draw() {
     ctx.font = isHl ? "bold 10px sans-serif" : "9px sans-serif";
     ctx.fillStyle = isHl ? "#000" : "rgba(30,30,30,0.75)";
     ctx.fillText(meta.name, cx - rx, cy - ry - 8);
-    // PKバッジ
-    if (pk > 0 && PK_LABELS[pk]) {
-      ctx.font = "bold 8px sans-serif";
-      const label = PK_LABELS[pk];
-      const tw = ctx.measureText(label).width + 4;
-      ctx.fillStyle = "#334155";
-      ctx.fillRect(cx - tw / 2, cy + ry + 2, tw, 10);
-      ctx.fillStyle = "#fff";
-      ctx.fillText(label, cx - tw / 2 + 2, cy + ry + 10);
+    // PKバッジ＋追比バッジ（flags ビット8 = 追い比べ中）
+    {
+      const badges = [];
+      if (pk > 0 && PK_LABELS[pk]) badges.push({ label: PK_LABELS[pk], color: "#334155" });
+      if (flags & 8) badges.push({ label: "追比", color: "#0e7490" });
+      if (badges.length) {
+        ctx.font = "bold 8px sans-serif";
+        const widths = badges.map((b) => ctx.measureText(b.label).width + 4);
+        const totalW = widths.reduce((a, b) => a + b, 0) + (badges.length - 1) * 2;
+        let bx = cx - totalW / 2;
+        badges.forEach((b, bi) => {
+          ctx.fillStyle = b.color;
+          ctx.fillRect(bx, cy + ry + 2, widths[bi], 10);
+          ctx.fillStyle = "#fff";
+          ctx.fillText(b.label, bx + 2, cy + ry + 10);
+          bx += widths[bi] + 2;
+        });
+      }
     }
   });
 
@@ -411,6 +420,7 @@ function draw() {
     if (a[3] & 1) states.push("掛かり");
     if (a[3] & 2) states.push("スパート");
     if (a[3] & 4) states.push("ブロック");
+    if (a[3] & 8) states.push("追い比べ");
     if (a[4] > 0) states.push(PK_NAMES[a[4]] ?? "");
     return `<tr data-idx="${i}" class="${i === highlight ? "hl" : ""}">
       <td>${rank[i]}</td>
