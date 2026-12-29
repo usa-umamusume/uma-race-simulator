@@ -126,6 +126,25 @@ async function loadData() {
     if (e.upper) linkageByMember.set(String(e.upper.utoolsId), { series: i, tier: 1 });
     if (e.gold) linkageByMember.set(String(e.gold.utoolsId), { series: i, tier: 2 });
   });
+  // 脚質条件を持つ一般スキルの索引（要件U）: 脚質 -> [utoolsId]
+  // static な runningStyle 条件にその脚質を含むブロックが1つでもあれば対象
+  // （「中距離・差し」のような複合条件も含む。tab2Excluded は除く）
+  const styleSkillIds = new Map();
+  for (const r of general.records) {
+    if (r.tab2Excluded) continue;
+    const styles = new Set();
+    for (const b of r.blocks ?? []) {
+      for (const nc of b.normalizedConditions ?? []) {
+        if (nc.role === "static" && nc.type === "runningStyle") {
+          for (const s of nc.styles ?? []) styles.add(s);
+        }
+      }
+    }
+    for (const s of styles) {
+      if (!styleSkillIds.has(s)) styleSkillIds.set(s, []);
+      styleSkillIds.get(s).push(String(r.utoolsId));
+    }
+  }
   // サポカ名の旧表記→新表記の読み替え（要件L。保存済み設計・セーブURL用）
   const supportNameMigration = new Map();
   for (const c of supports.data) {
@@ -140,6 +159,7 @@ async function loadData() {
     linkageByGold,
     linkageByEvo,
     linkageByMember,
+    styleSkillIds,
     supportNameMigration,
     awakening: awakening.data,
     racePassives: racePassives.data,
@@ -377,6 +397,11 @@ function buildEntries() {
     const key = `${S.season}｜${WEATHER_KEY[S.weather] ?? S.weather}｜${GROUND_KEY[S.track]}`;
     for (const s of D.condPassives[key]?.skills ?? []) addGeneral(s.ref.utoolsId, false);
   }
+  // 脚質条件スキル（要件U）: 選択中の脚質を static な脚質条件に含む一般スキルを
+  // 全て追加する。既存の取得元と重なる場合は addGeneral 側で1件に統合され、
+  // 太枠は既存取得元側が優先される（後から来た false では落とさない）。
+  // 初期 ON/OFF は addGeneral 内の matchesConditions（距離・バ場・脚質の複合判定）。
+  for (const id of D.styleSkillIds.get(env.style) ?? []) addGeneral(id, false);
 
   const base = [...map.values()];
   // 進化スキル（要件P）: 別エントリとして追加せず、元の金のエントリを
@@ -499,8 +524,27 @@ function closeComboLists() {
     ?.querySelectorAll(".combo-list")
     .forEach((el) => (el.style.display = "none"));
 }
-function applyComboValue(kind, rawValue) {
+// 入力値を「確定できる値」へ解決する。空欄は確定値 ""（クリア）。
+// 候補に実在する名前（サポカは旧表記の読み替え後）だけを確定対象とし、
+// 部分入力のような中途半端な文字列は null（確定しない）を返す（要件T）。
+function comboKnownValue(kind, rawValue) {
   const value = (rawValue ?? "").trim().replace(/^★/, "");
+  if (!value) return "";
+  if (kind === "uma" || kind.startsWith("inherit:")) {
+    return D.uniqueByName.has(value) ? value : null;
+  }
+  if (kind.startsWith("support:")) {
+    // 旧表記の名前が保存・入力されていたら新表記へ読み替える（要件L）
+    const name = D.supportNameMigration.get(value) ?? value;
+    return D.supports.some((c) => c.name === name) ? name : null;
+  }
+  return value;
+}
+function applyComboValue(kind, rawValue) {
+  const value = comboKnownValue(kind, rawValue);
+  // 部分入力は確定しない（要件T: blur 由来の change が候補タップより先に
+  // 走っても、部分文字列で状態を上書きしたり再描画で候補を消したりしない）
+  if (value === null) return;
   if (kind === "uma") {
     S.umaName = value;
     return;
@@ -511,13 +555,23 @@ function applyComboValue(kind, rawValue) {
   }
   if (kind.startsWith("support:")) {
     const i = Number(kind.slice(8));
-    // 旧表記の名前が保存・入力されていたら新表記へ読み替える（要件L）
-    const name = value ? (D.supportNameMigration.get(value) ?? value) : null;
+    const name = value || null;
     if (S.supports[i].name !== name) {
       S.supports[i] = { name, golds: [] };
       render();
     }
   }
+}
+// 候補の選択を確定させる。pointerdown で処理済みの場合は、後続の click で
+// 二重に処理しないための記録（kind + value + 時刻）。
+let comboLastPick = null;
+function pickComboItem(item) {
+  const kind = item.dataset.comboItem;
+  const input = comboInputEl(kind);
+  if (input) input.value = item.dataset.value;
+  closeComboLists();
+  applyComboValue(kind, item.dataset.value);
+  comboLastPick = { kind, value: item.dataset.value, at: Date.now() };
 }
 function wireCombos(root) {
   root.querySelectorAll("[data-combo-input]").forEach((input) => {
@@ -537,14 +591,30 @@ function wireCombos(root) {
     });
   });
   root.querySelectorAll("[data-combo-list]").forEach((list) => {
+    // 要件T: 候補の選択は pointerdown で確定させる。実ブラウザでは候補への
+    // タップ/マウス押下で pointerdown が入力欄の blur（→ change）より先に
+    // 発火する。ここで preventDefault して blur 自体も抑え、確定処理まで
+    // 済ませることで、change 由来の再描画で候補要素が消えて click が
+    // 届かなくなる競合を断つ。click はフォールバックとして残し、
+    // pointerdown 処理済みのものは二重処理しない。
+    list.addEventListener("pointerdown", (ev) => {
+      const item = ev.target.closest("[data-combo-item]");
+      if (!item) return;
+      ev.preventDefault();
+      pickComboItem(item);
+    });
     list.addEventListener("click", (ev) => {
       const item = ev.target.closest("[data-combo-item]");
       if (!item) return;
-      const kind = item.dataset.comboItem;
-      const input = comboInputEl(kind);
-      if (input) input.value = item.dataset.value;
-      closeComboLists();
-      applyComboValue(kind, item.dataset.value);
+      if (
+        comboLastPick &&
+        comboLastPick.kind === item.dataset.comboItem &&
+        comboLastPick.value === item.dataset.value &&
+        Date.now() - comboLastPick.at < 700
+      ) {
+        return;
+      }
+      pickComboItem(item);
     });
   });
 }
