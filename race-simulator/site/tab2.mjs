@@ -126,24 +126,36 @@ async function loadData() {
     if (e.upper) linkageByMember.set(String(e.upper.utoolsId), { series: i, tier: 1 });
     if (e.gold) linkageByMember.set(String(e.gold.utoolsId), { series: i, tier: 2 });
   });
-  // 脚質条件を持つ一般スキルの索引（要件U）: 脚質 -> [utoolsId]
-  // static な runningStyle 条件にその脚質を含むブロックが1つでもあれば対象
-  // （「中距離・差し」のような複合条件も含む。tab2Excluded は除く）
+  // 条件ピックアップの索引（要件U→X・Y）: 軸ごとの 条件値 -> [utoolsId]
+  // 対象は白スキル＋◎スキル（レアリティR）のみで、金（SR/UR）は含まない
+  // （要件X）。static な条件にその値を含むブロックが1つでもあれば対象
+  // （「中距離・差し」のような複合条件も含む。tab2Excluded は除く）。
+  // 軸は3つ: 脚質（runningStyle）・バ場（surface）・距離区分（raceDistance）。
   const styleSkillIds = new Map();
+  const surfaceSkillIds = new Map();
+  const distanceSkillIds = new Map();
+  const pushPickup = (map, v, id) => {
+    if (!map.has(v)) map.set(v, []);
+    map.get(v).push(id);
+  };
   for (const r of general.records) {
     if (r.tab2Excluded) continue;
+    if (r.rarity === "SR" || r.rarity === "UR") continue; // 要件X: 金はピックアップ対象外
     const styles = new Set();
+    const surfaces = new Set();
+    const categories = new Set();
     for (const b of r.blocks ?? []) {
       for (const nc of b.normalizedConditions ?? []) {
-        if (nc.role === "static" && nc.type === "runningStyle") {
-          for (const s of nc.styles ?? []) styles.add(s);
-        }
+        if (nc.role !== "static") continue;
+        if (nc.type === "runningStyle") for (const s of nc.styles ?? []) styles.add(s);
+        else if (nc.type === "surface") for (const s of nc.surfaces ?? []) surfaces.add(s);
+        else if (nc.type === "raceDistance") for (const s of nc.categories ?? []) categories.add(s);
       }
     }
-    for (const s of styles) {
-      if (!styleSkillIds.has(s)) styleSkillIds.set(s, []);
-      styleSkillIds.get(s).push(String(r.utoolsId));
-    }
+    const id = String(r.utoolsId);
+    for (const s of styles) pushPickup(styleSkillIds, s, id);
+    for (const s of surfaces) pushPickup(surfaceSkillIds, s, id);
+    for (const s of categories) pushPickup(distanceSkillIds, s, id);
   }
   // サポカ名の旧表記→新表記の読み替え（要件L。保存済み設計・セーブURL用）
   const supportNameMigration = new Map();
@@ -160,6 +172,8 @@ async function loadData() {
     linkageByEvo,
     linkageByMember,
     styleSkillIds,
+    surfaceSkillIds,
+    distanceSkillIds,
     supportNameMigration,
     awakening: awakening.data,
     racePassives: racePassives.data,
@@ -256,6 +270,30 @@ function matchesConditions(blocks, env) {
       return true;
     }),
   );
+}
+
+// 要件Z: 速度効果が全て「弱い」かどうか。
+// 全ブロックの目標速度（targetSpeed）・現在速度（currentSpeed）効果を調べ、
+// 1つでも速度効果があり、かつ全ての速度効果が次のどちらかに当てはまる場合に
+// true を返す:
+//   - 持続時間 ≤2.4s かつ 効果量 ≤0.15
+//   - 効果量 ≤0.05 かつ 持続時間 ≤4s
+// 効果量・持続時間（ブロックの durationSec）のどちらかが不明な効果は
+// 「弱い」と判定しない（false を返す）。速度効果を持たないスキルは対象外。
+function allSpeedEffectsWeak(blocks) {
+  let found = false;
+  for (const b of blocks ?? []) {
+    for (const e of b.effects ?? []) {
+      if (e.type !== "targetSpeed" && e.type !== "currentSpeed") continue;
+      found = true;
+      const v = e.value;
+      const d = b.durationSec;
+      if (typeof v !== "number" || typeof d !== "number") return false;
+      const weak = (d <= 2.4 && v <= 0.15) || (v <= 0.05 && d <= 4);
+      if (!weak) return false;
+    }
+  }
+  return found;
 }
 
 function effectSummary(blocks) {
@@ -397,13 +435,26 @@ function buildEntries() {
     const key = `${S.season}｜${WEATHER_KEY[S.weather] ?? S.weather}｜${GROUND_KEY[S.track]}`;
     for (const s of D.condPassives[key]?.skills ?? []) addGeneral(s.ref.utoolsId, false);
   }
-  // 脚質条件スキル（要件U）: 選択中の脚質を static な脚質条件に含む一般スキルを
-  // 全て追加する。既存の取得元と重なる場合は addGeneral 側で1件に統合され、
+  // 条件ピックアップ（要件U→X・Y）: 選択中の脚質・バ場・距離区分を static な
+  // 条件に含む白＋◎スキルを3軸の和集合として全て追加する（金は対象外）。
+  // 既存の取得元と重なる場合は addGeneral 側で1件に統合され、
   // 太枠は既存取得元側が優先される（後から来た false では落とさない）。
   // 初期 ON/OFF は addGeneral 内の matchesConditions（距離・バ場・脚質の複合判定）。
   for (const id of D.styleSkillIds.get(env.style) ?? []) addGeneral(id, false);
+  for (const id of D.surfaceSkillIds.get(env.surface) ?? []) addGeneral(id, false);
+  for (const id of D.distanceSkillIds.get(env.category) ?? []) addGeneral(id, false);
 
   const base = [...map.values()];
+  // 要件Z: 太枠でない一般スキル（方針・パッシブ・各ピックアップ由来を含む）の
+  // うち、速度効果が全て弱いものは、条件判定で ON になる場合でも初期OFFにする。
+  // 継承固有（cat=inherited）は対象外。進化はこの後の差し替えで元の金の
+  // ON/OFF を引き継ぐ従来仕様どおりとし、進化自体は判定対象にしない。
+  // リストアップ後の手動 ON/OFF は従来どおり可能（初期状態の制御のみ）。
+  for (const e of base) {
+    if (e.cat !== "general" || e.thick || !e.on) continue;
+    const rec = D.generalById.get(e.ref.utoolsId);
+    if (rec && allSpeedEffectsWeak(rec.blocks)) e.on = false;
+  }
   // 進化スキル（要件P）: 別エントリとして追加せず、元の金のエントリを
   // その場で差し替える。キー・ON/OFF は金のエントリのまま引き継がれ、
   // SP は元の金の単体SP、選択を外せば金の表示に戻る。
