@@ -66,6 +66,8 @@
   .mob-slot { position: relative; background: #f0f0f0; border: 1px dashed #aaa; border-radius: 6px;
     padding: 8px 8px 8px 46px; margin-bottom: 6px; min-height: 44px; color: #555; font-size: 14px; }
   .mob-slot .num-badge { border-color: #888; color: #666; }
+  .shared-badge { display: inline-block; background: #1E7D3A; color: #fff; font-size: 11px;
+    font-weight: bold; border-radius: 3px; padding: 1px 6px; vertical-align: 2px; }
 
   /* 発走まわり */
   .run-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 12px 0; }
@@ -353,6 +355,7 @@
   <p><button id="backToSimBtn" class="small">← レース／シミュへ戻る</button></p>
 <fieldset>
   <legend>カスタム個体の管理</legend>
+  <p id="sharedNote" class="note"></p>
   <div id="customFilterArea"></div>
   <div id="customList"><span class="note">読み込み中…</span></div>
   <p><button id="newCustomBtn">＋ 新規作成</button> <span id="customStatus"></span></p>

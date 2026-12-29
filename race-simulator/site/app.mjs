@@ -19,6 +19,7 @@ import {
 import { totalRevenue, buildSeries, contributorsAt, drawGraph, REV_CLASSES } from "./bashin-graph.mjs";
 import { buildSaveUrl, copyTextToClipboard, decodeSave, saveUrlFromHash } from "./save-url.mjs";
 import { initTab2, activateTab2, getTab2SaveData, applyTab2SaveData, refreshTab2Bar } from "./tab2.mjs";
+import { fetchSharedCustoms, upsertSharedCustom, deleteSharedCustom } from "./shared-customs.mjs";
 
 const $ = (id) => document.getElementById(id);
 const worker = new Worker(new URL("worker.mjs", import.meta.url), { type: "module" });
@@ -85,15 +86,72 @@ $("edRegName").innerHTML = MEMBER_NAMES.map(
 ).join("");
 
 let customs = loadCustoms();
+
+// ---------------------------------------------------------------------------
+// カスタム個体の共有（GAS中継、shared-customs.mjs）
+// 共有個体は customs へマージして表示する（shared:true が付く）。同一idが
+// ローカルにもある場合は共有側を正とする。共有側で削除された個体は、
+// ローカルに残っている共有由来のコピーも一覧から落とす。
+// ---------------------------------------------------------------------------
+let sharedStatus = "pending"; // 'pending' | 'ok' | 'error'
+let sharedRefreshSeq = 0;
+
+function mergeSharedItems(items) {
+  const ids = new Set(items.map((c) => c.id));
+  customs = customs.filter((c) => !c.shared || ids.has(c.id));
+  for (const item of items) {
+    const norm = {
+      ...item,
+      registerName: MEMBER_NAMES.includes(item.registerName) ? item.registerName : "※サ外",
+      freeNote: item.freeNote ?? "",
+      shared: true,
+    };
+    const idx = customs.findIndex((c) => c.id === norm.id);
+    if (idx >= 0) customs[idx] = norm;
+    else customs.push(norm);
+  }
+}
+
+async function refreshSharedCustoms(force = false) {
+  const seq = ++sharedRefreshSeq;
+  const res = await fetchSharedCustoms({ force });
+  if (seq !== sharedRefreshSeq) return; // 古い取得結果は捨てる
+  if (res.ok) {
+    sharedStatus = "ok";
+    mergeSharedItems(res.items);
+    saveCustoms();
+    renderSlots();
+  } else {
+    sharedStatus = "error";
+  }
+  renderCustoms();
+  if (modalSlot != null) renderSlotModal();
+}
+
+// 保存した個体を共有へも反映する。失敗してもローカル保存は維持し、
+// 指定された要素へ小さく失敗を伝える。
+function pushSharedUpsert(custom, noteEl) {
+  upsertSharedCustom(custom).then((r) => {
+    if (r.ok) {
+      custom.shared = true;
+      saveCustoms();
+      renderCustoms();
+      if (modalSlot != null) renderSlotModal();
+    } else if (noteEl) {
+      noteEl.textContent += "（共有への反映に失敗しました。この端末には保存されています）";
+    }
+  });
+}
+
 let idCounter = 0;
 function newId() {
   idCounter += 1;
   return `c${Date.now().toString(36)}${idCounter}`;
 }
 
-// worker へ送る形（内部 id を落としたプリセット形式）
+// worker へ送る形（内部 id と共有フラグを落としたプリセット形式）
 function toPresetForm(c) {
-  const { id, ...rest } = c;
+  const { id, shared, ...rest } = c;
   return rest;
 }
 
@@ -323,6 +381,7 @@ let modalMember = null; // null = メンバー一覧（初期表示）
 function openSlotModal(i) {
   modalSlot = i;
   modalMember = null;
+  refreshSharedCustoms(); // 開くたびに共有一覧を取り込む（5分キャッシュ内は即時）
   renderSlotModal();
   $("slotModal").style.display = "";
 }
@@ -340,6 +399,9 @@ function renderSlotModal() {
       .map((p) => row(`preset:${p.presetName}`, p.presetName, `${p.umaName} / ${p.style}`, cur?.kind === "preset" && cur.name === p.presetName))
       .join("");
     html += `<h3>カスタム登録個体（メンバー別）</h3>`;
+    if (sharedStatus === "error") {
+      html += `<div class="note">共有個体を取得できませんでした（この端末の個体のみ表示しています）</div>`;
+    }
     if (customs.length) {
       html += MEMBER_NAMES.map((m) => {
         const n = customs.filter((c) => c.registerName === m).length;
@@ -358,7 +420,7 @@ function renderSlotModal() {
             row(
               `custom:${c.id}`,
               c.presetName,
-              `${c.umaName ?? ""} / ${c.style ?? ""}${c.freeNote ? ` / ${c.freeNote}` : ""}`,
+              `${c.umaName ?? ""} / ${c.style ?? ""}${c.freeNote ? ` / ${c.freeNote}` : ""}${c.shared ? " / 共有" : ""}`,
               cur?.kind === "custom" && cur.id === c.id,
             ),
           )
@@ -797,6 +859,7 @@ worker.onmessage = (ev) => {
     renderTilePicker();
     renderSlots();
     renderCustoms();
+    refreshSharedCustoms(); // 起動時に共有一覧を取り込む（失敗しても継続）
     initTab2({
       courses,
       isActive: () => currentView === "tab2",
@@ -806,6 +869,7 @@ worker.onmessage = (ev) => {
         customs.push(saved);
         saveCustoms();
         renderCustoms();
+        pushSharedUpsert(saved, $("t2RegisterStatus")); // 共有へも反映（失敗時はタブ2の状態欄へ小さく表示）
         // 最初の空き枠へセットする（LoH では6枠目まで）
         const limit = sim.format === "loh" ? 6 : 9;
         const free = sim.slots.findIndex((s, i) => !s && i < limit);
@@ -936,6 +1000,7 @@ function showView(v) {
     $("t2SpBar").style.display = "none";
   }
   if (v === "tab3") renderFactorList();
+  if (v === "preset") refreshSharedCustoms();
   window.scrollTo({ top: 0 });
 }
 
@@ -1102,6 +1167,19 @@ $("saveBtn").addEventListener("click", async () => {
 // ---------------------------------------------------------------------------
 let customMemberFilter = "全て";
 function renderCustoms() {
+  const sharedNote = $("sharedNote");
+  if (sharedNote) {
+    if (sharedStatus === "error") {
+      sharedNote.textContent = "共有個体を取得できませんでした（この端末に保存された個体のみ表示しています）";
+    } else if (sharedStatus === "ok") {
+      const n = customs.filter((c) => c.shared).length;
+      sharedNote.textContent = n
+        ? `共有個体 ${n}件 を表示しています（保存・削除は全員の共有にも反映されます）`
+        : "共有個体はまだ登録されていません（保存した個体は自動で共有されます）";
+    } else {
+      sharedNote.textContent = "";
+    }
+  }
   const filterArea = $("customFilterArea");
   if (filterArea) {
     filterArea.innerHTML =
@@ -1130,7 +1208,7 @@ function renderCustoms() {
           (c.inheritedUniques?.length ?? 0) +
           (c.skills?.length ?? 0);
         return (
-          `<div class="customRow"><strong>${escapeHtml(c.presetName)}</strong>` +
+          `<div class="customRow"><strong>${escapeHtml(c.presetName)}</strong>${c.shared ? ' <span class="shared-badge">共有</span>' : ""}` +
           `（${escapeHtml(c.registerName ?? "※サ外")} / ${escapeHtml(c.umaName ?? "")} / ${escapeHtml(c.style ?? "")} / スキル${nSkills}件） ` +
           `<button class="small" data-act="edit" data-id="${c.id}">編集</button> ` +
           `<button class="small" data-act="copy" data-id="${c.id}">複製</button> ` +
@@ -1466,11 +1544,20 @@ $("customList").addEventListener("click", (ev) => {
   }
   if (act === "delete") {
     if (!confirm(`カスタム個体「${c.presetName}」を削除しますか？`)) return;
+    const wasShared = !!c.shared;
     customs = customs.filter((x) => x.id !== c.id);
     if (editingId === c.id) closeEditor();
     saveCustoms();
     renderCustoms();
     renderSlots();
+    // 共有済みの個体は共有側からも削除する（ローカルのみの個体は送らない）
+    if (wasShared) {
+      deleteSharedCustom(c.id).then((r) => {
+        if (!r.ok) {
+          $("customStatus").textContent = `「${c.presetName}」をこの端末から削除しました（共有への反映に失敗しました）`;
+        }
+      });
+    }
   }
 });
 
@@ -1493,21 +1580,25 @@ $("skillResults").addEventListener("click", (ev) => {
 $("saveCustomBtn").addEventListener("click", () => {
   try {
     const data = collectEditor();
+    let savedObj = null;
     if (editingId) {
       const idx = customs.findIndex((c) => c.id === editingId);
       if (idx < 0) throw new Error("編集対象の個体が見つかりません");
       const clash = customs.some((c) => c.id !== editingId && c.presetName === data.presetName);
       if (clash) data.presetName = uniqueCustomName(data.presetName);
       customs[idx] = { id: editingId, ...data };
+      savedObj = customs[idx];
     } else {
       data.presetName = uniqueCustomName(data.presetName);
-      customs.push({ id: newId(), ...data });
+      savedObj = { id: newId(), ...data };
+      customs.push(savedObj);
     }
     saveCustoms();
     renderCustoms();
     renderSlots();
     closeEditor();
     $("customStatus").textContent = `「${data.presetName}」を保存しました`;
+    pushSharedUpsert(savedObj, $("customStatus")); // 共有へも反映（失敗時は状態欄へ小さく表示）
   } catch (e) {
     $("editorError").textContent = e.message;
   }
