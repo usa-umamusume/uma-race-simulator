@@ -2,7 +2,7 @@
 // 計算は worker.mjs（Web Worker）側でエンジンを回し、画面は固まらない。
 // 構成: 固定ヘッダー（サイト名／タブ名／セーブ）＋ 3タブの固定フッター。
 //   タブ1 レース／シミュ（新デザイン。スロット選択・五角形の発走ボタン・
-//     結果カード・スキル発動表・バ身収益グラフ・リプレイ導線）
+//     結果カード・スキル発動表・vtグラフ・リプレイ導線）
 //   タブ2 育成設計／サポート（tab2.mjs。デフォルトで開くタブ）
 //   タブ3 因子設計／サマリ（準備中。タブ2の登録内容の一覧のみ）
 //   プリセット登録ビュー（カスタム個体の管理・編集のみ。要件Bで
@@ -16,7 +16,7 @@ import {
   sortForPreview,
   toSkillRefs,
 } from "./bulk-register.mjs";
-import { totalRevenue, buildSeries, contributorsAt, drawGraph, REV_CLASSES } from "./bashin-graph.mjs";
+import { VT_CLASSES, buildVtSeries, drawVtGraph, windowContributionM, vtDurationSec, vtMaxWinStart } from "./vt-graph.mjs";
 import { buildSaveUrl, copyTextToClipboard, decodeSave, saveUrlFromHash } from "./save-url.mjs";
 import { initTab2, activateTab2, getTab2SaveData, applyTab2SaveData, refreshTab2Bar } from "./tab2.mjs";
 import { fetchSharedCustoms, upsertSharedCustom, deleteSharedCustom } from "./shared-customs.mjs";
@@ -596,8 +596,34 @@ function skillDisplayName(s) {
   return name.length > 9 ? `${name.slice(0, 9)}…` : name;
 }
 
-// スキルパネル（グラフ＋発動表）の状態: runner index -> {mode, center, skillKey}
-const panelState = new Map();
+// 詳細表示（番号ボタンで開く）の状態。開いている runner index と、
+// 個体ごとの詳細状態 { winStart（秒）, sort（null | 'desc' | 'asc'） }
+let detailIdx = null;
+const detailState = new Map();
+function detailStateFor(idx, r) {
+  if (!detailState.has(idx)) {
+    detailState.set(idx, { winStart: 0, sort: null, maxStart: vtMaxWinStart(r.vtGraph) });
+  }
+  return detailState.get(idx);
+}
+
+// 結果サマリの行（名前・勝率/平均タイム・温存率/必要回復量・着分布帯）。
+// 結果カードと詳細表示で共用する
+function summaryLinesHtml(r, rankCols) {
+  const st = r.staminaStats;
+  const rowMax = Math.max(0, ...r.rankCounts);
+  const cells = Array.from({ length: rankCols }, (_, i) => {
+    const n = r.rankCounts[i] ?? 0;
+    return `<div class="rc-cell" style="background:${rankCellColorRed(n, rowMax)}">${n}</div>`;
+  }).join("");
+  return (
+    `<div><b>${escapeHtml(r.name)}</b></div>` +
+    `<div>勝率：${(r.winRate * 100).toFixed(2)}% ｜ 平均タイム：${r.avgFinishTimeSec != null ? r.avgFinishTimeSec.toFixed(2) + "S" : "-"}</div>` +
+    `<div>温存率：${st ? (st.staminaKeepRate * 100).toFixed(2) + "%" : "-"} ｜ 必要回復量：${st ? st.staminaKeepRecoveryPct.toFixed(2) + "%" : "-"}</div>` +
+    `<div class="rc-rank-label">${escapeHtml(r.name)}の着分布（1〜${rankCols}位）</div>` +
+    `<div class="rankband" style="grid-template-columns: repeat(${rankCols}, 1fr)">${cells}</div>`
+  );
+}
 
 function renderResult(result) {
   lastResult = result;
@@ -612,6 +638,8 @@ function renderResult(result) {
 
   let html = `<h2>発走結果（番号を押すとスキル発動表が表示されます）</h2>`;
   html += `<div class="note">結果（${result.trials}試行 / シード ${result.seed}）　未評価・未適用として記録された項目: ${result.unevaluated.length ? escapeHtml(result.unevaluated.join(", ")) : "なし"}</div>`;
+  // 詳細表示の置き場所（番号ボタンで開閉し、ヘッダー下に sticky で固定される）
+  html += `<div id="runnerDetail" class="runner-detail skill-panel" style="display:none"></div>`;
   let lastTeam = undefined;
   for (const { r, idx } of ordered) {
     const teamKey = r.team ?? "";
@@ -621,23 +649,10 @@ function renderResult(result) {
       html += `<div class="team-band" ${r.team ? "" : 'style="background:#666"'}>${heading}</div>`;
     }
     const num = numByIndex.get(idx);
-    const rowMax = Math.max(0, ...r.rankCounts);
-    const cells = Array.from({ length: rankCols }, (_, i) => {
-      const n = r.rankCounts[i] ?? 0;
-      return `<div class="rc-cell" style="background:${rankCellColorRed(n, rowMax)}">${n}</div>`;
-    }).join("");
-    const st = r.staminaStats;
     html +=
       `<div class="runner-card"><div class="rc-flex">` +
       `<button class="rc-num" data-rcnum="${idx}" title="スキル発動表を開く">${num}</button>` +
-      `<div class="rc-lines">` +
-      `<div><b>${escapeHtml(r.name)}</b></div>` +
-      `<div>勝率：${(r.winRate * 100).toFixed(2)}% ｜ 平均タイム：${r.avgFinishTimeSec != null ? r.avgFinishTimeSec.toFixed(2) + "S" : "-"}</div>` +
-      `<div>温存率：${st ? (st.staminaKeepRate * 100).toFixed(2) + "%" : "-"} ｜ 必要回復量：${st ? st.staminaKeepRecoveryPct.toFixed(2) + "%" : "-"}</div>` +
-      `<div class="rc-rank-label">${escapeHtml(r.name)}の着分布（1〜${rankCols}位）</div>` +
-      `<div class="rankband" style="grid-template-columns: repeat(${rankCols}, 1fr)">${cells}</div>` +
-      `</div></div>` +
-      `<div class="skill-panel" id="spanel-${idx}" style="display:none"></div></div>`;
+      `<div class="rc-lines">${summaryLinesHtml(r, rankCols)}</div></div></div>`;
   }
   area.innerHTML = html;
 
@@ -665,112 +680,141 @@ $("resultArea").addEventListener("click", async (ev) => {
     }
     return;
   }
-  const btn = ev.target.closest("button[data-rcnum]");
-  if (btn) {
-    const idx = Number(btn.dataset.rcnum);
-    const panel = $(`spanel-${idx}`);
-    const open = panel.style.display !== "none";
-    // 他のパネルは閉じて、押したものだけを開く
-    document.querySelectorAll(".skill-panel").forEach((p) => (p.style.display = "none"));
-    document.querySelectorAll(".rc-num").forEach((b) => b.classList.remove("open"));
-    if (!open) {
-      panel.style.display = "";
-      btn.classList.add("open");
-      renderSkillPanel(idx);
+  const sortBtn = ev.target.closest("button[data-sort]");
+  if (sortBtn) {
+    const idx = Number(sortBtn.dataset.runner);
+    const st = detailState.get(idx);
+    if (st && detailIdx === idx) {
+      st.sort = sortBtn.dataset.sort;
+      renderDetailTable(idx);
+      updateSortButtons(idx);
     }
     return;
   }
-  const row = ev.target.closest("tr[data-skillkey]");
-  if (row) {
-    const idx = Number(row.dataset.runner);
-    const st = panelState.get(idx);
-    if (st) {
-      st.skillKey = st.skillKey === row.dataset.skillkey ? null : row.dataset.skillkey;
-      renderSkillPanel(idx);
+  const btn = ev.target.closest("button[data-rcnum]");
+  if (btn) {
+    const idx = Number(btn.dataset.rcnum);
+    if (detailIdx === idx) {
+      // 同じ番号をもう一度押すと詳細を閉じて固定も解除する
+      closeDetail();
+    } else {
+      // 別の番号を押すと詳細の中身をそのウマ娘へ切り替える
+      detailIdx = idx;
+      document
+        .querySelectorAll(".rc-num")
+        .forEach((b) => b.classList.toggle("open", Number(b.dataset.rcnum) === idx));
+      const detail = $("runnerDetail");
+      detail.style.display = "";
+      renderDetail(idx);
+      detail.scrollIntoView({ block: "start" });
+      window.scrollBy(0, -56);
     }
+    return;
   }
 });
 
 $("resultArea").addEventListener("input", (ev) => {
-  const slider = ev.target.closest("input[data-graph-slider]");
+  const slider = ev.target.closest("input[data-vt-slider]");
   if (!slider) return;
-  const idx = Number(slider.dataset.graphSlider);
-  const st = panelState.get(idx);
-  if (!st) return;
-  st.center = Number(slider.value);
-  drawPanelGraph(idx);
+  const idx = Number(slider.dataset.vtSlider);
+  const st = detailState.get(idx);
+  if (!st || detailIdx !== idx) return;
+  st.winStart = Number(slider.value);
+  const label = $(`vtWinLabel-${idx}`);
+  if (label) label.textContent = winLabel(st.winStart);
+  drawDetailGraph(idx);
+  // 並び替えが有効なときは、窓の移動に合わせて表の行順も更新する
+  if (st.sort) renderDetailTable(idx);
 });
 
-$("resultArea").addEventListener("click", (ev) => {
-  const modeBtn = ev.target.closest("button[data-graph-mode]");
-  if (modeBtn) {
-    const idx = Number(modeBtn.dataset.graphMode.split(":")[0]);
-    const st = panelState.get(idx);
-    if (st) {
-      st.mode = modeBtn.dataset.graphMode.split(":")[1];
-      renderSkillPanel(idx);
-    }
-    return;
+// 詳細を閉じる（sticky の固定も解除される）
+function closeDetail() {
+  detailIdx = null;
+  const detail = $("runnerDetail");
+  if (detail) {
+    detail.style.display = "none";
+    detail.innerHTML = "";
   }
-  const canvas = ev.target.closest("canvas[data-graph-canvas]");
-  if (canvas) {
-    const idx = Number(canvas.dataset.graphCanvas);
-    const st = panelState.get(idx);
-    if (!st) return;
-    const rect = canvas.getBoundingClientRect();
-    const padL = 34;
-    const plotW = rect.width - padL - 8;
-    const m = ((ev.clientX - rect.left - padL) / plotW) * lastDistanceM;
-    st.center = Math.max(0, Math.min(lastDistanceM, Math.round(m / 10) * 10));
-    const slider = document.querySelector(`input[data-graph-slider="${idx}"]`);
-    if (slider) slider.value = st.center;
-    drawPanelGraph(idx);
-  }
-});
-
-function panelRevenue(idx, st) {
-  const r = lastResult.runners[idx];
-  if (!st.skillKey) return totalRevenue(r.skills);
-  const s = r.skills.find((x) => x.key === st.skillKey);
-  return s?.revenue ?? null;
+  document.querySelectorAll(".rc-num").forEach((b) => b.classList.remove("open"));
 }
 
-function renderSkillPanel(idx) {
-  const panel = $(`spanel-${idx}`);
+// スライダー窓の最小限の表記（例: 42.0〜43.0s）
+function winLabel(winStart) {
+  return `${winStart.toFixed(1)}〜${(winStart + 1).toFixed(1)}s`;
+}
+
+// 詳細表示の中身（サマリ → vtグラフ → スライダー → 並び替えボタン →
+// スキル表）を描く。スキル表の行部分は renderDetailTable が描き直す
+function renderDetail(idx) {
+  const detail = $("runnerDetail");
   const r = lastResult.runners[idx];
-  if (!panelState.has(idx)) {
-    panelState.set(idx, { mode: "window", center: Math.floor(lastDistanceM / 20) * 10, skillKey: null });
-  }
-  const st = panelState.get(idx);
-  const skills = sortSkillsForDisplay(r.skills);
-  const revenue = panelRevenue(idx, st);
-  const selSkill = st.skillKey ? r.skills.find((x) => x.key === st.skillKey) : null;
+  if (!detail || !r) return;
+  const st = detailStateFor(idx, r);
+  const rankCols = lastResult.runners.length;
+  const num = numByIndex.get(idx);
 
   let html = "";
-  // ---- バ身収益グラフ ----
-  html += `<h3 style="margin-top:2px">バ身収益${selSkill ? `（${escapeHtml(selSkill.name)}）` : "（全スキル合計）"}</h3>`;
-  if (revenue) {
-    const legend = REV_CLASSES.map(
-      (c) => `<span><span class="sw" style="background:${c.color}"></span>${c.label}（n=${revenue.counts[c.key] ?? 0}）</span>`,
+  // ---- 結果サマリ ----
+  html +=
+    `<div class="rc-flex">` +
+    `<div class="rc-num detail-badge">${num}</div>` +
+    `<div class="rc-lines">${summaryLinesHtml(r, rankCols)}</div></div>`;
+  // ---- vtグラフ（説明文は省き、凡例のみ） ----
+  if (r.vtGraph) {
+    const legend = VT_CLASSES.map(
+      (c) =>
+        `<span class="vt-legend-item"><span class="sw" style="background:${c.color}"></span>${c.label}（${r.vtGraph.counts[c.key] ?? 0}）</span>`,
     ).join("");
     html +=
-      `<div class="graph-legend">${legend}</div>` +
-      `<div class="graph-wrap"><canvas data-graph-canvas="${idx}"></canvas></div>` +
-      `<input type="range" data-graph-slider="${idx}" min="0" max="${lastDistanceM}" step="10" value="${st.center}" style="width:100%">` +
-      `<div style="display:flex;gap:6px;margin:4px 0">` +
-      `<button class="small" data-graph-mode="${idx}:window" ${st.mode === "window" ? "disabled" : ""}>区間（バ身/50m）</button>` +
-      `<button class="small" data-graph-mode="${idx}:cumulative" ${st.mode === "cumulative" ? "disabled" : ""}>累積（バ身）</button>` +
-      (selSkill ? `<span class="note">スキル行をもう一度押すと全スキル合計へ戻ります</span>` : `<span class="note">スキル行を押すとそのスキルだけのグラフになります</span>`) +
+      `<div class="graph-legend vt-legend">${legend}</div>` +
+      `<div class="graph-wrap"><canvas data-vt-canvas="${idx}"></canvas></div>` +
+      `<div class="vt-slider-row">` +
+      `<input type="range" data-vt-slider="${idx}" min="0" max="${st.maxStart}" step="0.5" value="${st.winStart}">` +
+      `<span class="vt-win-label" id="vtWinLabel-${idx}">${winLabel(st.winStart)}</span>` +
       `</div>` +
-      `<div class="graph-info" id="ginfo-${idx}"></div>` +
-      `<div class="note">速度系スキルの収益のみ（回復・デバフは含みません）。ブロック等で実際には進めなかった分も含む積分型の値です。着順別の線は勝敗との相関を示すもので、因果ではありません。</div>`;
-  } else if (selSkill) {
-    html += `<div class="note">${escapeHtml(selSkill.contribution?.label ?? "対象外")}のため、このスキルにはバ身収益グラフがありません。</div>`;
-  } else {
-    html += `<div class="note">積分型の対象スキルがありません。</div>`;
+      `<div class="detail-sort-row">` +
+      `<button class="small" data-sort="desc" data-runner="${idx}">発動スキルのうち秒間貢献度が高い順</button>` +
+      `<button class="small" data-sort="asc" data-runner="${idx}">発動スキルのうち秒間貢献度が低い順</button>` +
+      `</div>`;
   }
-
   // ---- スキル発動表 ----
+  html +=
+    `<p style="margin:6px 0"><button class="small" data-copy-table="${idx}">表をコピー</button> <span class="note" id="copyStatus-${idx}"></span></p>` +
+    `<div id="detailTable-${idx}"></div>` +
+    `<div class="note">各セルは上段が不発数、下段が不発率です。率は原因ごとの不発合計（賢さ不発／条件不発）を分母とするため、原因ごとに3区分の合計が100%になります。その原因の不発が0件の場合は「—」と表示します。「表をコピー」はこの個体の表をタブ区切りテキストでコピーします（スプレッドシートへ貼り付け可能）。</div>`;
+  detail.innerHTML = html;
+  renderDetailTable(idx);
+  updateSortButtons(idx);
+  drawDetailGraph(idx);
+}
+
+// 詳細で表示するスキルの並び。既定は従来順（カテゴリ・ID順）。
+// 並び替えが有効なときは、スライダー窓内で貢献度 > 0 のスキルを
+// 窓内貢献度（試行平均 m）の順に前へ出し、対象外のスキルは
+// 従来順のまま後ろに置く
+function sortedDetailSkills(idx, r) {
+  const base = sortSkillsForDisplay(r.skills);
+  const st = detailState.get(idx);
+  if (!st?.sort) return base;
+  const trials = lastResult.trials;
+  const withWin = base.map((s, i) => ({
+    s,
+    i,
+    w: windowContributionM(s, trials, st.winStart),
+  }));
+  const active = withWin.filter((x) => x.w != null && x.w > 0);
+  const rest = withWin.filter((x) => !(x.w != null && x.w > 0));
+  active.sort((a, b) => (st.sort === "desc" ? b.w - a.w : a.w - b.w) || a.i - b.i);
+  return [...active, ...rest].map((x) => x.s);
+}
+
+// スキル表を描く。見出しは固定の別表、本体だけがスクロールする
+// （列幅は colgroup で両表をそろえる）
+function renderDetailTable(idx) {
+  const wrap = $(`detailTable-${idx}`);
+  const r = lastResult?.runners[idx];
+  if (!wrap || !r) return;
+  const skills = sortedDetailSkills(idx, r);
   // 要件D: 3段カテゴリ（大=スキル不発数／率、中=1着勝利/2〜3着/4着以下、
   // 小=賢さ/条件）。各セルは上段=不発数・下段=不発率の2行表示。
   // 要件E: 中カテゴリ列にグラフ線色の薄色を敷く（CSSクラス fail-r*）。
@@ -779,8 +823,8 @@ function renderSkillPanel(idx) {
   const lines = skills
     .map((s) =>
       s.disabled === lastResult.trials
-        ? `<tr><td class="name">${escapeHtml(skillDisplayName(s))}</td><td colspan="7">無効 ${s.disabled}回</td></tr>`
-        : `<tr class="skill-row ${st.skillKey === s.key ? "selected" : ""}" data-skillkey="${escapeHtml(s.key)}" data-runner="${idx}">` +
+        ? `<tr data-skillkey="${escapeHtml(s.key)}"><td class="name">${escapeHtml(skillDisplayName(s))}</td><td colspan="7">無効 ${s.disabled}回</td></tr>`
+        : `<tr data-skillkey="${escapeHtml(s.key)}">` +
           `<td class="name">${escapeHtml(skillDisplayName(s))}</td>` +
           `<td>${s.activated + (s.forceActivated ?? 0)}</td>` +
           failCell("fail-r1", s.wisdomFail ?? 0, s.failRank1Wisdom ?? 0) +
@@ -792,47 +836,33 @@ function renderSkillPanel(idx) {
           `</tr>`,
     )
     .join("");
-  html +=
-    `<p style="margin:6px 0"><button class="small" data-copy-table="${idx}">表をコピー</button> <span class="note" id="copyStatus-${idx}"></span></p>` +
-    `<table><tr><th class="name" rowspan="3">スキル名</th><th rowspan="3">発動</th>` +
+  const cols = `<colgroup><col style="width:25%"><col style="width:9%"><col span="6" style="width:11%"></colgroup>`;
+  wrap.innerHTML =
+    `<table class="skill-table-head">${cols}<tr><th class="name" rowspan="3">スキル名</th><th rowspan="3">発動</th>` +
     `<th colspan="6">スキル不発数／率</th></tr>` +
     `<tr><th class="fail-r1" colspan="2">1着勝利</th><th class="fail-r23" colspan="2">2〜3着</th><th class="fail-r4" colspan="2">4着以下</th></tr>` +
-    `<tr><th class="fail-r1">賢さ</th><th class="fail-r1">条件</th><th class="fail-r23">賢さ</th><th class="fail-r23">条件</th><th class="fail-r4">賢さ</th><th class="fail-r4">条件</th></tr>${lines}</table>` +
-    `<div class="note">各セルは上段が不発数、下段が不発率です。率は原因ごとの不発合計（賢さ不発／条件不発）を分母とするため、原因ごとに3区分の合計が100%になります。その原因の不発が0件の場合は「—」と表示します。「表をコピー」はこの個体の表をタブ区切りテキストでコピーします（スプレッドシートへ貼り付け可能）。</div>`;
-  panel.innerHTML = html;
-  drawPanelGraph(idx);
+    `<tr><th class="fail-r1">賢さ</th><th class="fail-r1">条件</th><th class="fail-r23">賢さ</th><th class="fail-r23">条件</th><th class="fail-r4">賢さ</th><th class="fail-r4">条件</th></tr></table>` +
+    `<div class="skill-table-wrap"><table>${cols}${lines}</table></div>`;
 }
 
-function drawPanelGraph(idx) {
-  const panel = $(`spanel-${idx}`);
-  if (!panel || !lastResult) return;
-  const st = panelState.get(idx);
-  const canvas = panel.querySelector(`canvas[data-graph-canvas="${idx}"]`);
-  const info = $(`ginfo-${idx}`);
+// 並び替えボタンの有効状態（押された側を反転表示にする）
+function updateSortButtons(idx) {
+  const st = detailState.get(idx);
+  document
+    .querySelectorAll(`button[data-sort][data-runner="${idx}"]`)
+    .forEach((b) => b.classList.toggle("active", st?.sort === b.dataset.sort));
+}
+
+function drawDetailGraph(idx) {
+  const detail = $("runnerDetail");
+  if (!detail || !lastResult || detailIdx !== idx) return;
+  const st = detailState.get(idx);
+  const canvas = detail.querySelector(`canvas[data-vt-canvas="${idx}"]`);
   if (!st || !canvas) return;
   const r = lastResult.runners[idx];
-  const revenue = panelRevenue(idx, st);
-  if (!revenue) return;
-  const data = buildSeries(revenue, lastDistanceM, st.mode);
-  drawGraph(canvas, data, { distanceM: lastDistanceM, cursor: st.center, mode: st.mode });
-  if (info) {
-    const ci = data.centers.indexOf(st.center);
-    const vals = REV_CLASSES.map((c) => {
-      const v = ci >= 0 ? data.series[c.key][ci] : null;
-      return `${c.label}: ${v == null ? "—" : v.toFixed(2)}`;
-    }).join(" ｜ ");
-    let extra = "";
-    if (!st.skillKey) {
-      const tops = contributorsAt(r.skills, st.center, 5);
-      if (tops.length) {
-        extra = `<br>寄与スキル上位（全体）: ${tops.map((t) => `${escapeHtml(t.name)} ${t.bodies.toFixed(2)}`).join(" / ")}`;
-      }
-    }
-    info.innerHTML =
-      st.mode === "cumulative"
-        ? `中心 ${st.center}m（0〜${Math.min(lastDistanceM, st.center + 25)}m の累積）<br>${vals}${extra}`
-        : `中心 ${st.center}m（${Math.max(0, st.center - 25)}〜${Math.min(lastDistanceM, st.center + 25)}m の窓）<br>${vals}${extra}`;
-  }
+  if (!r.vtGraph) return;
+  const data = buildVtSeries(r.vtGraph);
+  if (data) drawVtGraph(canvas, data, { winStart: st.winStart });
 }
 
 // ---------------------------------------------------------------------------
@@ -896,7 +926,8 @@ worker.onmessage = (ev) => {
     $("runBtn").disabled = false;
     $("runBtnLabel").textContent = "この設定で発走！";
     $("status").textContent = "完了";
-    panelState.clear();
+    detailState.clear();
+    detailIdx = null;
     renderResult(msg.result);
     return;
   }

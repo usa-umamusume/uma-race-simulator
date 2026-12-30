@@ -128,7 +128,8 @@ async function loadData() {
   });
   // 条件ピックアップの索引（要件U→X・Y）: 軸ごとの 条件値 -> [utoolsId]
   // 対象は白スキル＋◎スキル（レアリティR）のみで、金（SR/UR）は含まない
-  // （要件X）。static な条件にその値を含むブロックが1つでもあれば対象
+  // （要件X）。例外として大逃げ（SR）は buildEntries 側で脚質=逃げの
+  // ときだけ候補へ追加する。static な条件にその値を含むブロックが1つでもあれば対象
   // （「中距離・差し」のような複合条件も含む。tab2Excluded は除く）。
   // 軸は3つ: 脚質（runningStyle）・バ場（surface）・距離区分（raceDistance）。
   const styleSkillIds = new Map();
@@ -443,6 +444,16 @@ function buildEntries() {
   for (const id of D.styleSkillIds.get(env.style) ?? []) addGeneral(id, false);
   for (const id of D.surfaceSkillIds.get(env.surface) ?? []) addGeneral(id, false);
   for (const id of D.distanceSkillIds.get(env.category) ?? []) addGeneral(id, false);
+  // 大逃げ（例外）: 一般スキルだが金（SR）のため、要件Xのピックアップ索引
+  // （白＋◎のみ）には含まれず、脚質ピックアップでも拾えない。脚質が「逃げ」
+  // の場合に限り候補へ追加し、初期状態は必ずOFFにする（条件判定でONに
+  // なる場合でもOFFを優先）。覚醒・サポカ・シナリオ金で太枠として出ている
+  // 場合は太枠側を優先し、初期状態も太枠側の判定のままにする。
+  if (env.style === "逃げ") {
+    addGeneral("202051", false); // 大逃げ（utoolsId 202051）
+    const oonige = map.get("g:202051");
+    if (oonige && !oonige.thick) oonige.on = false;
+  }
 
   const base = [...map.values()];
   // 要件Z: 太枠でない一般スキル（方針・パッシブ・各ピックアップ由来を含む）の

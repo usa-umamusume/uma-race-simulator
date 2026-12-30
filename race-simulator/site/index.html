@@ -102,6 +102,32 @@
   .graph-legend .sw { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 4px; }
   .graph-info { font-size: 12px; background: #F6F6F6; border-radius: 4px; padding: 6px 8px; line-height: 1.6; }
   .graph-wrap canvas { width: 100%; display: block; }
+
+  /* 詳細表示（番号ボタンで開く）: 結果エリアの上部に置き、サイト
+     ヘッダー（50px）の下へ sticky で固定する。閉じると固定も解除される */
+  .runner-detail { position: sticky; top: 50px; z-index: 40;
+    max-height: calc(100vh - 108px); overflow-y: auto;
+    box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+  .detail-badge { text-align: center; line-height: 44px; flex: none; }
+  /* vtグラフの凡例: 4区分（全体（80）等）がスマホ幅でも1行に収まるよう、
+     nowrap＋小さめのフォントと間隔にする */
+  .vt-legend { flex-wrap: nowrap; gap: 4px 10px; font-size: 11.5px; overflow: hidden; }
+  .vt-legend .sw { width: 10px; margin-right: 3px; }
+  .vt-legend-item { white-space: nowrap; }
+  @media (max-width: 480px) {
+    .vt-legend { font-size: 10.5px; gap: 4px 6px; }
+    .vt-legend .sw { width: 9px; margin-right: 2px; }
+  }
+  .vt-slider-row { display: flex; align-items: center; gap: 8px; margin: 2px 0 4px; }
+  .vt-slider-row input[type="range"] { flex: 1; min-width: 0; }
+  .vt-win-label { font-size: 12px; white-space: nowrap; }
+  .detail-sort-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0; }
+  .detail-sort-row button.active { background: #B82720; color: #fff; border-color: #B82720; }
+  /* スキル表: 見出し行は固定の別表にし、本体だけをスクロールさせる。
+     高さはスキル約3件分。列幅は colgroup で見出し表と本体表をそろえる */
+  .skill-panel table.skill-table-head { margin-bottom: 0; }
+  .skill-table-wrap { max-height: 264px; overflow-y: auto; }
+  .skill-table-wrap table { margin: 0; }
   .replay-btn { background: #B82720; color: #fff; border: none; border-radius: 6px;
     font-size: 15px; font-weight: bold; padding: 9px 20px; }
 
