@@ -334,6 +334,49 @@ self.onmessage = async (ev) => {
       self.postMessage({ type: "result", result });
       return;
     }
+    if (msg.type === "counterfactual") {
+      // 反実仮想（テスト版）: 対象個体から指定スキルだけを外し、
+      // 通常実行と同一のレース設定・試行回数・シードで再計算する。
+      // ベースラインは画面側が通常実行の結果を持っているため、ここでは
+      // 外した側の対象個体の集計だけを返す（差分は cf-format.mjs で取る）
+      const { course, setup, runners } = buildConfig(msg);
+      let lastPct = -1;
+      const result = runTrials(
+        { course, setup, runners },
+        {
+          trials: msg.settings.trials,
+          seed: msg.settings.seed,
+          excludeSkill: { runnerIndex: msg.runnerIndex, skillKey: msg.skillKey },
+          onProgress: (done, total) => {
+            const pct = Math.floor((done / total) * 100);
+            if (pct >= lastPct + 5 || done === total) {
+              lastPct = pct;
+              self.postMessage({
+                type: "cfProgress",
+                runnerIndex: msg.runnerIndex,
+                skillKey: msg.skillKey,
+                pct,
+              });
+            }
+          },
+        },
+      );
+      const agg = result.runners.find((r) => r.index === msg.runnerIndex);
+      if (!agg) throw new Error(`反実仮想の対象個体が見つかりません: ${msg.runnerIndex}`);
+      self.postMessage({
+        type: "cfResult",
+        runnerIndex: msg.runnerIndex,
+        skillKey: msg.skillKey,
+        without: {
+          wins: agg.wins,
+          winRate: agg.winRate,
+          avgRank: agg.avgRank,
+          avgFinishTimeSec: agg.avgFinishTimeSec,
+          avgGoalSpeed: agg.avgGoalSpeed,
+        },
+      });
+      return;
+    }
     if (msg.type === "replay") {
       const { course, setup, runners, rawCourse } = buildConfig(msg);
       const trace = [];

@@ -130,6 +130,11 @@
   .vt-fmode-row { display: flex; gap: 6px; margin: 2px 0; }
   .vt-fmode-row button { flex: 1; min-width: 0; }
   .vt-fmode-row button.active { background: #B82720; color: #fff; border-color: #B82720; }
+  /* 反実仮想（テスト版）: 名前セル下の小ボタンと、結果の全幅行 */
+  .cf-btn-row { margin-top: 4px; }
+  .cf-btn { white-space: nowrap; }
+  .cf-btn:disabled { opacity: 0.55; }
+  .skill-panel tr.cf-row td { background: #eef7f0; text-align: left; font-size: 11.5px; }
   /* スキル表: 見出し行は固定の別表にし、本体だけをスクロールさせる。
      高さはスキル約3件分。列幅は colgroup で見出し表と本体表をそろえる */
   .skill-panel table.skill-table-head { margin-bottom: 0; }

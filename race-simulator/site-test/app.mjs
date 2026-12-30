@@ -20,6 +20,7 @@ import { VT_CLASSES, buildSkillTimeSeries, buildVtSeries, drawVtGraph, windowCon
 import { buildSaveUrl, copyTextToClipboard, decodeSave, saveUrlFromHash } from "./save-url.mjs";
 import { initTab2, activateTab2, getTab2SaveData, applyTab2SaveData, refreshTab2Bar } from "./tab2.mjs";
 import { fetchSharedCustoms, upsertSharedCustom, deleteSharedCustom } from "./shared-customs.mjs";
+import { computeCfDiff, formatCfDiff } from "./cf-format.mjs";
 
 const $ = (id) => document.getElementById(id);
 const worker = new Worker(new URL("worker.mjs", import.meta.url), { type: "module" });
@@ -609,9 +610,13 @@ function totalContributionText(s) {
 // 詳細表示（番号ボタンで開く）の状態。開いている runner index と、
 // 個体ごとの詳細状態 { winStart（秒）, sort（null | 'desc' | 'asc' |
 // 'total'）, filterKey（グラフをそのスキルだけに絞る場合のスキル
-// キー）, filterMode（フィルター表示の 'dist' | 'cum'） }
+// キー）, filterMode（フィルター表示の 'dist' | 'cum'）,
+// cf（反実仮想の結果。skillKey → { status, pct, text } の Map。
+// 詳細を開いている間は保持し、新しいシミュレーションで破棄する） }
 let detailIdx = null;
 const detailState = new Map();
+// 計算中の反実仮想（worker は逐次処理のため同時には1件だけ）
+let cfRunning = null; // { idx, skillKey } | null
 function detailStateFor(idx, r) {
   if (!detailState.has(idx)) {
     detailState.set(idx, {
@@ -620,6 +625,7 @@ function detailStateFor(idx, r) {
       filterKey: null,
       filterMode: "dist",
       maxStart: vtMaxWinStart(r.vtGraph),
+      cf: new Map(),
     });
   }
   return detailState.get(idx);
@@ -696,6 +702,12 @@ $("resultArea").addEventListener("click", async (ev) => {
       const ok = await copyTextToClipboard(skillTableTsv(r, lastResult.trials));
       if (status) status.textContent = ok ? "コピーしました" : "コピーに失敗しました";
     }
+    return;
+  }
+  // 反実仮想ボタン: 名前セルの中にあるため、名前セルの判定より先に処理する
+  const cfBtn = ev.target.closest("button[data-cf]");
+  if (cfBtn && cfBtn.closest("#runnerDetail")) {
+    startCounterfactual(Number(cfBtn.dataset.cf), cfBtn.dataset.skillkey);
     return;
   }
   // スキル名タップ: グラフをそのスキルの発動分布だけに絞る。
@@ -777,6 +789,24 @@ $("resultArea").addEventListener("input", (ev) => {
   if (st.sort === "desc" || st.sort === "asc") renderDetailTable(idx);
 });
 
+// 反実仮想（テスト版）: 対象スキルだけを外し、最後のシミュレーションと
+// 同一のレース設定・試行回数・シードで worker に再計算させる。
+// 結果は詳細状態に保持し、別のスキルを計算しても消えない
+function startCounterfactual(idx, skillKey) {
+  if (!lastRun || !lastResult || cfRunning) return;
+  const st = detailState.get(idx);
+  if (!st || detailIdx !== idx) return;
+  st.cf.set(skillKey, { status: "running", pct: 0 });
+  cfRunning = { idx, skillKey };
+  worker.postMessage({
+    type: "counterfactual",
+    ...lastRun,
+    runnerIndex: idx,
+    skillKey,
+  });
+  renderDetailTable(idx);
+}
+
 // 詳細を閉じる（sticky の固定も解除される）
 function closeDetail() {
   detailIdx = null;
@@ -854,7 +884,7 @@ function renderDetail(idx) {
   // ---- スキル発動表 ----
   html +=
     `<div id="detailTable-${idx}"></div>` +
-    `<div class="note">「貢献度」は試行平均の総貢献度（バ身）で、対象外のスキルは「—」です。各セルは上段が不発数、下段が不発率です。率は原因ごとの不発合計（賢さ不発／条件不発）を分母とするため、原因ごとに3区分の合計が100%になります。その原因の不発が0件の場合は「—」と表示します。</div>`;
+    `<div class="note">「貢献度」は試行平均の総貢献度（バ身）で、対象外のスキルは「—」です。貢献度は目安で、終盤スキルは額面より小さく、中盤スキルは額面以上に効く傾向があります。各セルは上段が不発数、下段が不発率です。率は原因ごとの不発合計（賢さ不発／条件不発）を分母とするため、原因ごとに3区分の合計が100%になります。その原因の不発が0件の場合は「—」と表示します。</div>`;
   detail.innerHTML = html;
   renderDetailTable(idx);
   updateSortButtons(idx);
@@ -915,22 +945,45 @@ function renderDetailTable(idx) {
   const failCell = (cls, total, count) =>
     `<td class="${cls}"><div class="fr-num">${count}</div><div class="fr-rate">${failRatePctByCause(total, count)}</div></td>`;
   const filterKey = detailState.get(idx)?.filterKey ?? null;
+  const cfMap = detailState.get(idx)?.cf ?? new Map();
+  // 反実仮想ボタン（テスト版）: 全スキルに付け、名前セルの下に置く。
+  // 計算中はそのボタンに進捗を出し、他のボタンは押せなくする
+  const cfBtnHtml = (s) => {
+    const entry = cfMap.get(s.key);
+    const label =
+      entry?.status === "running" ? `計算中… ${entry.pct ?? 0}%` : "反実仮想";
+    return (
+      `<div class="cf-btn-row"><button class="small cf-btn" data-cf="${idx}" data-skillkey="${escapeHtml(s.key)}" ` +
+      `title="このスキルを外して再計算"${cfRunning ? " disabled" : ""}>${label}</button></div>`
+    );
+  };
+  // 反実仮想の結果行（データ行の直下に全幅で差し込む）
+  const cfRowHtml = (s) => {
+    const entry = cfMap.get(s.key);
+    if (!entry || entry.status === "running") return "";
+    if (entry.status === "error") {
+      return `<tr class="cf-row"><td colspan="9">反実仮想の計算に失敗しました</td></tr>`;
+    }
+    return `<tr class="cf-row"><td colspan="9">反実仮想：${escapeHtml(entry.text)}</td></tr>`;
+  };
   const lines = skills
-    .map((s) =>
-      s.disabled === lastResult.trials
-        ? `<tr class="skill-row${s.key === filterKey ? " selected" : ""}" data-skillkey="${escapeHtml(s.key)}"><td class="name">${escapeHtml(skillDisplayName(s))}</td><td colspan="8">無効 ${s.disabled}回</td></tr>`
-        : `<tr class="skill-row${s.key === filterKey ? " selected" : ""}" data-skillkey="${escapeHtml(s.key)}">` +
-          `<td class="name">${escapeHtml(skillDisplayName(s))}</td>` +
-          `<td>${s.activated + (s.forceActivated ?? 0)}</td>` +
-          `<td>${totalContributionText(s)}</td>` +
-          failCell("fail-r1", s.wisdomFail ?? 0, s.failRank1Wisdom ?? 0) +
-          failCell("fail-r1", s.conditionFail ?? 0, s.failRank1Condition ?? 0) +
-          failCell("fail-r23", s.wisdomFail ?? 0, s.failRank23Wisdom ?? 0) +
-          failCell("fail-r23", s.conditionFail ?? 0, s.failRank23Condition ?? 0) +
-          failCell("fail-r4", s.wisdomFail ?? 0, s.failRank4PlusWisdom ?? 0) +
-          failCell("fail-r4", s.conditionFail ?? 0, s.failRank4PlusCondition ?? 0) +
-          `</tr>`,
-    )
+    .map((s) => {
+      const row =
+        s.disabled === lastResult.trials
+          ? `<tr class="skill-row${s.key === filterKey ? " selected" : ""}" data-skillkey="${escapeHtml(s.key)}"><td class="name"><span class="skill-name-text">${escapeHtml(skillDisplayName(s))}</span>${cfBtnHtml(s)}</td><td colspan="8">無効 ${s.disabled}回</td></tr>`
+          : `<tr class="skill-row${s.key === filterKey ? " selected" : ""}" data-skillkey="${escapeHtml(s.key)}">` +
+            `<td class="name"><span class="skill-name-text">${escapeHtml(skillDisplayName(s))}</span>${cfBtnHtml(s)}</td>` +
+            `<td>${s.activated + (s.forceActivated ?? 0)}</td>` +
+            `<td>${totalContributionText(s)}</td>` +
+            failCell("fail-r1", s.wisdomFail ?? 0, s.failRank1Wisdom ?? 0) +
+            failCell("fail-r1", s.conditionFail ?? 0, s.failRank1Condition ?? 0) +
+            failCell("fail-r23", s.wisdomFail ?? 0, s.failRank23Wisdom ?? 0) +
+            failCell("fail-r23", s.conditionFail ?? 0, s.failRank23Condition ?? 0) +
+            failCell("fail-r4", s.wisdomFail ?? 0, s.failRank4PlusWisdom ?? 0) +
+            failCell("fail-r4", s.conditionFail ?? 0, s.failRank4PlusCondition ?? 0) +
+            `</tr>`;
+      return row + cfRowHtml(s);
+    })
     .join("");
   const cols = `<colgroup><col style="width:22%"><col style="width:8%"><col style="width:10%"><col span="6" style="width:10%"></colgroup>`;
   // 並び替えやフィルター切替で描き直しても、本体スクロールの位置は保つ
@@ -1027,6 +1080,35 @@ worker.onmessage = (ev) => {
     $("runBtnLabel").textContent = `出走中…… ${msg.pct}%`;
     return;
   }
+  if (msg.type === "cfProgress") {
+    // 反実仮想の進捗は、計算中ボタンのラベルだけを書き換える
+    if (cfRunning?.idx === msg.runnerIndex && cfRunning?.skillKey === msg.skillKey) {
+      const st = detailState.get(msg.runnerIndex);
+      const entry = st?.cf.get(msg.skillKey);
+      if (entry?.status === "running") {
+        entry.pct = msg.pct;
+        const btn = [...document.querySelectorAll("#runnerDetail button[data-cf]")].find(
+          (b) =>
+            Number(b.dataset.cf) === msg.runnerIndex && b.dataset.skillkey === msg.skillKey,
+        );
+        if (btn) btn.textContent = `計算中… ${msg.pct}%`;
+      }
+    }
+    return;
+  }
+  if (msg.type === "cfResult") {
+    const st = detailState.get(msg.runnerIndex);
+    const base = lastResult?.runners[msg.runnerIndex];
+    if (cfRunning?.idx === msg.runnerIndex && cfRunning?.skillKey === msg.skillKey) {
+      cfRunning = null;
+    }
+    if (st && base) {
+      const diff = computeCfDiff(base, msg.without);
+      st.cf.set(msg.skillKey, { status: "done", diff, text: formatCfDiff(diff) });
+      if (detailIdx === msg.runnerIndex) renderDetailTable(msg.runnerIndex);
+    }
+    return;
+  }
   if (msg.type === "result") {
     $("runBtn").disabled = false;
     $("runBtnLabel").textContent = "この設定で発走！";
@@ -1048,6 +1130,17 @@ worker.onmessage = (ev) => {
     return;
   }
   if (msg.type === "error") {
+    // 反実仮想の計算中に出たエラーは、そのスキルの結果として扱う
+    if (cfRunning) {
+      const { idx, skillKey } = cfRunning;
+      cfRunning = null;
+      const st = detailState.get(idx);
+      if (st) {
+        st.cf.set(skillKey, { status: "error" });
+        if (detailIdx === idx) renderDetailTable(idx);
+      }
+      return;
+    }
     $("runBtn").disabled = false;
     $("runBtnLabel").textContent = "この設定で発走！";
     $("replayBtn").disabled = false;
