@@ -26,6 +26,10 @@ export function vtMaxWinStart(vtGraph) {
   return Math.max(0, Math.floor((dur - 1) / 0.5) * 0.5);
 }
 
+// 縦軸の下限（m/s）。本人の指定で 15 に固定する（第13弾）。
+// 上限は現行どおりデータ最大値からの自動調整
+export const VT_Y_MIN = 15;
+
 // グラフの系列データを作る。
 // 戻り値: { times: number[], series: { all: (number|null)[], ... },
 //           yMin, yMax, durationSec }
@@ -36,27 +40,37 @@ export function buildVtSeries(vtGraph) {
   const len = vtGraph.classes?.all?.avg?.length ?? 0;
   const times = Array.from({ length: len }, (_, i) => i * binW);
   const series = {};
-  let min = Infinity;
   let max = -Infinity;
   for (const { key } of VT_CLASSES) {
     const avg = vtGraph.classes?.[key]?.avg ?? [];
     series[key] = times.map((_, i) => {
       const v = avg[i] ?? null;
-      if (v != null) {
-        if (v < min) min = v;
-        if (v > max) max = v;
-      }
+      if (v != null && v > max) max = v;
       return v;
     });
   }
-  if (!Number.isFinite(min)) {
-    min = 0;
-    max = 30;
-  }
-  // 縦軸は整数 m/s 境界にそろえ、最低 4 m/s の幅を確保する
-  const yMin = Math.floor(min - 0.5);
+  if (!Number.isFinite(max)) max = 30;
+  // 下限は VT_Y_MIN に固定し、上限は整数 m/s 境界にそろえて
+  // 最低 4 m/s の幅を確保する
+  const yMin = VT_Y_MIN;
   const yMax = Math.max(Math.ceil(max + 0.5), yMin + 4);
   return { times, series, yMin, yMax, durationSec: len * binW };
+}
+
+// スキル名タップ時のフィルター表示用: そのスキルの時間ビン別貢献度
+// （試行平均 m）の分布を buildVtSeries と同じ形で返す。
+// timeBins の無いスキルは全ビン 0（=積分貢献なし）として扱う。
+// 縦軸は 0 起点で、最大値に合わせて 0.5 m 刻みで切り上げる
+export function buildSkillTimeSeries(skill, trials, durationSec) {
+  const tb = skill?.timeBins ?? null;
+  const binW = tb?.binWidthSec ?? VT_BIN_SEC;
+  const len = Math.max(0, Math.round((durationSec ?? 0) / binW));
+  const times = Array.from({ length: len }, (_, i) => i * binW);
+  const vals = times.map((_, i) => (tb && trials ? (tb.sumsM?.[i] ?? 0) / trials : 0));
+  let max = 0;
+  for (const v of vals) if (v > max) max = v;
+  const yMax = max > 0 ? Math.max(0.5, Math.ceil(max * 2) / 2) : 1;
+  return { times, series: { all: vals }, yMin: 0, yMax, durationSec: len * binW };
 }
 
 // 窓 [winStartSec, winStartSec + 1s) 内のスキル貢献度（試行平均 m）。
@@ -129,7 +143,13 @@ export function drawVtGraph(canvas, data, { winStart = null } = {}) {
   }
   ctx.fillText("s", W - padR, H - 6);
 
-  // 系列（走行中試行が無いビンは null で線を切る）
+  // 系列（走行中試行が無いビンは null で線を切る）。
+  // 縦軸下限（15 m/s）未満の値はプロット領域外へはみ出さないよう
+  // プロット矩形でクリップする
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(padL, padT, plotW, plotH);
+  ctx.clip();
   for (const { key, color } of VT_CLASSES) {
     const pts = data.series[key];
     if (!pts || pts.every((v) => v == null)) continue;
@@ -151,6 +171,7 @@ export function drawVtGraph(canvas, data, { winStart = null } = {}) {
     });
     ctx.stroke();
   }
+  ctx.restore();
   // 窓の両端線
   if (winStart != null) {
     ctx.strokeStyle = "#B82720";
