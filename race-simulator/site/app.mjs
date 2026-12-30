@@ -637,8 +637,8 @@ function renderResult(result) {
     .sort((a, b) => teamRank(a.r.team) - teamRank(b.r.team) || a.idx - b.idx);
   numByIndex = new Map(ordered.map((x, i) => [x.idx, i + 1]));
 
-  let html = `<h2>発走結果（番号を押すとスキル発動表が表示されます）</h2>`;
-  html += `<div class="note">結果（${result.trials}試行 / シード ${result.seed}）　未評価・未適用として記録された項目: ${result.unevaluated.length ? escapeHtml(result.unevaluated.join(", ")) : "なし"}</div>`;
+  let html = `<h2>発走結果（番号を押してスキル詳細表示）</h2>`;
+  html += `<div class="note">結果（${result.trials}試行 / シード ${result.seed}）<br>未評価・未適用として記録された項目: ${result.unevaluated.length ? escapeHtml(result.unevaluated.join(", ")) : "なし"}</div>`;
   // 詳細表示の置き場所（番号ボタンで開閉し、ヘッダー下に sticky で固定される）
   html += `<div id="runnerDetail" class="runner-detail skill-panel" style="display:none"></div>`;
   let lastTeam = undefined;
