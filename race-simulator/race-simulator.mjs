@@ -97,6 +97,7 @@ import {
 export const SIM_VERSION = "0.40.0-v39";
 export const BODY_LENGTH_M = 2.5; // 1バ身 = 2.5m（2026-12-23 本人決定で統一。contribution-metric-spec.md）
 export const INTEGRAL_BIN_M = 10; // バ身収益グラフ用: 積分型の蓄積を振り分ける区間幅（m）。仕様は bashin-revenue-graph-spec-2026-12-28.md
+export const VT_BIN_SEC = 0.25; // vtグラフ用: 速度の平均化と積分型の時間振り分けに使う時間ビン幅（秒）。観測専用
 export const DT = 1 / 15; // 1フレーム = 1/15秒（2026-12-22 本人確認）
 
 export const STYLE_KEYS = {
@@ -3365,6 +3366,43 @@ function addIntegral(r, key, meters) {
     const idx = Math.max(0, Math.floor((r.position ?? 0) / INTEGRAL_BIN_M));
     bins[idx] = (bins[idx] ?? 0) + meters;
   }
+  // vtグラフ用（観測専用）: 蓄積の瞬間の経過時間で 0.25秒ビンへも
+  // 振り分ける。r.frameTime はメインループがフレーム開始時に記録する
+  // （ループ外の蓄積は 0 秒扱い）。物理計算には影響しない
+  if (r.integralTimeBinsBySkill) {
+    let tbins = r.integralTimeBinsBySkill.get(key);
+    if (!tbins) {
+      tbins = [];
+      r.integralTimeBinsBySkill.set(key, tbins);
+    }
+    const tidx = Math.max(0, Math.floor((r.frameTime ?? 0) / VT_BIN_SEC));
+    tbins[tidx] = (tbins[tidx] ?? 0) + meters;
+  }
+}
+
+// vtグラフ用: ビン別速度の合計とフレーム数から、ビン別平均速度（m/s）を
+// 作る。フレームが無いビンは 0
+function vtMeanBins(sumArr, countArr) {
+  const out = [];
+  const n = Math.max(sumArr?.length ?? 0, countArr?.length ?? 0);
+  for (let i = 0; i < n; i++) {
+    const c = countArr?.[i] ?? 0;
+    out.push(c > 0 ? (sumArr[i] ?? 0) / c : 0);
+  }
+  return out;
+}
+
+// vtグラフ用: 着順区分ごとのビン別平均速度と走行中試行数。
+// sumArr/cntArr は「試行ごとのビン平均」の合計と寄与試行数で、
+// 走行中試行が無いビンの avg は null（線を引かない）
+function vtClassSeries(sumArr, cntArr, len) {
+  const avg = new Array(len).fill(null);
+  const n = new Array(len).fill(0);
+  for (let i = 0; i < len; i++) {
+    n[i] = cntArr[i] ?? 0;
+    if (n[i] > 0) avg[i] = sumArr[i] / n[i];
+  }
+  return { avg, n };
 }
 
 // 疎なビン配列を長さ n の密な配列へそろえる（不足分は 0）
@@ -6085,6 +6123,13 @@ export function runRace(config, trial = 0, seed = 1) {
     r.trackers = newTrackers();
     r.integralBySkill = new Map();
     r.integralBinsBySkill = new Map();
+    // vtグラフ用（観測専用）: 時間ビン別の積分振り分けと、フレーム別
+    // 速度のビン蓄積（合計とフレーム数）。frameTime はメインループが
+    // フレーム開始時に記録する
+    r.integralTimeBinsBySkill = new Map();
+    r.vtSpeedSum = [];
+    r.vtSpeedCount = [];
+    r.frameTime = 0;
     r.speedOffsets = new Map();
     r.finishSpeed = null;
     r.streams = {
@@ -6283,6 +6328,9 @@ export function runRace(config, trial = 0, seed = 1) {
   let prevPositions = runners.map((r) => r.position);
   while (time <= 600) {
     if (runners.every((r) => r.finished)) break;
+    // vtグラフ用（観測専用）: このフレームの開始時刻を記録する
+    // （addIntegral の時間ビン振り分けで使う）
+    for (const r of runners) r.frameTime = time;
     ctx.frameFired = [];
     if (setupFiredPending) {
       // v4: 開始時に発動したスキル（コネクトによる強制発動等）を
@@ -6388,6 +6436,17 @@ export function runRace(config, trial = 0, seed = 1) {
       r.trackers.lastRank = r.rank;
     }
     prevPositions = runners.map((r) => r.position);
+    // vtグラフ用（観測専用）: このフレームに走行していた個体の速度を
+    // 0.25秒ビンへ蓄積する。ゴール済みの個体は、ゴールしたフレーム
+    // （finishTimeSec がフレーム開始時刻より後）までを含み、それ以降の
+    // フレームは平均から除外する
+    for (const r of runners) {
+      if (r.finishTimeSec == null || r.finishTimeSec > time) {
+        const b = Math.floor(time / VT_BIN_SEC);
+        r.vtSpeedSum[b] = (r.vtSpeedSum[b] ?? 0) + (r.speed ?? 0);
+        r.vtSpeedCount[b] = (r.vtSpeedCount[b] ?? 0) + 1;
+      }
+    }
     if (trace) {
       // 観測専用のスナップショット（計算には一切影響しない）
       const r2 = (x) => Math.round(x * 100) / 100;
@@ -6440,6 +6499,9 @@ export function runRace(config, trial = 0, seed = 1) {
       rank: r.finalRank,
       finishTimeSec: r.finishTimeSec,
       goalSpeed: r.finishSpeed ?? null,
+      // vtグラフ用（観測専用）: 0.25秒ビン別の平均速度（m/s）。
+      // ゴールしたフレームのビンまでを含み、それ以降のビンは無い
+      vtSpeedBins: vtMeanBins(r.vtSpeedSum, r.vtSpeedCount),
       gate: r.gate,
       initialLane: r.initialLane,
       lane: r.lane,
@@ -6501,6 +6563,11 @@ export function runRace(config, trial = 0, seed = 1) {
         integralBins: denseBins(
           r.integralBinsBySkill?.get(s.key),
           Math.ceil(course.distance / INTEGRAL_BIN_M),
+        ),
+        // vtグラフ用: 0.25秒ビン別の積分量（m）。合計は integralMeters と一致する
+        integralTimeBins: denseBins(
+          r.integralTimeBinsBySkill?.get(s.key),
+          (r.vtSpeedSum ?? []).length,
         ),
       })),
     })),
@@ -6597,6 +6664,8 @@ export function runTrials(config, options = {}) {
         binRank1: [],
         binRank23: [],
         binRank4Plus: [],
+        // vtグラフ用: 0.25秒ビン別の積分量合計（m、全試行分）
+        timeBinAll: [],
       });
     }
     return map;
@@ -6629,6 +6698,12 @@ export function runTrials(config, options = {}) {
   const staminaKeepRecoveryMax = new Array(n).fill(0);
   // 試行ごとの着順（個体index順）。サイトのリプレイ選択肢の表示用
   const trialRanks = [];
+  // vtグラフ用（観測専用）: 個体ごと・着順区分ごとのビン別
+  // 「試行ごとのビン平均速度」の合計と寄与試行数
+  const vtAgg = rawRunners.map(() => ({
+    sumAll: [], cntAll: [], sumRank1: [], cntRank1: [],
+    sumRank23: [], cntRank23: [], sumRank4Plus: [], cntRank4Plus: [],
+  }));
   const hasStyleWeights = rawRunners.some((raw) => raw.styleWeights);
   const styleCountMaps = rawRunners.map(() => ({}));
   // notWonWinner[i][j] = 個体 i が勝てなかった試行で個体 j が勝った回数
@@ -6690,6 +6765,25 @@ export function runTrials(config, options = {}) {
         agg.styleChangedTrials++;
         agg.styleChange ??= rr.styleChange;
       }
+      // vtグラフ用: この試行のビン別平均速度を着順区分へ加算する。
+      // ゴール済みの試行は vtSpeedBins 自体がゴール時点で終わっている
+      // ため、ビンごとの寄与試行数（分母）は走行中だった試行だけになる
+      const va = vtAgg[rr.index];
+      const vb = rr.vtSpeedBins ?? [];
+      for (let b = 0; b < vb.length; b++) {
+        va.sumAll[b] = (va.sumAll[b] ?? 0) + vb[b];
+        va.cntAll[b] = (va.cntAll[b] ?? 0) + 1;
+        if (rr.rank === 1) {
+          va.sumRank1[b] = (va.sumRank1[b] ?? 0) + vb[b];
+          va.cntRank1[b] = (va.cntRank1[b] ?? 0) + 1;
+        } else if (rr.rank <= 3) {
+          va.sumRank23[b] = (va.sumRank23[b] ?? 0) + vb[b];
+          va.cntRank23[b] = (va.cntRank23[b] ?? 0) + 1;
+        } else {
+          va.sumRank4Plus[b] = (va.sumRank4Plus[b] ?? 0) + vb[b];
+          va.cntRank4Plus[b] = (va.cntRank4Plus[b] ?? 0) + 1;
+        }
+      }
       const map = skillAgg[rr.index];
       for (const s of rr.skills) {
         const a = map.get(s.key);
@@ -6722,6 +6816,10 @@ export function runTrials(config, options = {}) {
             if (rr.rank === 1) addBinsInto(a.binRank1, s.integralBins);
             else if (rr.rank <= 3) addBinsInto(a.binRank23, s.integralBins);
             else addBinsInto(a.binRank4Plus, s.integralBins);
+          }
+          // vtグラフ用: この試行の時間ビン別積分量を加算する
+          if (s.integralTimeBins && s.integralTimeBins.length) {
+            addBinsInto(a.timeBinAll, s.integralTimeBins);
           }
           if (s.outcome === "activated" || s.outcome === "forceActivated") {
             a.intActCount++;
@@ -6792,6 +6890,7 @@ export function runTrials(config, options = {}) {
     const nRank23 = (agg.rankCounts[1] ?? 0) + (agg.rankCounts[2] ?? 0);
     const nRank4Plus = trials - nRank1 - nRank23;
     let binCount = Math.ceil((raceConfig.course?.distance ?? 0) / INTEGRAL_BIN_M);
+    let timeBinCount = 0;
     for (const a of skillAgg[i].values()) {
       binCount = Math.max(
         binCount,
@@ -6800,7 +6899,28 @@ export function runTrials(config, options = {}) {
         a.binRank23.length,
         a.binRank4Plus.length,
       );
+      timeBinCount = Math.max(timeBinCount, a.timeBinAll.length);
     }
+    // vtグラフ用: 着順区分ごとのビン別平均速度（m/s）と走行中試行数。
+    // counts は区分ごとの試行数（n）で、ビンごとの分母は classes.*.n
+    // （ゴール済みの試行はゴール時点以降のビンに寄与しない）
+    const va = vtAgg[i];
+    const vtLen = Math.max(
+      va.sumAll.length,
+      va.sumRank1.length,
+      va.sumRank23.length,
+      va.sumRank4Plus.length,
+    );
+    agg.vtGraph = {
+      binWidthSec: VT_BIN_SEC,
+      counts: { all: trials, rank1: nRank1, rank23: nRank23, rank4plus: nRank4Plus },
+      classes: {
+        all: vtClassSeries(va.sumAll, va.cntAll, vtLen),
+        rank1: vtClassSeries(va.sumRank1, va.cntRank1, vtLen),
+        rank23: vtClassSeries(va.sumRank23, va.cntRank23, vtLen),
+        rank4plus: vtClassSeries(va.sumRank4Plus, va.cntRank4Plus, vtLen),
+      },
+    };
     agg.skills = [...skillAgg[i].values()].map((a) => {
       const isInt = a.contributionClass.type === "integral";
       const avgPerAct = isInt && a.intActCount > 0 ? a.intSum / a.intActCount : null;
@@ -6853,6 +6973,16 @@ export function runTrials(config, options = {}) {
                 rank23: denseBins(a.binRank23, binCount),
                 rank4plus: denseBins(a.binRank4Plus, binCount),
               },
+            }
+          : null,
+        // vtグラフ用（積分型のみ）: 0.25秒ビン別の積分量合計（m）。
+        // 総和は contribution.expectationM × 試行数 と一致する。
+        // 表示側は任意の1秒窓（4ビン）の合計を試行数で割って
+        // 「窓内貢献度（試行平均 m）」として使う
+        timeBins: isInt
+          ? {
+              binWidthSec: VT_BIN_SEC,
+              sumsM: denseBins(a.timeBinAll, timeBinCount),
             }
           : null,
       };
