@@ -545,6 +545,26 @@ function failRatePctByCause(total, count) {
   return ((count / total) * 100).toFixed(1) + "%";
 }
 
+// 発動表示（新しい軸・第1段）: 着順区分ごとの発動数と発動率。
+// 発動数はエンジンの観測カウンタ actRank*（activated + forceActivated
+// を区分ごとに数えたもの）、発動率は区分試行数を分母とする
+const ACT_RANK_GROUPS = [
+  { label: "1着勝利", cls: "fail-r1", act: "actRank1" },
+  { label: "2〜3着", cls: "fail-r23", act: "actRank23" },
+  { label: "4着以下", cls: "fail-r4", act: "actRank4Plus" },
+];
+// 着順区分ごとの試行数 [1着, 2〜3着, 4着以下]
+function rankGroupTrials(r, trials) {
+  const rc = r.rankCounts ?? [];
+  const g1 = rc[0] ?? 0;
+  const g23 = (rc[1] ?? 0) + (rc[2] ?? 0);
+  return [g1, g23, trials - g1 - g23];
+}
+function actRatePct(groupTrials, count) {
+  if (!groupTrials) return "—";
+  return ((count / groupTrials) * 100).toFixed(1) + "%";
+}
+
 // スキル発動表のコピー用TSV（要件F）: 表示中の1個体分。見出しは1行へ
 // 平坦化し、数と率を別列に分ける（全15列。貢献度列はテスト版Bで追加）
 const FAIL_RANK_GROUPS = [
@@ -607,6 +627,10 @@ function totalContributionText(s) {
 
 // 詳細表示（番号ボタンで開く）の状態。開いている runner index
 let detailIdx = null;
+// スキル表の表示モード: "fail"（スキル不発）/ "act"（スキル発動）。
+// 初期表示は不発。詳細を開いている間は保持し、新しい結果が来たら
+// 不発へ戻す
+let skillTableMode = "fail";
 
 // 結果サマリの行（名前・勝率/平均タイム・温存率/必要回復量・着分布帯）。
 // 結果カードと詳細表示で共用する
@@ -628,6 +652,7 @@ function summaryLinesHtml(r, rankCols) {
 
 function renderResult(result) {
   lastResult = result;
+  skillTableMode = "fail";
   const area = $("resultArea");
   const rankCols = result.runners.length;
   // 表示順: TEAM A → B → C → チームなし（モブ等）。同グループ内は出走順
@@ -670,6 +695,13 @@ function renderResult(result) {
 }
 
 $("resultArea").addEventListener("click", async (ev) => {
+  const modeBtn = ev.target.closest("button[data-table-mode]");
+  if (modeBtn) {
+    // スキル表の不発表示 ⇔ 発動表示の切替（詳細を開いている間は保持）
+    skillTableMode = skillTableMode === "fail" ? "act" : "fail";
+    renderDetailTable(Number(modeBtn.dataset.tableMode));
+    return;
+  }
   const copyBtn = ev.target.closest("button[data-copy-table]");
   if (copyBtn) {
     const idx = Number(copyBtn.dataset.copyTable);
@@ -734,51 +766,97 @@ function renderDetail(idx) {
   // ---- スキル発動表 ----
   html +=
     `<div id="detailTable-${idx}"></div>` +
-    `<div class="note">「貢献度」は試行平均の総貢献度（バ身）で、対象外のスキルは「—」です。貢献度は目安で、終盤スキルは額面より小さく、中盤スキルは額面以上に効く傾向があります。各セルは上段が不発数、下段が不発率です。率は原因ごとの不発合計（賢さ不発／条件不発）を分母とするため、原因ごとに3区分の合計が100%になります。その原因の不発が0件の場合は「—」と表示します。</div>`;
+    `<div class="note" id="detailNote-${idx}"></div>`;
   detail.innerHTML = html;
   renderDetailTable(idx);
 }
 
 // スキル表を描く。見出しは固定の別表、本体だけがスクロールする
-// （列幅は colgroup で両表をそろえる）
+// （列幅は colgroup で両表をそろえる）。
+// 表示モードは skillTableMode: "fail"（スキル不発）/ "act"（スキル
+// 発動）。切替ボタンで切り替え、スキル名／発動（合計）／貢献度の列は
+// 両表示で共通
 function renderDetailTable(idx) {
   const wrap = $(`detailTable-${idx}`);
   const r = lastResult?.runners[idx];
   if (!wrap || !r) return;
   const skills = sortSkillsForDisplay(r.skills);
-  // 要件D: 3段カテゴリ（大=スキル不発数／率、中=1着勝利/2〜3着/4着以下、
-  // 小=賢さ/条件）。各セルは上段=不発数・下段=不発率の2行表示。
-  // 要件E: 中カテゴリ列にグラフ線色の薄色を敷く（CSSクラス fail-r*）。
+  const mode = skillTableMode;
+  const groupTrials = rankGroupTrials(r, lastResult.trials);
+  // 要件D: 不発表示は3段カテゴリ（大=スキル不発数／率、中=1着勝利/
+  // 2〜3着/4着以下、小=賢さ/条件）。各セルは上段=不発数・下段=不発率
+  // の2行表示。要件E: 中カテゴリ列にグラフ線色の薄色を敷く
+  // （CSSクラス fail-r*）。発動表示も同じ区分・同じ薄色で、区分ごとに
+  // 発動数・発動率の1列にする
   const failCell = (cls, total, count) =>
     `<td class="${cls}"><div class="fr-num">${count}</div><div class="fr-rate">${failRatePctByCause(total, count)}</div></td>`;
+  const actCell = (cls, trialsInGroup, count) =>
+    `<td class="${cls}"><div class="fr-num">${count}</div><div class="fr-rate">${actRatePct(trialsInGroup, count)}</div></td>`;
+  const disabledColspan = mode === "fail" ? 8 : 5;
   const lines = skills
-    .map((s) =>
-      s.disabled === lastResult.trials
-        ? `<tr class="skill-row" data-skillkey="${escapeHtml(s.key)}"><td class="name"><span class="skill-name-text">${escapeHtml(skillDisplayName(s))}</span></td><td colspan="8">無効 ${s.disabled}回</td></tr>`
-        : `<tr class="skill-row" data-skillkey="${escapeHtml(s.key)}">` +
-          `<td class="name"><span class="skill-name-text">${escapeHtml(skillDisplayName(s))}</span></td>` +
-          `<td>${s.activated + (s.forceActivated ?? 0)}</td>` +
-          `<td>${totalContributionText(s)}</td>` +
-          failCell("fail-r1", s.wisdomFail ?? 0, s.failRank1Wisdom ?? 0) +
-          failCell("fail-r1", s.conditionFail ?? 0, s.failRank1Condition ?? 0) +
-          failCell("fail-r23", s.wisdomFail ?? 0, s.failRank23Wisdom ?? 0) +
-          failCell("fail-r23", s.conditionFail ?? 0, s.failRank23Condition ?? 0) +
-          failCell("fail-r4", s.wisdomFail ?? 0, s.failRank4PlusWisdom ?? 0) +
-          failCell("fail-r4", s.conditionFail ?? 0, s.failRank4PlusCondition ?? 0) +
-          `</tr>`,
-    )
+    .map((s) => {
+      const head =
+        `<tr class="skill-row" data-skillkey="${escapeHtml(s.key)}">` +
+        `<td class="name"><span class="skill-name-text">${escapeHtml(skillDisplayName(s))}</span></td>`;
+      if (s.disabled === lastResult.trials) {
+        return head + `<td colspan="${disabledColspan}">無効 ${s.disabled}回</td></tr>`;
+      }
+      const common =
+        `<td>${s.activated + (s.forceActivated ?? 0)}</td>` +
+        `<td>${totalContributionText(s)}</td>`;
+      if (mode === "act") {
+        return (
+          head + common +
+          ACT_RANK_GROUPS.map((g, gi) => actCell(g.cls, groupTrials[gi], s[g.act] ?? 0)).join("") +
+          `</tr>`
+        );
+      }
+      return (
+        head + common +
+        failCell("fail-r1", s.wisdomFail ?? 0, s.failRank1Wisdom ?? 0) +
+        failCell("fail-r1", s.conditionFail ?? 0, s.failRank1Condition ?? 0) +
+        failCell("fail-r23", s.wisdomFail ?? 0, s.failRank23Wisdom ?? 0) +
+        failCell("fail-r23", s.conditionFail ?? 0, s.failRank23Condition ?? 0) +
+        failCell("fail-r4", s.wisdomFail ?? 0, s.failRank4PlusWisdom ?? 0) +
+        failCell("fail-r4", s.conditionFail ?? 0, s.failRank4PlusCondition ?? 0) +
+        `</tr>`
+      );
+    })
     .join("");
-  const cols = `<colgroup><col style="width:22%"><col style="width:8%"><col style="width:10%"><col span="6" style="width:10%"></colgroup>`;
+  const toggle =
+    `<div class="detail-mode-row"><button type="button" class="detail-mode-btn" data-table-mode="${idx}">` +
+    `${mode === "fail" ? "発動表示に切替" : "不発表示に切替"}</button></div>`;
+  let cols, headTable;
+  if (mode === "act") {
+    cols = `<colgroup><col style="width:22%"><col style="width:8%"><col style="width:10%"><col span="3" style="width:20%"></colgroup>`;
+    headTable =
+      `<table class="skill-table-head">${cols}<tr><th class="name" rowspan="2">スキル名</th><th rowspan="2">発動</th><th rowspan="2">貢献度</th>` +
+      `<th colspan="3">スキル発動数／率</th></tr>` +
+      `<tr>${ACT_RANK_GROUPS.map((g) => `<th class="${g.cls}">${g.label}</th>`).join("")}</tr></table>`;
+  } else {
+    cols = `<colgroup><col style="width:22%"><col style="width:8%"><col style="width:10%"><col span="6" style="width:10%"></colgroup>`;
+    headTable =
+      `<table class="skill-table-head">${cols}<tr><th class="name" rowspan="3">スキル名</th><th rowspan="3">発動</th><th rowspan="3">貢献度</th>` +
+      `<th colspan="6">スキル不発数／率</th></tr>` +
+      `<tr><th class="fail-r1" colspan="2">1着勝利</th><th class="fail-r23" colspan="2">2〜3着</th><th class="fail-r4" colspan="2">4着以下</th></tr>` +
+      `<tr><th class="fail-r1">賢さ</th><th class="fail-r1">条件</th><th class="fail-r23">賢さ</th><th class="fail-r23">条件</th><th class="fail-r4">賢さ</th><th class="fail-r4">条件</th></tr></table>`;
+  }
   // 描き直しても、本体スクロールの位置は保つ
   const prevScroll = wrap.querySelector(".skill-table-wrap")?.scrollTop ?? 0;
   wrap.innerHTML =
-    `<table class="skill-table-head">${cols}<tr><th class="name" rowspan="3">スキル名</th><th rowspan="3">発動</th><th rowspan="3">貢献度</th>` +
-    `<th colspan="6">スキル不発数／率</th></tr>` +
-    `<tr><th class="fail-r1" colspan="2">1着勝利</th><th class="fail-r23" colspan="2">2〜3着</th><th class="fail-r4" colspan="2">4着以下</th></tr>` +
-    `<tr><th class="fail-r1">賢さ</th><th class="fail-r1">条件</th><th class="fail-r23">賢さ</th><th class="fail-r23">条件</th><th class="fail-r4">賢さ</th><th class="fail-r4">条件</th></tr></table>` +
+    toggle + headTable +
     `<div class="skill-table-wrap"><table>${cols}${lines}</table></div>`;
   const scroller = wrap.querySelector(".skill-table-wrap");
   if (scroller) scroller.scrollTop = prevScroll;
+  // 表下の注記は表示モードに合わせて出し分ける
+  const note = $(`detailNote-${idx}`);
+  if (note) {
+    note.innerHTML =
+      `「貢献度」は試行平均の総貢献度（バ身）で、対象外のスキルは「—」です。貢献度は目安で、終盤スキルは額面より小さく、中盤スキルは額面以上に効く傾向があります。` +
+      (mode === "act"
+        ? `各セルは上段が発動数、下段が発動率です。発動率は、その着順になった試行のうち発動した割合です。その着順になった試行がない場合は「—」と表示します。`
+        : `各セルは上段が不発数、下段が不発率です。率は原因ごとの不発合計（賢さ不発／条件不発）を分母とするため、原因ごとに3区分の合計が100%になります。その原因の不発が0件の場合は「—」と表示します。`);
+  }
 }
 
 // ---------------------------------------------------------------------------
