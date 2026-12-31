@@ -6653,6 +6653,13 @@ export function runTrials(config, options = {}) {
         failRank23Condition: 0,
         failRank4PlusWisdom: 0,
         failRank4PlusCondition: 0,
+        // 発動（activated + forceActivated）の着順区分別カウンタ
+        // （観測専用、サイトのスキル表の発動表示用）。区分ごとの合計は
+        // activated + forceActivated と一致し、区分ごとに
+        // 発動 + 賢さ不発 + 条件不発 + 無効 = 区分試行数 が成り立つ
+        actRank1: 0,
+        actRank23: 0,
+        actRank4Plus: 0,
         contributionClass: classifySkillContribution(def),
         intSum: 0,
         intActCount: 0,
@@ -6806,6 +6813,11 @@ export function runTrials(config, options = {}) {
             if (wis) a.failRank4PlusWisdom++; else a.failRank4PlusCondition++;
           }
         }
+        if (s.outcome === "activated" || s.outcome === "forceActivated") {
+          if (rr.rank === 1) a.actRank1++;
+          else if (rr.rank <= 3) a.actRank23++;
+          else a.actRank4Plus++;
+        }
         a.totalActivations += s.activations;
         // 積分型の集計: 最大/最小/発動あたり平均は「発動した試行」を母集団にする
         if (a.contributionClass.type === "integral") {
@@ -6944,6 +6956,9 @@ export function runTrials(config, options = {}) {
         failRank23Condition: a.failRank23Condition,
         failRank4PlusWisdom: a.failRank4PlusWisdom,
         failRank4PlusCondition: a.failRank4PlusCondition,
+        actRank1: a.actRank1,
+        actRank23: a.actRank23,
+        actRank4Plus: a.actRank4Plus,
         activationRateAll: trials ? (a.activated + a.forceActivated) / trials : 0,
         activationRateExcludingWisdomFail:
           trials - a.wisdomFail > 0
