@@ -16,11 +16,9 @@ import {
   sortForPreview,
   toSkillRefs,
 } from "./bulk-register.mjs";
-import { VT_CLASSES, buildSkillTimeSeries, buildVtSeries, drawVtGraph, windowContributionM, vtDurationSec, vtMaxWinStart } from "./vt-graph.mjs";
 import { buildSaveUrl, copyTextToClipboard, decodeSave, saveUrlFromHash } from "./save-url.mjs";
 import { initTab2, activateTab2, getTab2SaveData, applyTab2SaveData, refreshTab2Bar } from "./tab2.mjs";
 import { fetchSharedCustoms, upsertSharedCustom, deleteSharedCustom } from "./shared-customs.mjs";
-import { computeCfDiff, formatCfDiff } from "./cf-format.mjs";
 
 const $ = (id) => document.getElementById(id);
 const worker = new Worker(new URL("worker.mjs", import.meta.url), { type: "module" });
@@ -607,29 +605,8 @@ function totalContributionText(s) {
   return v == null ? "—" : v.toFixed(2);
 }
 
-// 詳細表示（番号ボタンで開く）の状態。開いている runner index と、
-// 個体ごとの詳細状態 { winStart（秒）, sort（null | 'desc' | 'asc' |
-// 'total'）, filterKey（グラフをそのスキルだけに絞る場合のスキル
-// キー）, filterMode（フィルター表示の 'dist' | 'cum'）,
-// cf（反実仮想の結果。skillKey → { status, pct, text } の Map。
-// 詳細を開いている間は保持し、新しいシミュレーションで破棄する） }
+// 詳細表示（番号ボタンで開く）の状態。開いている runner index
 let detailIdx = null;
-const detailState = new Map();
-// 計算中の反実仮想（worker は逐次処理のため同時には1件だけ）
-let cfRunning = null; // { idx, skillKey } | null
-function detailStateFor(idx, r) {
-  if (!detailState.has(idx)) {
-    detailState.set(idx, {
-      winStart: 0,
-      sort: null,
-      filterKey: null,
-      filterMode: "dist",
-      maxStart: vtMaxWinStart(r.vtGraph),
-      cf: new Map(),
-    });
-  }
-  return detailState.get(idx);
-}
 
 // 結果サマリの行（名前・勝率/平均タイム・温存率/必要回復量・着分布帯）。
 // 結果カードと詳細表示で共用する
@@ -704,54 +681,6 @@ $("resultArea").addEventListener("click", async (ev) => {
     }
     return;
   }
-  // 反実仮想ボタン: 名前セルの中にあるため、名前セルの判定より先に処理する
-  const cfBtn = ev.target.closest("button[data-cf]");
-  if (cfBtn && cfBtn.closest("#runnerDetail")) {
-    startCounterfactual(Number(cfBtn.dataset.cf), cfBtn.dataset.skillkey);
-    return;
-  }
-  // スキル名タップ: グラフをそのスキルの発動分布だけに絞る。
-  // 同じスキル名を再タップすると通常の vt 表示へ戻る
-  const nameCell = ev.target.closest("td.name");
-  if (nameCell && nameCell.closest("#runnerDetail")) {
-    const tr = nameCell.closest("tr[data-skillkey]");
-    const st = detailIdx != null ? detailState.get(detailIdx) : null;
-    if (tr && st && detailIdx != null) {
-      const key = tr.dataset.skillkey;
-      const next = st.filterKey === key ? null : key;
-      // フィルター対象が変わったら表示モードは分布へ戻す
-      if (next !== st.filterKey) st.filterMode = "dist";
-      st.filterKey = next;
-      renderDetailTable(detailIdx);
-      updateDetailLegend(detailIdx);
-      updateDetailFilterUi(detailIdx);
-      drawDetailGraph(detailIdx);
-    }
-    return;
-  }
-  // フィルター表示のモード切替（分布／累積）
-  const fmodeBtn = ev.target.closest("button[data-fmode]");
-  if (fmodeBtn) {
-    const idx = Number(fmodeBtn.dataset.runner);
-    const st = detailState.get(idx);
-    if (st && detailIdx === idx && st.filterKey) {
-      st.filterMode = fmodeBtn.dataset.fmode;
-      updateDetailFilterUi(idx);
-      drawDetailGraph(idx);
-    }
-    return;
-  }
-  const sortBtn = ev.target.closest("button[data-sort]");
-  if (sortBtn) {
-    const idx = Number(sortBtn.dataset.runner);
-    const st = detailState.get(idx);
-    if (st && detailIdx === idx) {
-      st.sort = sortBtn.dataset.sort;
-      renderDetailTable(idx);
-      updateSortButtons(idx);
-    }
-    return;
-  }
   const btn = ev.target.closest("button[data-rcnum]");
   if (btn) {
     const idx = Number(btn.dataset.rcnum);
@@ -774,39 +703,6 @@ $("resultArea").addEventListener("click", async (ev) => {
   }
 });
 
-$("resultArea").addEventListener("input", (ev) => {
-  const slider = ev.target.closest("input[data-vt-slider]");
-  if (!slider) return;
-  const idx = Number(slider.dataset.vtSlider);
-  const st = detailState.get(idx);
-  if (!st || detailIdx !== idx) return;
-  st.winStart = Number(slider.value);
-  const label = $(`vtWinLabel-${idx}`);
-  if (label) label.textContent = winLabel(st.winStart);
-  drawDetailGraph(idx);
-  // 窓内貢献度の並び替えが有効なときは、窓の移動に合わせて表の
-  // 行順も更新する（総貢献度順は窓に依存しないため対象外）
-  if (st.sort === "desc" || st.sort === "asc") renderDetailTable(idx);
-});
-
-// 反実仮想（テスト版）: 対象スキルだけを外し、最後のシミュレーションと
-// 同一のレース設定・試行回数・シードで worker に再計算させる。
-// 結果は詳細状態に保持し、別のスキルを計算しても消えない
-function startCounterfactual(idx, skillKey) {
-  if (!lastRun || !lastResult || cfRunning) return;
-  const st = detailState.get(idx);
-  if (!st || detailIdx !== idx) return;
-  st.cf.set(skillKey, { status: "running", pct: 0 });
-  cfRunning = { idx, skillKey };
-  worker.postMessage({
-    type: "counterfactual",
-    ...lastRun,
-    runnerIndex: idx,
-    skillKey,
-  });
-  renderDetailTable(idx);
-}
-
 // 詳細を閉じる（sticky の固定も解除される）
 function closeDetail() {
   detailIdx = null;
@@ -818,38 +714,12 @@ function closeDetail() {
   document.querySelectorAll(".rc-num").forEach((b) => b.classList.remove("open"));
 }
 
-// スライダー窓の最小限の表記（例: 42.0〜43.0s）
-function winLabel(winStart) {
-  return `${winStart.toFixed(1)}〜${(winStart + 1).toFixed(1)}s`;
-}
-
-// vtグラフの凡例。通常は着順区分（件数つき）、スキルフィルター中は
-// 対象スキル名だけを出す（フィルター中と分かる最小限の手がかり）
-function vtLegendHtml(idx, r) {
-  const st = detailState.get(idx);
-  const sk = st?.filterKey ? r.skills.find((s) => s.key === st.filterKey) : null;
-  if (sk) {
-    return `<span class="vt-legend-item"><span class="sw" style="background:#28A959"></span>${escapeHtml(skillDisplayName(sk))}</span>`;
-  }
-  return VT_CLASSES.map(
-    (c) =>
-      `<span class="vt-legend-item"><span class="sw" style="background:${c.color}"></span>${c.label}（${r.vtGraph.counts[c.key] ?? 0}）</span>`,
-  ).join("");
-}
-
-function updateDetailLegend(idx) {
-  const legend = $(`vtLegend-${idx}`);
-  const r = lastResult?.runners[idx];
-  if (legend && r?.vtGraph) legend.innerHTML = vtLegendHtml(idx, r);
-}
-
-// 詳細表示の中身（サマリ → vtグラフ → スライダー → 並び替えボタン →
-// スキル表）を描く。スキル表の行部分は renderDetailTable が描き直す
+// 詳細表示の中身（サマリ → スキル表）を描く。スキル表の行部分は
+// renderDetailTable が描き直す
 function renderDetail(idx) {
   const detail = $("runnerDetail");
   const r = lastResult.runners[idx];
   if (!detail || !r) return;
-  const st = detailStateFor(idx, r);
   const rankCols = lastResult.runners.length;
   const num = numByIndex.get(idx);
 
@@ -861,75 +731,12 @@ function renderDetail(idx) {
     `<div class="rc-flex">` +
     `<button class="rc-num detail-badge open" data-rcnum="${idx}" title="詳細を閉じる">${num}</button>` +
     `<div class="rc-lines">${summaryLinesHtml(r, rankCols)}</div></div>`;
-  // ---- vtグラフ（説明文は省き、凡例のみ） ----
-  if (r.vtGraph) {
-    html +=
-      `<div class="graph-legend vt-legend" id="vtLegend-${idx}">${vtLegendHtml(idx, r)}</div>` +
-      // フィルター中だけ出す分布／累積の切替（テスト版C）
-      `<div class="vt-fmode-row" id="vtFmode-${idx}" style="display:none">` +
-      `<button class="small" data-fmode="dist" data-runner="${idx}">分布</button>` +
-      `<button class="small" data-fmode="cum" data-runner="${idx}">累積</button>` +
-      `</div>` +
-      `<div class="graph-wrap"><canvas data-vt-canvas="${idx}"></canvas></div>` +
-      `<div class="vt-slider-row">` +
-      `<input type="range" data-vt-slider="${idx}" min="0" max="${st.maxStart}" step="0.5" value="${st.winStart}">` +
-      `<span class="vt-win-label" id="vtWinLabel-${idx}">${winLabel(st.winStart)}</span>` +
-      `</div>` +
-      `<div class="detail-sort-row">` +
-      `<button class="small" data-sort="desc" data-runner="${idx}">区間貢献度が高い順</button>` +
-      `<button class="small" data-sort="asc" data-runner="${idx}">区間貢献度が低い順</button>` +
-      `<button class="small" data-sort="total" data-runner="${idx}">総貢献度が高い順</button>` +
-      `</div>`;
-  }
   // ---- スキル発動表 ----
   html +=
     `<div id="detailTable-${idx}"></div>` +
     `<div class="note">「貢献度」は試行平均の総貢献度（バ身）で、対象外のスキルは「—」です。貢献度は目安で、終盤スキルは額面より小さく、中盤スキルは額面以上に効く傾向があります。各セルは上段が不発数、下段が不発率です。率は原因ごとの不発合計（賢さ不発／条件不発）を分母とするため、原因ごとに3区分の合計が100%になります。その原因の不発が0件の場合は「—」と表示します。</div>`;
   detail.innerHTML = html;
   renderDetailTable(idx);
-  updateSortButtons(idx);
-  updateDetailFilterUi(idx);
-  drawDetailGraph(idx);
-}
-
-// フィルター表示の切替UI（分布／累積）の表示と有効状態をそろえる
-function updateDetailFilterUi(idx) {
-  const row = $(`vtFmode-${idx}`);
-  const st = detailState.get(idx);
-  if (!row || !st) return;
-  row.style.display = st.filterKey ? "" : "none";
-  row
-    .querySelectorAll("button[data-fmode]")
-    .forEach((b) => b.classList.toggle("active", st.filterMode === b.dataset.fmode));
-}
-
-// 詳細で表示するスキルの並び。既定は従来順（カテゴリ・ID順）。
-// 並び替えが有効なときは、スライダー窓内で貢献度 > 0 のスキルを
-// 窓内貢献度（試行平均 m）の順に前へ出し、対象外のスキルは
-// 従来順のまま後ろに置く
-function sortedDetailSkills(idx, r) {
-  const base = sortSkillsForDisplay(r.skills);
-  const st = detailState.get(idx);
-  if (!st?.sort) return base;
-  // 総貢献度順（テスト版B）: 貢献度のあるスキルを総貢献度（バ身）の
-  // 高い順に前へ出し、対象外（貢献度なし）は従来順のまま後ろに置く
-  if (st.sort === "total") {
-    const withTotal = base.map((s, i) => ({ s, i, v: totalContributionBodies(s) }));
-    const valued = withTotal.filter((x) => x.v != null);
-    const rest = withTotal.filter((x) => x.v == null);
-    valued.sort((a, b) => b.v - a.v || a.i - b.i);
-    return [...valued, ...rest].map((x) => x.s);
-  }
-  const trials = lastResult.trials;
-  const withWin = base.map((s, i) => ({
-    s,
-    i,
-    w: windowContributionM(s, trials, st.winStart),
-  }));
-  const active = withWin.filter((x) => x.w != null && x.w > 0);
-  const rest = withWin.filter((x) => !(x.w != null && x.w > 0));
-  active.sort((a, b) => (st.sort === "desc" ? b.w - a.w : a.w - b.w) || a.i - b.i);
-  return [...active, ...rest].map((x) => x.s);
 }
 
 // スキル表を描く。見出しは固定の別表、本体だけがスクロールする
@@ -938,55 +745,31 @@ function renderDetailTable(idx) {
   const wrap = $(`detailTable-${idx}`);
   const r = lastResult?.runners[idx];
   if (!wrap || !r) return;
-  const skills = sortedDetailSkills(idx, r);
+  const skills = sortSkillsForDisplay(r.skills);
   // 要件D: 3段カテゴリ（大=スキル不発数／率、中=1着勝利/2〜3着/4着以下、
   // 小=賢さ/条件）。各セルは上段=不発数・下段=不発率の2行表示。
   // 要件E: 中カテゴリ列にグラフ線色の薄色を敷く（CSSクラス fail-r*）。
   const failCell = (cls, total, count) =>
     `<td class="${cls}"><div class="fr-num">${count}</div><div class="fr-rate">${failRatePctByCause(total, count)}</div></td>`;
-  const filterKey = detailState.get(idx)?.filterKey ?? null;
-  const cfMap = detailState.get(idx)?.cf ?? new Map();
-  // 反実仮想ボタン（テスト版）: 全スキルに付け、名前セルの下に置く。
-  // 計算中はそのボタンに進捗を出し、他のボタンは押せなくする
-  const cfBtnHtml = (s) => {
-    const entry = cfMap.get(s.key);
-    const label =
-      entry?.status === "running" ? `計算中… ${entry.pct ?? 0}%` : "反実仮想";
-    return (
-      `<div class="cf-btn-row"><button class="small cf-btn" data-cf="${idx}" data-skillkey="${escapeHtml(s.key)}" ` +
-      `title="このスキルを外して再計算"${cfRunning ? " disabled" : ""}>${label}</button></div>`
-    );
-  };
-  // 反実仮想の結果行（データ行の直下に全幅で差し込む）
-  const cfRowHtml = (s) => {
-    const entry = cfMap.get(s.key);
-    if (!entry || entry.status === "running") return "";
-    if (entry.status === "error") {
-      return `<tr class="cf-row"><td colspan="9">反実仮想の計算に失敗しました</td></tr>`;
-    }
-    return `<tr class="cf-row"><td colspan="9">反実仮想：${escapeHtml(entry.text)}</td></tr>`;
-  };
   const lines = skills
-    .map((s) => {
-      const row =
-        s.disabled === lastResult.trials
-          ? `<tr class="skill-row${s.key === filterKey ? " selected" : ""}" data-skillkey="${escapeHtml(s.key)}"><td class="name"><span class="skill-name-text">${escapeHtml(skillDisplayName(s))}</span>${cfBtnHtml(s)}</td><td colspan="8">無効 ${s.disabled}回</td></tr>`
-          : `<tr class="skill-row${s.key === filterKey ? " selected" : ""}" data-skillkey="${escapeHtml(s.key)}">` +
-            `<td class="name"><span class="skill-name-text">${escapeHtml(skillDisplayName(s))}</span>${cfBtnHtml(s)}</td>` +
-            `<td>${s.activated + (s.forceActivated ?? 0)}</td>` +
-            `<td>${totalContributionText(s)}</td>` +
-            failCell("fail-r1", s.wisdomFail ?? 0, s.failRank1Wisdom ?? 0) +
-            failCell("fail-r1", s.conditionFail ?? 0, s.failRank1Condition ?? 0) +
-            failCell("fail-r23", s.wisdomFail ?? 0, s.failRank23Wisdom ?? 0) +
-            failCell("fail-r23", s.conditionFail ?? 0, s.failRank23Condition ?? 0) +
-            failCell("fail-r4", s.wisdomFail ?? 0, s.failRank4PlusWisdom ?? 0) +
-            failCell("fail-r4", s.conditionFail ?? 0, s.failRank4PlusCondition ?? 0) +
-            `</tr>`;
-      return row + cfRowHtml(s);
-    })
+    .map((s) =>
+      s.disabled === lastResult.trials
+        ? `<tr class="skill-row" data-skillkey="${escapeHtml(s.key)}"><td class="name"><span class="skill-name-text">${escapeHtml(skillDisplayName(s))}</span></td><td colspan="8">無効 ${s.disabled}回</td></tr>`
+        : `<tr class="skill-row" data-skillkey="${escapeHtml(s.key)}">` +
+          `<td class="name"><span class="skill-name-text">${escapeHtml(skillDisplayName(s))}</span></td>` +
+          `<td>${s.activated + (s.forceActivated ?? 0)}</td>` +
+          `<td>${totalContributionText(s)}</td>` +
+          failCell("fail-r1", s.wisdomFail ?? 0, s.failRank1Wisdom ?? 0) +
+          failCell("fail-r1", s.conditionFail ?? 0, s.failRank1Condition ?? 0) +
+          failCell("fail-r23", s.wisdomFail ?? 0, s.failRank23Wisdom ?? 0) +
+          failCell("fail-r23", s.conditionFail ?? 0, s.failRank23Condition ?? 0) +
+          failCell("fail-r4", s.wisdomFail ?? 0, s.failRank4PlusWisdom ?? 0) +
+          failCell("fail-r4", s.conditionFail ?? 0, s.failRank4PlusCondition ?? 0) +
+          `</tr>`,
+    )
     .join("");
   const cols = `<colgroup><col style="width:22%"><col style="width:8%"><col style="width:10%"><col span="6" style="width:10%"></colgroup>`;
-  // 並び替えやフィルター切替で描き直しても、本体スクロールの位置は保つ
+  // 描き直しても、本体スクロールの位置は保つ
   const prevScroll = wrap.querySelector(".skill-table-wrap")?.scrollTop ?? 0;
   wrap.innerHTML =
     `<table class="skill-table-head">${cols}<tr><th class="name" rowspan="3">スキル名</th><th rowspan="3">発動</th><th rowspan="3">貢献度</th>` +
@@ -996,31 +779,6 @@ function renderDetailTable(idx) {
     `<div class="skill-table-wrap"><table>${cols}${lines}</table></div>`;
   const scroller = wrap.querySelector(".skill-table-wrap");
   if (scroller) scroller.scrollTop = prevScroll;
-}
-
-// 並び替えボタンの有効状態（押された側を反転表示にする）
-function updateSortButtons(idx) {
-  const st = detailState.get(idx);
-  document
-    .querySelectorAll(`button[data-sort][data-runner="${idx}"]`)
-    .forEach((b) => b.classList.toggle("active", st?.sort === b.dataset.sort));
-}
-
-function drawDetailGraph(idx) {
-  const detail = $("runnerDetail");
-  if (!detail || !lastResult || detailIdx !== idx) return;
-  const st = detailState.get(idx);
-  const canvas = detail.querySelector(`canvas[data-vt-canvas="${idx}"]`);
-  if (!st || !canvas) return;
-  const r = lastResult.runners[idx];
-  if (!r.vtGraph) return;
-  // スキルフィルター中は、そのスキルの時間ビン別貢献度だけを描く
-  // （分布／累積は filterMode で切り替える。テスト版C）
-  const sk = st.filterKey ? r.skills.find((s) => s.key === st.filterKey) : null;
-  const data = sk
-    ? buildSkillTimeSeries(sk, lastResult.trials, vtDurationSec(r.vtGraph), st.filterMode ?? "dist")
-    : buildVtSeries(r.vtGraph);
-  if (data) drawVtGraph(canvas, data, { winStart: st.winStart });
 }
 
 // ---------------------------------------------------------------------------
@@ -1080,40 +838,10 @@ worker.onmessage = (ev) => {
     $("runBtnLabel").textContent = `出走中…… ${msg.pct}%`;
     return;
   }
-  if (msg.type === "cfProgress") {
-    // 反実仮想の進捗は、計算中ボタンのラベルだけを書き換える
-    if (cfRunning?.idx === msg.runnerIndex && cfRunning?.skillKey === msg.skillKey) {
-      const st = detailState.get(msg.runnerIndex);
-      const entry = st?.cf.get(msg.skillKey);
-      if (entry?.status === "running") {
-        entry.pct = msg.pct;
-        const btn = [...document.querySelectorAll("#runnerDetail button[data-cf]")].find(
-          (b) =>
-            Number(b.dataset.cf) === msg.runnerIndex && b.dataset.skillkey === msg.skillKey,
-        );
-        if (btn) btn.textContent = `計算中… ${msg.pct}%`;
-      }
-    }
-    return;
-  }
-  if (msg.type === "cfResult") {
-    const st = detailState.get(msg.runnerIndex);
-    const base = lastResult?.runners[msg.runnerIndex];
-    if (cfRunning?.idx === msg.runnerIndex && cfRunning?.skillKey === msg.skillKey) {
-      cfRunning = null;
-    }
-    if (st && base) {
-      const diff = computeCfDiff(base, msg.without);
-      st.cf.set(msg.skillKey, { status: "done", diff, text: formatCfDiff(diff) });
-      if (detailIdx === msg.runnerIndex) renderDetailTable(msg.runnerIndex);
-    }
-    return;
-  }
   if (msg.type === "result") {
     $("runBtn").disabled = false;
     $("runBtnLabel").textContent = "この設定で発走！";
     $("status").textContent = "完了";
-    detailState.clear();
     detailIdx = null;
     renderResult(msg.result);
     return;
@@ -1130,17 +858,6 @@ worker.onmessage = (ev) => {
     return;
   }
   if (msg.type === "error") {
-    // 反実仮想の計算中に出たエラーは、そのスキルの結果として扱う
-    if (cfRunning) {
-      const { idx, skillKey } = cfRunning;
-      cfRunning = null;
-      const st = detailState.get(idx);
-      if (st) {
-        st.cf.set(skillKey, { status: "error" });
-        if (detailIdx === idx) renderDetailTable(idx);
-      }
-      return;
-    }
     $("runBtn").disabled = false;
     $("runBtnLabel").textContent = "この設定で発走！";
     $("replayBtn").disabled = false;
